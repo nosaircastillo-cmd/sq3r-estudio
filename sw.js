@@ -1,6 +1,6 @@
 // Guarda la app en el dispositivo para que abra sin internet.
 // Responde siempre con la copia guardada y, si hay conexión, la actualiza para la próxima vez.
-const CACHE = "sq3r-app-1";
+const CACHE = "sq3r-app-2";
 const SHELL = ["./", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
