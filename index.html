@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>SQ3R Estudio</title>
-<meta name="description" content="Estudia con el método SQ3R: preguntas, respuestas, recitar y repaso espaciado. Funciona sin conexión.">
+<meta name="description" content="Lee una vez, conviértelo en preguntas, contéstalas de memoria y repásalas en fechas fijas. Funciona sin conexión.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="manifest.webmanifest">
@@ -189,7 +189,6 @@ mark.hl-g{background:#a6e9b0}
   color:#888;font-size:16px;display:flex;align-items:center;justify-content:center;padding:8px;
 }
 .cover:hover{border-color:var(--blue);color:var(--blue)}
-.cover.next{border-color:var(--blue);color:var(--blue)}
 .acts{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:12px}
 .ic{border:0;background:none;width:32px;height:30px;border-radius:6px;color:#555;opacity:.28;display:flex;align-items:center;justify-content:center;padding:0}
 .row:hover .ic{opacity:.75}
@@ -206,13 +205,6 @@ mark.hl-g{background:#a6e9b0}
 .row.drop-before::before,.row.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--blue);z-index:2}
 .row.drop-before::before{top:-2px}
 .row.drop-after::after{bottom:-2px}
-
-.rate{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 22px 16px}
-.rate span{font-size:15px;color:var(--muted);margin-right:4px}
-.rate .btn{text-align:center;min-width:96px;padding:6px 12px}
-.rate .btn small{display:block;font-size:12px;opacity:.7;line-height:1.2}
-.rate .btn kbd{font:inherit;font-size:11px;opacity:.55;margin-left:4px}
-.rated{grid-column:1/-1;font-size:14px;color:#555;padding:0 22px 12px}
 
 .extras{grid-column:1/-1;padding:0 22px 16px;font-size:.8em}
 .extras .box{border-top:1px dashed #d8d8d8;padding-top:12px}
@@ -239,12 +231,6 @@ mark.hl-g{background:#a6e9b0}
 .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px;font-size:14px;color:var(--muted)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border-left:4px solid var(--bar);background:var(--tint,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
-
-/* ---------- Bienvenida ---------- */
-.welcome h1{font-size:2em;margin:0 0 10px;letter-spacing:-.02em}
-.welcome p{color:#444}
-.welcome ol{padding-left:1.2em;color:#333}
-.welcome li{margin:6px 0}
 
 /* ---------- Menús, diálogos, avisos ---------- */
 .menu{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:220px;font-size:16px}
@@ -282,12 +268,152 @@ mark.hl-g{background:#a6e9b0}
 .acct .wide{width:100%;padding:12px;margin-top:8px}
 .acct .lnk{border:0;background:none;color:var(--blue);font-size:15px;padding:11px 6px}
 .acct .links{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
-#dock{display:none}
 .ic.menu3{display:none}
 .im.pend{width:160px;height:90px;border:1px dashed #ccc;border-radius:6px;font-size:13px;color:#888;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
 .im.pend img{display:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .rt:focus-visible,textarea:focus-visible,input:focus-visible{outline:0}
+
+/* ---------- Apartados: Hoy, Semana, Casos, Guía ---------- */
+#sidenav{padding:10px 8px 6px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--line)}
+#sidenav button{display:flex;align-items:center;gap:12px;border:0;background:none;border-radius:8px;padding:8px 12px;text-align:left;color:#333;font-size:18px}
+#sidenav button:hover{background:#ebebea}
+#sidenav button.on{background:#e4e4e2;font-weight:600}
+#sidenav em,#tabs em{font-style:normal;font-size:13px;font-weight:600;background:var(--blue);color:#fff;border-radius:20px;padding:0 8px;line-height:20px;margin-left:auto}
+#seg{display:flex;gap:4px;margin:4px 16px 2px;background:#ebebea;border-radius:9px;padding:3px}
+#seg button{flex:1;border:0;background:none;border-radius:7px;padding:6px 4px;font-size:15px;color:#555;white-space:nowrap}
+#seg button.on{background:#fff;color:#111;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#seg small{color:var(--muted);font-weight:400}
+.pitem .nx{color:var(--muted);font-size:13px;flex:none}
+#tabs{display:none}
+.sidefoot summary{cursor:pointer;padding:6px 0;font-size:15px;color:#444}
+.tb b{font-size:17px;font-variant-numeric:tabular-nums}
+#pomoBtn.run{color:var(--blue);background:var(--blue-soft)}
+#pomoBtn.rest{color:#2b8a3e;background:#edf8ec}
+#pomoBtn.paus{color:#666;background:#f0f0f0}
+#pomoBtn .t{font-size:14px}
+.view h1{font-size:1.7em;letter-spacing:-.02em;line-height:1.2;margin:6px 0 14px}
+.view h2{font-size:1.1em;margin:34px 0 10px}
+.view p{margin:0 0 12px}
+.mut{color:#666;font-size:.75em;line-height:1.45}
+.lock{color:#9a4a00;font-size:.8em;line-height:1.4;margin:8px 0 0}
+.lk{border:0;background:none;color:var(--blue);padding:2px 0;text-align:left}
+.lk:hover{text-decoration:underline}
+.btn:disabled,.maker button:disabled{opacity:.45;cursor:default;pointer-events:none}
+.btn.big{padding:12px 22px;font-size:18px;font-weight:600}
+.btn.danger{color:#c92a2a}
+.bts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.note{background:var(--blue-soft);border-radius:12px;padding:14px 18px;font-size:.85em;margin:14px 0}
+.note p{margin:6px 0 10px}.note ul{margin:6px 0 0;padding-left:1.2em}
+.pre{white-space:pre-wrap}
+.dayrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.85em;margin-bottom:18px}
+.view select{border:1px solid #d6d6d6;border-radius:8px;padding:7px 8px;font-size:16px;background:#fff;max-width:100%}
+.tasks{list-style:none;margin:0;padding:0;border-top:1px solid #222}
+.task{display:flex;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line)}
+.task>div{flex:1;min-width:0}
+.task p{margin:2px 0 0;font-size:.8em;color:#555;line-height:1.4}
+.task .lock{font-size:1em}
+.tn{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.task.done b{color:#555}.task.done .tn{border-color:#2b8a3e;background:#2b8a3e;color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.kpis b{display:block;font-size:1.5em;line-height:1.2;letter-spacing:-.02em}
+.kpis span{font-size:.75em;font-weight:600;line-height:1.3;display:block}
+.kpis p{font-size:.7em;color:#666;line-height:1.4;margin:6px 0 0}
+.days{border-top:1px solid #222;margin:16px 0}
+.day{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;padding:14px 6px;border-bottom:1px solid var(--line);align-items:start;font-size:.85em}
+.day.now{background:var(--blue-soft)}
+.day.past{color:#777}
+.dn span{display:block;font-size:.85em;color:#666}
+.exam{color:#c92a2a;font-weight:600}
+.fix summary{cursor:pointer;color:var(--blue);font-size:.8em;padding:6px 0}
+.wk{display:flex;align-items:center;justify-content:space-between;max-width:420px;font-size:.85em;margin:6px 0}
+.list{border-top:1px solid #222;margin-top:20px}
+.list button{display:flex;gap:14px;justify-content:space-between;width:100%;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;padding:14px 4px;font-size:.9em}
+.list button:hover{background:#fafafa}
+.list span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list small{color:#666;flex:none}
+.list .mut{padding:14px 4px}
+.cf{display:block;margin:20px 0;font-size:.9em}
+.cf b,.cf small{display:block}.cf small{color:#666;font-size:.8em}
+.cf textarea{display:block;width:100%;border:1px solid #d6d6d6;border-radius:10px;padding:12px 14px;margin-top:8px;resize:none;overflow:hidden;outline:0}
+.cf textarea:focus{border-color:var(--blue)}
+.cf.wait{color:#767676;border:1px dashed #d0d0d0;border-radius:10px;padding:12px 14px}
+
+/* ---------- Tema: para qué se repasa, qué toca ahora, plantillas ---------- */
+.goal{margin-top:18px;font-size:.8em}
+.goal .gr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.goal label{display:flex;align-items:center;gap:8px}
+.goal input{border:1px solid #d6d6d6;border-radius:8px;padding:6px 10px;outline:0;background:#fff}
+.segm{display:flex;border:1px solid #d6d6d6;border-radius:9px;overflow:hidden}
+.segm button{border:0;background:#fff;padding:7px 16px}
+.segm button.on{background:var(--blue);color:#fff;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1px solid var(--line);border-radius:9px;padding:5px 11px;font-size:.85em;color:#555;line-height:1.35}
+.chips b{display:block;color:#222}
+.chips .ok{background:#edf8ec;border-color:#cfe9cd}
+.chips .ex{background:#fdeded;border-color:#f5caca}
+.goal .mut{font-size:.85em;margin:6px 0 0}
+.cta{margin:16px 0 4px}
+.cta p{margin:8px 0 0}.cta .btn+.btn{margin-top:10px}
+.step.no{color:#8a8a8a;background:#fafafa}
+.maker{margin-top:18px;font-size:.75em}
+.mk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.mk b{color:#555;min-width:84px}
+.mk button{border:1px solid #d6d6d6;border-radius:20px;background:#fff;padding:5px 14px}
+.mk button:hover{border-color:var(--blue);color:var(--blue)}
+.maker .fix summary{font-size:1em}
+.rel2{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:.95em}
+.rel2 ul{margin:6px 0 14px;padding-left:1.1em}
+.bg>div{padding:9px 0;border-top:1px solid var(--line);line-height:1.4}
+.bg small,.bg s,.bg b{display:block}.bg small{color:#666}.bg s{color:#a33}
+.co{font-size:14px;line-height:1.35;margin-top:7px}
+.co.bad{color:#9a4a00}.co.ok{color:#2b7a3a}
+.co.ask{color:#444}.co.ask span{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.co.ask button{border:1px solid #d0d0d0;border-radius:8px;background:#fff;padding:5px 11px}
+
+/* ---------- Sesión ---------- */
+.inses #side,.inses #toggleSide{display:none}
+.sestop{display:flex;align-items:center;gap:14px;font-size:16px;color:#555;margin-bottom:26px}
+.bar{flex:1;height:8px;border-radius:8px;background:#ececec;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:8px;transition:width .2s}
+.sq{font-size:1.45em;font-weight:600;line-height:1.35;margin:8px 0 22px;overflow-wrap:anywhere}
+.sa{border-top:1px solid #222;padding-top:20px;min-height:150px}
+.ans{font-size:1.15em;overflow-wrap:anywhere}
+.snote{font-size:.8em;color:#555;border-left:3px solid var(--line);padding-left:12px}
+.hush{color:#666}
+.sesb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.sesb .q{width:100%;color:#555;font-size:.8em}
+.sesb .btn{padding:12px 22px;font-size:18px;font-weight:600;min-height:52px}
+.sesb kbd{font:inherit;font-size:12px;opacity:.6;margin-left:8px}
+.fails>div{padding:12px 0;border-bottom:1px solid var(--line);font-size:.9em}
+
+/* ---------- Claude ---------- */
+.sheet{width:min(620px,94vw);max-height:90vh;overflow:auto}
+.sheet h2{margin:0 0 6px;font-size:23px}
+.sheet label{display:block;font-size:15px;color:#444;margin:12px 0 4px}
+.sheet .sub{font-size:15px;color:#555;margin:8px 0;line-height:1.45}
+.sheet textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;font-size:16px;resize:vertical;outline:0}
+.sheet textarea:focus{border-color:var(--blue)}
+.sheet .wide{display:block;width:100%;padding:12px;text-align:center;text-decoration:none;margin-top:8px}
+.sheet a.primary,.sheet a.primary:hover{color:#fff}
+.sheet .err{color:#c92a2a;font-size:15px;min-height:1.2em;margin:6px 0}
+.sheet .links{display:flex;justify-content:space-between;margin-top:6px}
+.sheet .lnk{border:0;background:none;color:var(--blue);font-size:15px;padding:10px 6px}
+.picks label{display:flex;gap:10px;font-size:16px;line-height:1.4;padding:10px 0;margin:0;border-bottom:1px solid var(--line);color:#222}
+.picks input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.picks small{color:#666}
+.guia section{border-top:1px solid var(--line);margin-top:26px}
+.guia section h2{margin-top:20px}
+.guia table{width:100%;border-collapse:collapse;font-size:.85em;margin:10px 0 14px}
+.guia th,.guia td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.guia th{color:#666;font-weight:600}
+.guia li{margin:6px 0}
+@media print{
+  body{display:block;overflow:visible;font-size:12pt}
+  html,body,#main{height:auto;overflow:visible}
+  #side,#top,#tabs,#toast,.noprint{display:none!important}
+  #content{max-width:none;padding:0!important}
+  .guia section{break-inside:avoid}
+}
 
 /* ---------- Pantallas táctiles: nada depende de pasar el mouse ---------- */
 @media (hover:none){
@@ -302,7 +428,6 @@ mark.hl-g{background:#a6e9b0}
   .menu button{padding:12px 14px}
   .ltpop .sugs button{padding:10px 14px}
   .ltpop .foot button{padding:10px 4px}
-  .rciting .ins{display:none}
 }
 
 /* ---------- Celular ---------- */
@@ -318,7 +443,7 @@ mark.hl-g{background:#a6e9b0}
   .folder,.pitem{min-height:46px}
   .search{font-size:16px;padding:10px 12px}
   .sidebtns button,.sidefoot button{min-height:42px}
-  #content{padding:16px 16px 240px}
+  #content{padding:16px 16px 140px}
   textarea.title{font-size:1.5em}
   .source{gap:10px}
   .steps{gap:5px;margin:20px 0 10px}
@@ -344,21 +469,42 @@ mark.hl-g{background:#a6e9b0}
   .ic{width:44px;height:44px;opacity:.6}
   .ic.del{display:none}
   .ic.menu3{display:flex;font-size:22px;line-height:1}
-  .rate,.rated,.extras{padding-left:20px;padding-right:14px}
-  .rate{display:none}
+  .extras{padding-left:20px;padding-right:14px}
   .addrow{padding:18px 20px;color:var(--blue)}
   .legend{gap:10px 16px;margin-top:28px}
   .dialog{padding:20px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto}
   .dialog .btn{min-height:44px}
-  #toast{bottom:calc(110px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px)}
-  #dock.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
-  body.typing #dock{display:none}
-  #dock .big{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:18px;font-weight:600}
-  #dock .q{font-size:14px;color:var(--muted);text-align:center;margin-bottom:8px}
-  #dock .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-  #dock .g button{min-height:58px;border:1px solid #d0d0d0;border-radius:12px;background:#fff;font-size:15px;font-weight:600;padding:4px 2px;line-height:1.25}
-  #dock .g button.p{background:var(--blue);border-color:var(--blue);color:#fff}
-  #dock .g small{display:block;font-size:13px;font-weight:400;opacity:.75}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px)}
+  #tabs{position:fixed;left:0;right:0;bottom:0;z-index:43;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  #tabs button{position:relative;flex:1;min-width:0;min-height:54px;border:0;background:none;color:#555;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}
+  #tabs button.on{color:var(--blue);font-weight:600}
+  #tabs em{position:absolute;top:2px;left:50%;margin-left:6px;padding:0 6px;line-height:18px;font-size:12px}
+  body.typing #tabs,.inses #tabs{display:none}
+  #sidenav{display:none}
+  #seg button{min-height:42px}
+  #pomoBtn .t{display:none}
+  .view h1{font-size:1.4em}
+  .task{flex-wrap:wrap;gap:12px}
+  .task .btn{width:100%;min-height:50px;font-weight:600}
+  .kpis{grid-template-columns:minmax(0,1fr);gap:20px}
+  .day{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}
+  .day .dl{grid-column:1/-1;grid-row:2}
+  .day.nada{display:none}
+  .day select{max-width:180px}
+  .view select{min-height:44px}
+  .bts .btn,.cta .btn{width:100%;min-height:50px}
+  .mk b{width:100%}
+  .mk button{min-height:42px}
+  .segm button{min-height:44px}
+  .goal input{min-height:44px;min-width:0}
+  .co.ask button{min-height:42px;flex:1}
+  .rel2{grid-template-columns:minmax(0,1fr);gap:0}
+  .sestop{margin-bottom:18px}
+  .sq{font-size:1.25em}
+  .sesb{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom));margin:0;z-index:30}
+  .sesb .q{text-align:center}
+  .sesb .btn{flex:1;min-height:58px;padding:6px 10px}
+  .sesb kbd{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -368,32 +514,37 @@ mark.hl-g{background:#a6e9b0}
 <aside id="side">
   <div class="clock"><div class="time" id="cTime">--:--</div><div class="date" id="cDate"></div></div>
   <div class="today" id="todayCount"></div>
+  <nav id="sidenav" aria-label="Apartados"></nav>
   <input class="search" id="search" placeholder="Buscar tema…" autocomplete="off">
+  <div id="seg" role="group" aria-label="Qué temas ver"></div>
   <nav id="tree"></nav>
   <div class="sidebtns">
     <button class="main" data-sact="newPage">+ Nuevo tema</button>
     <button data-sact="newFolder">+ Nueva materia</button>
   </div>
   <div class="sidefoot">
+    <details><summary>Ajustes y respaldo</summary>
+    <div class="r"><label class="chk" style="font-size:14px" title="Aplica las reglas: primero los repasos, un tema nuevo por día, máximo 20 preguntas y respuestas tapadas hasta contestar."><input type="checkbox" id="strictToggle"> Exigir el método</label></div>
     <div class="r">Tamaño de letra <button data-sact="fontDown" title="Más pequeña">A−</button><button data-sact="fontUp" title="Más grande">A+</button></div>
     <div class="r">Respaldo <button data-sact="export">Exportar</button><button data-sact="import">Importar</button></div>
     <div class="r"><label class="chk" style="font-size:14px" title="Revisa ortografía, gramática y puntuación con LanguageTool. Necesita internet: el texto de tus preguntas y respuestas se envía a LanguageTool para revisarlo."><input type="checkbox" id="ltToggle"> Corrección avanzada</label></div>
     <div class="r" id="ltState"></div>
     <div class="r" id="backupInfo"></div>
     <div class="r" id="installRow" hidden><button data-sact="install">Instalar como app</button></div>
+    </details>
     <div class="r" id="saveState"></div>
   </div>
 </aside>
 
 <div id="backdrop"></div>
 <main id="main">
-  <div id="top"><button id="toggleSide" class="tb" aria-label="Mostrar u ocultar la lista de temas">☰</button><div id="topTitle"></div><button id="cloudBtn" class="tb"></button></div>
+  <div id="top"><button id="toggleSide" class="tb" aria-label="Mostrar u ocultar la lista de temas">☰</button><div id="topTitle"></div><button id="pomoBtn" class="tb"></button><button id="cloudBtn" class="tb"></button></div>
   <div id="content"></div>
 </main>
 
 <input type="file" id="fileImg" accept="image/*" multiple hidden>
 <input type="file" id="fileImport" accept=".json,application/json" hidden>
-<div id="dock"></div>
+<nav id="tabs" aria-label="Apartados"></nav>
 <div id="toast" role="status"></div>
 <script src="config.js"></script>
 
@@ -420,11 +571,11 @@ const IC = {
 
 /* ---------- Pasos SQ3R ---------- */
 const STEPS = [
-  { k: "S",  n: "Examinar",  en: "Survey",   tip: "Antes de leer, hojea todo el material: títulos, subtítulos, negritas, imágenes, tablas y el resumen final. Anota abajo la idea general y cómo está organizado el tema." },
-  { k: "Q",  n: "Preguntar", en: "Question", tip: "Convierte cada título y subtítulo en una pregunta y escríbela en la columna «Pregunta». Deja las respuestas vacías por ahora: la idea es leer con curiosidad." },
-  { k: "R1", n: "Leer",      en: "Read",     tip: "Lee sección por sección buscando activamente la respuesta a cada pregunta. Escríbela breve y con tus propias palabras. Si quieres, agrega un tip o imagen con el icono de nota." },
-  { k: "R2", n: "Recitar",   en: "Recite",   tip: "Las respuestas están tapadas. Lee la pregunta, respóndela EN VOZ ALTA sin mirar, luego destápala y califica qué tan bien la recordaste. Puedes tapar o destapar cualquier fila con el ojo." },
-  { k: "R3", n: "Repasar",   en: "Review",   tip: "Aquí solo aparecen las preguntas que tocan hoy según la repetición espaciada (y las nuevas). Recita, destapa y califícate. Las que domines volverán cada vez más espaciadas." }
+  { k: "S",  n: "Examinar",  en: "Survey",   tip: "Recorta: un solo tema. Hojea títulos, tablas y resumen, y decide qué cambiaría tu conducta. Lo que nunca preguntarías a un paciente ni verías en un examen, fuera." },
+  { k: "Q",  n: "Preguntar", en: "Question", tip: "Máximo 20 preguntas, en 10 minutos. Primero: cómo se diagnostica, qué se hace primero, dosis, contraindicaciones y datos de alarma. Una idea por renglón." },
+  { k: "R1", n: "Leer",      en: "Read",     tip: "Lee UNA sola vez, 10 minutos, buscando la respuesta de cada pregunta. Escríbela corta y con tus palabras. Aquí no se subraya todo ni se hacen resúmenes." },
+  { k: "R2", n: "Recitar",   en: "Recite",   tip: "Contesta de memoria, en voz baja, antes de ver. Lo que falle se repite hasta acertarlo una vez. Un acierto y sigues." },
+  { k: "R3", n: "Repasar",   en: "Review",   tip: "Los repasos salen solos en su fecha. Primero contestas todo sin mirar; lo que falles vuelve también al día siguiente." }
 ];
 
 const SORTS = [
@@ -443,20 +594,16 @@ const LEVELS = [
   ["l3", "En progreso"], ["l4", "Consolidada"], ["l5", "Dominada"]
 ];
 
-const GRADES = [[1, "Otra vez"], [2, "Difícil"], [3, "Bien"], [4, "Fácil"]];
-
 /* ---------- Estado ---------- */
 let state = null;
 const ui = {
-  covered: new Set(),   // filas con la respuesta tapada
-  revealed: new Set(),  // filas destapadas desde la tapa (se puede calificar)
-  rated: new Map(),     // filas calificadas en esta sesión → nota
-  session: new Set(),   // filas vistas en esta sesión (no desaparecen del filtro)
+  view: "hoy",          // apartado abierto: hoy, semana, casos, guia, page (un tema o caso) o ses (sesión)
+  tab: "new",           // lista de temas: por aprender o para repasar
+  week: 0,
+  covered: new Set(),   // filas que la persona tapó
   expanded: new Set(),  // filas con notas abiertas
-  dueOnly: false,
   showNotes: false,
   surveyOpen: null,
-  lastRevealed: null,
   search: "",
   imgTarget: null
 };
@@ -465,32 +612,35 @@ const txt2html = s => esc(s).replace(/\n/g, "<br>");
 function blankSrs() { return { reps: 0, ease: 2.5, interval: 0, due: null, lapses: 0, reviews: 0, last: null }; }
 function newRow(p, q = "", a = "") {
   const order = p.rows.reduce((m, r) => Math.max(m, r.order ?? 0), -1) + 1;
-  return { id: uid(), q, a, note: "", images: [], createdAt: Date.now() + order / 1000, order, srs: blankSrs() };
+  return { id: uid(), q, a, note: "", images: [], createdAt: Date.now() + order / 1000, order, srs: blankSrs(), plan: null, rel: "" };
 }
 function newPage(folderId = null) {
   const now = Date.now();
-  return { id: uid(), folderId, title: "", source: "", surveyNotes: "", step: "S", sort: "manual", createdAt: now, updatedAt: now, rows: [], _t: {}, _del: {} };
+  return { id: uid(), folderId, title: "", source: "", surveyNotes: "", step: "S", sort: "manual", createdAt: now, updatedAt: now, rows: [], _t: {}, _del: {},
+    goal: "", exam: "", adj: "", pday: "", kind: "", cs: null };   // para qué se repasa, fecha del examen, repaso extra del día 3, día planeado, caso
 }
+const CASE_F = ["texto", "dx", "favor", "contra", "falta", "alt1", "alt2", "dec", "ver", "sol"];
+const blankCase = () => Object.assign(Object.fromEntries(CASE_F.map(k => [k, ""])), { done: null });
+const blankCfg = () => ({ strict: true, week: ["normal", "normal", "normal", "normal", "normal", "finde", "finde"], days: {}, pomos: {}, _t: { strict: 1, week: 1, days: 1 } });
 function defaultState() {
-  const s = { version: 2, folders: [], pages: [], _delP: {}, _delF: {}, currentPageId: null, settings: { fontSize: innerWidth <= 760 ? 20 : 22, lastBackup: null, lt: true, ltIgnore: [] } };
+  const s = { version: 2, cfg: blankCfg(), folders: [], pages: [], _delP: {}, _delF: {}, currentPageId: null, settings: { fontSize: innerWidth <= 760 ? 20 : 22, lastBackup: null, lt: true, ltIgnore: [] } };
   const p = newPage();
-  p.title = "Ejemplo: cómo usar el método SQ3R";
-  p.source = "Robinson, F. P. (1946). Effective Study — puedes borrar este tema cuando quieras";
-  p.surveyNotes = "Aquí van las notas del paso «Examinar»: idea general, estructura del capítulo, lo que ya sabía del tema…";
-  p.step = "R1";
+  p.title = "Ejemplo: cómo funciona el método";
+  p.source = "Puedes borrar este tema cuando quieras";
+  p.surveyNotes = "Aquí va la idea general del tema y lo que ya sabías.";
+  p.step = "R1"; p.goal = "life";
   const ex = [
-    ["¿Qué significa SQ3R?", "Survey, Question, Read, Recite, Review: examinar, preguntar, leer, recitar y repasar."],
-    ["¿Para qué sirve examinar antes de leer?", "Para tener un mapa general del tema y activar lo que ya sé antes de entrar al detalle."],
-    ["¿Por qué recitar en voz alta?", "Porque recordar sin mirar (recuperación activa) fija la información mucho mejor que releer."],
-    ["¿Qué indican los colores de las filas?", "Qué tan consolidada está cada pregunta: rojo = aprendiendo, naranja y amarillo = en progreso, verde = dominada. Sin color = nueva."]
+    ["¿Por qué contestar de memoria antes de ver la respuesta?", "Porque recordar sin mirar fija la información mucho mejor que releer."],
+    ["¿Cuántas veces hay que acertar cada pregunta en una sesión?", "Una. Un acierto y sigues; seguir repitiendo el mismo día rinde poco."],
+    ["¿En qué días se repasa un tema para la vida?", "Días 1, 7, 21 y 60. Después, cada 2 o 3 meses."],
+    ["¿Qué pasa con la pregunta que fallaste?", "Se repite hasta acertarla una vez y además vuelve al día siguiente."]
   ];
-  ex.forEach(([q, a]) => p.rows.push(newRow(p, txt2html(q), txt2html(a))));
-  p.rows[2].a = 'Porque <mark class="hl-y">recordar sin mirar</mark> (recuperación activa) fija la información <mark class="hl-g">mucho mejor que releer</mark>.';
-  p.rows[3].note = "Tip: en «Recitar» di la respuesta en voz alta antes de destaparla y luego califica qué tan bien la recordaste.";
+  ex.forEach(([q, a]) => { const r = newRow(p, txt2html(q), txt2html(a)); r.rel = "y"; p.rows.push(r); });
+  p.rows[0].a = 'Porque <mark class="hl-y">recordar sin mirar</mark> fija la información <mark class="hl-g">mucho mejor que releer</mark>.';
   // El ejemplo es idéntico en todos los dispositivos, para que no se duplique al sincronizar
   p.id = "ejemplo"; p.createdAt = p.updatedAt = 1.798e12;
-  PF.forEach(f => p._t[f] = 1);
-  p.rows.forEach((r, i) => { r.id = "ejemplo" + i; r.createdAt = p.createdAt + i; r._t = {}; RF.forEach(f => r._t[f] = 1); });
+  PF.forEach(f => p._t[f] = 2);
+  p.rows.forEach((r, i) => { r.id = "ejemplo" + i; r.createdAt = p.createdAt + i; r._t = {}; RF.forEach(f => r._t[f] = 2); });
   s.pages.push(p);
   s.currentPageId = p.id;
   return s;
@@ -581,97 +731,273 @@ const fTime = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit"
 const fDateLong = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
 const fDateShort = new Intl.DateTimeFormat("es", { weekday: "short", day: "numeric", month: "short" });
 const fDateMed = new Intl.DateTimeFormat("es", { day: "numeric", month: "short", year: "numeric" });
-function fmtDue(t) {
-  const now = Date.now();
-  if (t <= now) return "ahora";
-  const d = Math.round((startOfDay(t) - startOfDay(now)) / 864e5);
-  if (d === 0) return "hoy a las " + fTime.format(t);
-  if (d === 1) return "mañana";
-  return fDateShort.format(t);
-}
-function fmtIv(s) {
-  if (!s.interval) return "10 min";
-  const d = s.interval;
-  if (d === 1) return "1 día";
-  if (d < 14) return d + " días";
-  if (d < 60) return Math.round(d / 7) + " sem";
-  if (d < 365) { const m = Math.round(d / 30); return m + (m === 1 ? " mes" : " meses"); }
-  const y = (d / 365).toFixed(1).replace(".0", ""); return y + (y === "1" ? " año" : " años");
-}
 function fmtAgo(t) {
   const d = Math.floor((startOfDay(Date.now()) - startOfDay(t)) / 864e5);
   return d <= 0 ? "hoy" : d === 1 ? "ayer" : "hace " + d + " días";
 }
 
-/* ---------- Repetición espaciada (tipo Anki, SM-2 simplificado) ---------- */
-function schedule(s0, g, now = Date.now()) {
-  const s = { ...s0 };
-  s.reviews = (s.reviews || 0) + 1;
-  s.last = now;
-  if (g === 1) {                       // Otra vez: vuelve en 10 minutos
-    s.lapses = (s.lapses || 0) + 1;
-    s.reps = 0;
-    s.ease = Math.max(1.3, s.ease - 0.2);
-    s.interval = 0;
-    s.due = now + 10 * MIN;
-    return s;
+/* ---------- Días (número entero, hora local del equipo) ---------- */
+const dayOf = t => { const d = new Date(t); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const today = () => dayOf(Date.now());
+const dayTs = n => { const d = new Date(n * 864e5); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()).getTime(); };
+const isoOf = n => new Date(n * 864e5).toISOString().slice(0, 10);
+const dayFrom = s => { const v = /^\d{4}-\d\d-\d\d$/.test(s || "") ? Date.parse(s + "T00:00:00Z") : NaN; return Number.isFinite(v) ? Math.round(v / 864e5) : null; };
+const dowOf = n => (((n + 3) % 7) + 7) % 7;      // 0 = lunes
+const plural = (n, s, p) => `${n} ${n === 1 ? s : p || s + "s"}`;
+function fmtDay(n) {
+  const d = n - today();
+  return d === 0 ? "hoy" : d === 1 ? "mañana" : d === -1 ? "ayer" : fDateShort.format(dayTs(n)) + (Math.abs(d) > 300 ? " " + new Date(dayTs(n)).getFullYear() : "");
+}
+
+/* ---------- Repaso en fechas fijas (reaprendizaje sucesivo) ----------
+   Para la vida: días 1, 7, 21, 60 y luego cada 2 o 3 meses.
+   Examen en una semana: 1, 3 y un día antes. En un mes: 1, 7, 18 y un día antes.
+   Lo que se falla vuelve además al día siguiente.
+   Cada fila guarda r.plan = { d0: día en que se aprendió, a: último repaso del plan, st: repasos del plan hechos,
+   l: último día contestada, re: falló (vuelve mañana), o: falta acertarla hoy, h: [[día, repaso, acierto, segundos]] } */
+const MANT = 75;
+const lifeBase = adj => adj === "3" ? [1, 3, 7, 21, 60] : [1, 7, 21, 60];
+function lifeOff(i, adj) {
+  const b = lifeBase(adj);
+  return i < 0 ? 0 : i < b.length ? b[i] : b[b.length - 1] + MANT * (i - b.length + 1);
+}
+function examPlan(T, adj) {        // T: días entre aprender el tema y el examen
+  if (T < 2) return [];
+  let b = T <= 10 ? [1, 3] : T <= 45 ? [1, 7, 18] : [1, 7, 21, 60];
+  if (T > 10 && adj === "3") b = [1, 3, ...b.slice(1)];
+  if (T > 45) for (let x = 60 + MANT; x < T; x += MANT) b.push(x);
+  return [...b.filter(o => o < T - 1 && (o === 1 || T - 1 - o >= 2)), T - 1];
+}
+const isNew = r => !(r.srs.reviews > 0);
+function planOf(r) {
+  if (r.plan) return r.plan;
+  if (isNew(r)) return null;
+  const s = r.srs, l = dayOf(s.last || Date.now()), st = s.interval < 1 ? 0 : s.interval < 7 ? 1 : s.interval < 21 ? 2 : s.interval < 60 ? 3 : 4;
+  return { d0: l - lifeOff(st - 1), a: l, st, l, re: 0, o: 0, h: [], due: s.due ? dayOf(s.due) : l + 1 };   // calificada con la versión anterior
+}
+const examDay = p => p.goal === "exam" ? dayFrom(p.exam) : null;
+const asleep = p => p.goal === "off" || (examDay(p) != null && examDay(p) <= today());
+function schedDay(p, pl) {
+  const E = examDay(p);
+  if (E != null) {
+    const f = examPlan(E - pl.d0, p.adj).map(o => pl.d0 + o).filter(d => d > pl.l);
+    while (f.length > 1 && pl.st > 0 && f[0] - pl.a < 2) f.shift();     // si te atrasaste, no se encima el siguiente
+    return f.length ? f[0] : null;
   }
-  let iv;
-  if (s.reps === 0) {
-    iv = g === 2 ? 1 : g === 3 ? 2 : 4;
-  } else {
-    const prev = Math.max(1, s.interval);
-    if (g === 2) iv = Math.max(prev + 1, Math.round(prev * 1.2));
-    else if (g === 3) iv = Math.max(prev + 1, Math.round(prev * s.ease));
-    else iv = Math.max(prev + 2, Math.round(prev * s.ease * 1.3));
-  }
-  if (g === 2) s.ease = Math.max(1.3, s.ease - 0.15);
-  if (g === 4) s.ease = s.ease + 0.15;
-  s.reps += 1;
-  s.interval = iv;
-  s.due = startOfDay(now, iv);          // a partir de la medianoche de ese día
+  if (pl.due != null) return pl.due;
+  return Math.max(pl.l + 1, pl.a + lifeOff(pl.st, p.adj) - lifeOff(pl.st - 1, p.adj));
+}
+function dueDay(p, r) {
+  if (isNew(r) || asleep(p)) return null;
+  const pl = planOf(r), E = examDay(p);
+  if (pl.o) return pl.l;
+  const s = schedDay(p, pl);
+  if (pl.re && !(E != null && pl.l + 1 >= E)) return Math.min(pl.l + 1, s ?? Infinity);
   return s;
 }
-const isNew = r => !r.srs.reviews;
-const isDue = (r, now = Date.now()) => r.srs.reviews > 0 && r.srs.due != null && r.srs.due <= now;
+const isDue = (p, r) => { const d = dueDay(p, r); return d != null && d <= today(); };
+function answer(p, r, ok, secs = 0) {
+  const t = today(), fresh = isNew(r), s = { ...r.srs };
+  const pl = clone(planOf(r) || { d0: t, a: t, st: 0, l: t, re: 0, o: 0, h: [] });
+  const first = !pl.o || pl.l < t;       // si quedó pendiente de otro día, cuenta como intento nuevo
+  if (fresh) {
+    if (first) pl.h.push([t, 0, ok ? 1 : 0, secs]);
+    if (ok) { pl.d0 = pl.a = pl.l = t; pl.st = 0; s.reviews = 1; }
+  } else if (first) {
+    const sd = schedDay(p, pl), on = sd != null && sd <= t;
+    pl.h.push([t, on ? (examDay(p) != null ? sd - pl.d0 : lifeOff(pl.st, p.adj)) : -1, ok ? 1 : 0, secs]);
+    if (on) { pl.st++; pl.a = t; }
+    pl.l = t; pl.re = ok ? 0 : 1; s.reviews++;
+  }
+  delete pl.due;
+  if (pl.h.length > 40) pl.h.splice(1, pl.h.length - 40);
+  pl.o = ok ? 0 : 1;
+  if (first && !ok) s.lapses++;
+  r.plan = pl; r.srs = s;
+  s.last = Date.now(); s.reps = pl.st;
+  const n = dueDay(p, r);
+  s.due = n == null ? null : dayTs(n); s.interval = n == null ? 0 : Math.max(0, n - t);
+}
 function level(r) {
-  const s = r.srs;
-  if (!s.reviews) return "new";
-  if (s.reps === 0 || s.interval < 1) return "l1";
-  if (s.interval < 3) return "l2";
-  if (s.interval < 10) return "l3";
-  if (s.interval < 30) return "l4";
-  return "l5";
+  if (isNew(r)) return "new";
+  const pl = planOf(r);
+  return pl.o || pl.re || !pl.st ? "l1" : "l" + Math.min(5, pl.st + 1);
 }
 const levelName = k => (LEVELS.find(l => l[0] === k) || [, ""])[1];
+
+/* ---------- Temas, casos y lo que toca ---------- */
+const topics = () => state.pages.filter(p => p.kind !== "case");
+const cases = () => state.pages.filter(p => p.kind === "case");
+const isLearned = p => p.rows.some(r => !isNew(r));
+const hasNew = p => !p.rows.length || p.rows.some(isNew);
+const dueRows = p => p.rows.filter(r => isDue(p, r));
+// Al pasar de examen a «la vida» se continúa según lo que ya aguantó la memoria, no según cuántos repasos hubo
+function setGoal(p, g) {
+  if (g === p.goal) return;
+  if (p.goal === "exam" && g === "life") p.rows.forEach(r => { if (r.plan && !isNew(r)) { const x = r.plan.a - r.plan.d0; let i = 0; while (lifeOff(i, p.adj) <= x) i++; r.plan = { ...r.plan, st: i }; } });
+  p.goal = g;
+  p.updatedAt = Date.now();
+}
+const allDue = () => topics().flatMap(p => dueRows(p).map(r => [p.id, r.id]));
+const nextDue = p => p.rows.reduce((m, r) => { const d = dueDay(p, r); return d != null && (m == null || d < m) ? d : m; }, null);
+// Día en que se aprendió el tema (null si no se ha aprendido, -1 si viene de la versión anterior)
+function bornDay(p) {
+  const done = p.rows.filter(r => !isNew(r));
+  if (!done.length) return null;
+  if (done.some(r => !r.plan || !r.plan.h.length || r.plan.h[0][1] !== 0)) return -1;
+  return Math.min(...done.map(r => r.plan.d0));
+}
+const allHist = () => topics().flatMap(p => p.rows.flatMap(r => r.plan ? r.plan.h : []));
+function metric7() {      // aciertos al primer intento el día 7
+  const h = allHist().filter(e => e[1] === 7 && e[0] > today() - 60).sort((a, b) => b[0] - a[0]).slice(0, 120);
+  return h.length >= 10 ? { pct: Math.round(100 * h.filter(e => e[2]).length / h.length), n: h.length } : null;
+}
+const struggling = () => { const m = metric7(); return !!m && m.pct < 60; };
+const capQ = () => struggling() ? 10 : 20;
+function secsPerQ() {     // 7 min por 15 preguntas, hasta medir los tuyos
+  const h = allHist().filter(e => e[1] !== 0 && e[3] > 0).slice(-200);
+  return h.length >= 15 ? h.reduce((a, e) => a + e[3], 0) / h.length : 28;
+}
+const mins = n => Math.max(1, Math.round(n * secsPerQ() / 60));
+
+/* ---------- La semana ---------- */
+const DAYTYPES = { normal: ["Normal", "1 bloque de repasos + 1 de tema nuevo", "1 h"], guardia: ["Guardia o posguardia", "Solo repasos, en ratos sueltos. Sin tema nuevo", "10 min"], finde: ["Fin de semana", "1 bloque de repasos + 1 de casos", "1 h"], examen: ["Antes de examen", "4 bloques: simulacro, corregir, fallos, simulacro", "2 h 30 con descanso"] };
+const DOW = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
+const examsOn = n => topics().filter(p => examDay(p) === n);
+function dayType(n) {
+  const c = state.cfg;
+  return c.days[isoOf(n)] || (examsOn(n + 1).length ? "examen" : c.week[dowOf(n)] || (dowOf(n) > 4 ? "finde" : "normal"));
+}
+const monday = n => n - dowOf(n);
+const bornOn = n => topics().filter(p => p.id !== "ejemplo" && bornDay(p) === n);
+const caseOn = n => cases().filter(p => p.cs.done === n);
+const casesReady = () => topics().filter(isLearned).length >= 3;     // los casos empiezan cuando hay temas que mezclar
+const START = [[3, "Medir cuánto tardas por repaso"], [4, "No saltarte ningún repaso del día 1"], [5, "5 días cumplidos de 7"], [5, "Comparar aciertos del día 21 con los del día 7"]];
+function weekGoal(mon) {
+  const b = topics().map(bornDay).filter(d => d > 0);
+  const k = b.length ? Math.round((mon - monday(Math.min(...b))) / 7) : 0;
+  return { k, n: k < 0 ? 3 : k < 4 ? START[k][0] : 5, meta: k >= 0 && k < 4 ? START[k][1] : "5 días cumplidos de 7" };
+}
+const activeOn = n => topics().some(p => p.rows.some(r => r.plan && r.plan.h.some(e => e[0] === n))) || caseOn(n).length > 0;
+const takesNew = n => dayType(n) === "normal" || (dayType(n) === "finde" && !casesReady());
+// Reparte los temas nuevos en los días que lo permiten: uno por día, primero los de examen más cercano
+function planNew(until) {
+  const t = today(), out = {}, wait = topics().filter(p => p.id !== "ejemplo" && hasNew(p) && !isLearned(p))
+    .sort((a, b) => (examDay(a) ?? 1e9) - (examDay(b) ?? 1e9) || a.createdAt - b.createdAt);
+  const free = n => takesNew(n) && !out[n] && !bornOn(n).length;
+  for (const p of wait) { const d = dayFrom(p.pday); if (d >= t && free(d)) out[d] = p; }
+  const rest = wait.filter(p => !Object.values(out).includes(p));
+  for (let mon = monday(t); mon <= until; mon += 7) {
+    let left = weekGoal(mon).n;
+    for (let d = mon; d < mon + 7; d++) left -= bornOn(d).length || (out[d] ? 1 : 0);
+    for (let d = Math.max(t, mon); d < mon + 7 && d <= until && left > 0 && rest.length; d++) if (free(d)) { out[d] = rest.shift(); left--; }
+  }
+  return out;
+}
+
+/* ---------- Reglas del método: qué falta para poder avanzar ---------- */
+function gate(p) {        // ¿hoy se puede aprender algo nuevo?
+  if (p && p.id === "ejemplo") return null;
+  const t = today(), n = allDue().length;
+  if (n) return n >= 60 ? `Se juntaron ${n} repasos: cero temas nuevos hasta ponerte al corriente, con 1 o 2 bloques al día.` : `Primero los repasos: te ${n === 1 ? "queda 1 pregunta" : `quedan ${n} preguntas`} de hoy.`;
+  const b = p && bornDay(p);
+  if (p && b != null && b !== t) return null;        // preguntas sueltas agregadas a un tema ya aprendido
+  const ty = dayType(t);
+  if (ty === "guardia") return "Hoy es guardia o posguardia: solo repasos, sin tema nuevo.";
+  if (ty === "examen") return "Hoy es día de antes del examen: nada de temas nuevos.";
+  if (ty === "finde" && casesReady() && !caseOn(t).length) return "Es fin de semana: primero tu bloque de casos.";
+  const other = bornOn(t).find(x => x !== p);
+  if (other) return `Hoy ya aprendiste «${other.title || "un tema"}». Un tema nuevo por día: más preguntas hoy son más repasos por meses.`;
+  return null;
+}
+const goalOk = p => p.goal === "life" || p.goal === "off" || (examDay(p) != null && examDay(p) > today());
+const blank = r => !htmlText(r.q).trim() && !htmlText(r.a).trim() && !r.note && !r.images.length;
+function need(p, k) {
+  const nw = p.rows.filter(r => isNew(r) && !blank(r)), learned = isLearned(p);
+  if (k === "R3") {
+    if (dueRows(p).length) return null;
+    const n = nextDue(p);
+    return !learned ? "Primero aprende el tema: pasos 1 a 4." : n ? `Todavía no toca. Próximo repaso: ${fmtDay(n)}. Olvidar un poco ayuda.` : "Este tema ya no tiene repasos programados.";
+  }
+  if (k === "R2" && !nw.length) return learned ? "Ya acertaste cada pregunta una vez. Un acierto y sigues: no lo repitas hoy." : "Escribe al menos una pregunta.";
+  if (!state.cfg.strict || k === "S" || (learned && !nw.length)) return null;
+  if (!p.title.trim()) return "Escribe el título del tema.";
+  if (!goalOk(p)) return p.goal === "exam" ? "Pon la fecha del examen (a partir de mañana)." : "Elige para qué lo repasas: para la vida o para un examen.";
+  if (k === "Q") return null;
+  if (!nw.length) return "Escribe al menos una pregunta.";
+  if (nw.some(r => !htmlText(r.q).trim())) return "Hay una respuesta sin su pregunta.";
+  if (nw.some(r => /_{2,}/.test(htmlText(r.q)))) return "Completa los espacios «___» de las preguntas.";
+  const und = nw.filter(r => !relevant(r)).length;
+  if (und) return `Decide si ${und === 1 ? "1 pregunta se queda" : `${und} preguntas se quedan`} o ${und === 1 ? "sale" : "salen"} (los botones están bajo cada una).`;
+  if (p.rows.length > capQ()) return `Tienes ${p.rows.length} preguntas y el máximo es ${capQ()}. Quita las que menos cambien tu conducta o divide el tema.`;
+  const g = gate(p);
+  if (g) return g;
+  if (k === "R1") return nw.some(r => r.plan) ? "Ya lo leíste una vez. Ahora recuerda, aunque falles." : null;
+  if (!learned && p.step !== "R1" && p.step !== "R2" && !nw.some(r => r.plan)) return "Primero lee el material una sola vez: paso 3.";
+  const na = nw.filter(r => !htmlText(r.a).trim()).length;
+  return na ? `Falta${na === 1 ? "" : "n"} ${plural(na, "respuesta")} por escribir.` : null;
+}
+// En modo estricto no se puede ver la respuesta antes de intentar recordarla
+const locked = (p, r) => state.cfg.strict && (isDue(p, r) || (isNew(r) && !blank(r) && (p.step === "R2" || !!r.plan)));
+
+/* ---------- ¿Sirve esta pregunta? ---------- */
+const KINDS = [
+  ["contraindicación", /contraindic|no (se )?(debe|deben|debes|das|dar|usar)|evita|adverso|toxicidad|intoxica/i],
+  ["dato de alarma", /alarma|urgen|emergen|grave|severidad|severo|complicaci|choque|referir|hospitaliz/i],
+  ["qué se hace primero", /primer[oa]? |inicial|qu[ée] (haces|hago|se hace|indicas|pides|exploras)|conducta|manejo|abordaje|c[óo]mo act[úu]as|siguiente paso/i],
+  ["tratamiento o dosis", /dosis|tratamiento|tratas|f[áa]rmaco|medicamento|elecci[óo]n|ant[íi]doto|esquema|v[íi]a de admin|profilaxis|previen|prevenir/i],
+  ["contraste", /diferenci|separa|distingu|\bvs\b|versus|a diferencia|compar/i],
+  ["diagnóstico", /diagn[óo]st|diagnostic|criterio|confirma|estudio|laboratorio|imagen|signo|s[íi]ntoma|cl[íi]nic|sospech|tr[íi]ada|punto de corte|\bTA\b/i],
+  ["caso", /paciente|embarazada|a[ñn]os|semanas|llega|acude|deja de/i],
+  ["el porqué", /por qu[ée]|explica|mecanismo|causa/i]
+];
+const WEAK = /historia de|etimolog|en qu[ée] a[ñn]o|qui[ée]n (descubri|describi|propuso)|definici[óo]n|concepto|generalidades|epidemiolog|sin[óo]nimo|clasificaci[óo]n hist/i;
+const kindOf = t => (KINDS.find(k => k[1].test(t)) || [])[0] || "";
+const relevant = r => { const t = htmlText(r.q); return r.rel === "y" || (!!kindOf(t) && !WEAK.test(t)); };
+const INTERR = /qué|cómo|cuál|cuánd|dónde|quién|cuánt|menciona|explica|describe|enumera|^¿?\s*((a|con|de|en|por|para)\s+)?(que|como|cual|cuando|donde|quien|cuant)/i;
+function coach(r) {       // reglas de la sección 6 del método
+  const q = htmlText(r.q).trim(), a = htmlText(r.a).trim(), out = [];
+  if (!q) return out;
+  if (/_{2,}/.test(q)) out.push("Completa el espacio «___».");
+  if (/^(¿\s*)?(todo sobre|todo lo de|generalidades|definici[óo]n de|concepto de|hablar? de)/i.test(q)) out.push("Muy amplia. Una idea por renglón: «¿Con qué TA se diagnostica?»");
+  else if (/[¿?]/.test(q) && !INTERR.test(q)) out.push("Se contesta con sí o no. Que obligue a producir: empieza con «¿Qué…?», «¿Cómo…?» o «¿Por qué…?»");
+  if ((q.match(/\?/g) || []).length > 1) out.push("Son dos preguntas. Sepáralas: una idea por renglón.");
+  if (a.split(/\s+/).length > 45) out.push("Respuesta larga: difícil decirla completa. Divídela en dos renglones.");
+  if (a && a.length < 4 && /^(s[íi]|no)\.?$/i.test(a)) out.push("La respuesta es sí o no. Pregunta el dato o el porqué.");
+  return out;
+}
+const TEMPL = [
+  ["Diagnóstico", t => `¿Con qué criterios se diagnostica ${t}?`],
+  ["Primero", t => `¿Qué haces primero ante ${t}?`],
+  ["Dosis", t => `¿Qué fármaco se usa en ${t} y a qué dosis?`],
+  ["Contraindicación", t => `¿Cuándo está contraindicado ___ en ${t}?`],
+  ["Alarma", t => `¿Qué dato de alarma en ${t} obliga a actuar ya?`],
+  ["Por qué", t => `¿Por qué ___ en ${t}?`],
+  ["Contraste", t => `¿Qué separa ${t} de ___?`],
+  ["Situación", t => `Paciente con ___: ¿qué haces y por qué?`]
+];
 
 /* ---------- Orden y filtro ---------- */
 function sortRows(p, rows) {
   const a = [...rows];
   const byC = (x, y) => x.createdAt - y.createdAt;
-  const now = Date.now();
+  const lv = r => +level(r).slice(1) || 0;
   switch (p.sort) {
     case "created": return a.sort(byC);
     case "created_desc": return a.sort((x, y) => byC(y, x));
     case "most": return a.sort((x, y) => y.srs.reviews - x.srs.reviews || byC(x, y));
     case "least": return a.sort((x, y) => x.srs.reviews - y.srs.reviews || byC(x, y));
     case "due": {
-      const k = r => isDue(r, now) ? [0, r.srs.due] : isNew(r) ? [1, r.createdAt] : [2, r.srs.due];
+      const k = r => { const d = dueDay(p, r); return isNew(r) ? [1, r.createdAt] : d != null && d <= today() ? [0, d] : [2, d ?? 1e9]; };
       return a.sort((x, y) => { const kx = k(x), ky = k(y); return kx[0] - ky[0] || kx[1] - ky[1]; });
     }
     case "hard":
-      return a.sort((x, y) => (isNew(x) - isNew(y)) || (x.srs.ease - y.srs.ease) || (y.srs.lapses - x.srs.lapses) || (x.srs.interval - y.srs.interval) || byC(x, y));
+      return a.sort((x, y) => (isNew(x) - isNew(y)) || (y.srs.lapses - x.srs.lapses) || (x.srs.ease - y.srs.ease) || (lv(x) - lv(y)) || byC(x, y));
     case "strong":
-      return a.sort((x, y) => (isNew(x) - isNew(y)) || (y.srs.interval - x.srs.interval) || (y.srs.ease - x.srs.ease) || byC(x, y));
+      return a.sort((x, y) => (isNew(x) - isNew(y)) || (lv(y) - lv(x)) || (x.srs.lapses - y.srs.lapses) || byC(x, y));
     default: return a.sort((x, y) => (x.order ?? 0) - (y.order ?? 0) || byC(x, y));
   }
 }
-function displayRows(p) {
-  let rows = sortRows(p, p.rows);
-  if (ui.dueOnly) rows = rows.filter(r => isDue(r) || isNew(r) || ui.session.has(r.id));
-  return rows;
-}
-
 /* =========================================================
    Barra lateral
    ========================================================= */
@@ -680,28 +1006,27 @@ function tickClock() {
   $("#cTime").textContent = fTime.format(now);
   const ds = fDateLong.format(now); $("#cDate").textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
 }
-function pageDue(p) { const now = Date.now(); return p.rows.filter(r => isDue(r, now)).length; }
-
 function renderSide() {
-  const total = state.pages.reduce((n, p) => n + pageDue(p), 0);
-  $("#todayCount").innerHTML = total ? `Para repasar hoy: <b>${total}</b> pregunta${total === 1 ? "" : "s"}` : "Nada pendiente por repasar hoy";
-
-  const q = ui.search.trim().toLowerCase();
-  const match = p => !q || (p.title || "").toLowerCase().includes(q) || (p.source || "").toLowerCase().includes(q);
-  const pages = [...state.pages].sort((a, b) => a.createdAt - b.createdAt);
+  const due = allDue().length;
+  $("#todayCount").innerHTML = due ? `Para repasar hoy: <b>${due}</b> pregunta${due === 1 ? "" : "s"}` : "Nada pendiente por repasar hoy";
+  const q = ui.search.trim().toLowerCase(), tab = ui.tab;
+  const match = p => (q ? (p.title || "").toLowerCase().includes(q) || (p.source || "").toLowerCase().includes(q) : tab === "new" ? hasNew(p) : isLearned(p));
+  const all = topics(), nNew = all.filter(hasNew).length, nRep = all.filter(isLearned).length;
+  $("#seg").innerHTML = [["new", "Por aprender", nNew], ["rep", "Para repasar", nRep]].map(([k, n, c]) => `<button data-sact="tab" data-tab="${k}" aria-pressed="${tab === k}" class="${tab === k && !q ? "on" : ""}">${n} <small>${c}</small></button>`).join("");
+  const pages = [...all].sort((a, b) => a.createdAt - b.createdAt);
+  const cnt = p => dueRows(p).length;
   const pageItem = (p, child) => {
-    const d = pageDue(p);
-    return `<div class="pitem${child ? " child" : ""}${p.id === state.currentPageId ? " on" : ""}" data-sact="open" data-pid="${p.id}">
+    const d = cnt(p), n = tab === "rep" && !d ? nextDue(p) : null;
+    return `<div class="pitem${child ? " child" : ""}${ui.view === "page" && p.id === state.currentPageId ? " on" : ""}" data-sact="open" data-pid="${p.id}">
       <span class="name${p.title ? "" : " empty"}">${esc(p.title || "Sin título")}</span>
-      ${d ? `<span class="badge" title="Preguntas para repasar hoy">${d}</span>` : ""}
+      ${d ? `<span class="badge" title="Preguntas para repasar hoy">${d}</span>` : n ? `<small class="nx">${fmtDay(n)}</small>` : ""}
       <button class="more" data-sact="pageMenu" data-pid="${p.id}" title="Opciones">⋯</button></div>`;
   };
   let h = "";
   for (const f of [...state.folders].sort((a, b) => a.createdAt - b.createdAt)) {
-    const fp = pages.filter(p => p.folderId === f.id && match(p));
-    if (q && !fp.length && !f.name.toLowerCase().includes(q)) continue;
-    const open = !f.collapsed || q;
-    const d = fp.reduce((n, p) => n + pageDue(p), 0);
+    const mine = pages.filter(p => p.folderId === f.id), fp = mine.filter(match);
+    if (!fp.length && (q ? !f.name.toLowerCase().includes(q) : mine.length || tab === "rep")) continue;
+    const open = !f.collapsed || q, d = fp.reduce((n, p) => n + cnt(p), 0);
     h += `<div class="folder${open ? " open" : ""}" data-sact="toggleFolder" data-fid="${f.id}">
       <span class="caret">▶</span><span class="name">${esc(f.name)}</span>
       ${d && !open ? `<span class="badge">${d}</span>` : ""}
@@ -709,42 +1034,39 @@ function renderSide() {
     if (open) h += fp.map(p => pageItem(p, true)).join("") || `<div class="treeempty" style="padding-left:34px">Sin temas</div>`;
   }
   const loose = pages.filter(p => !state.folders.some(f => f.id === p.folderId) && match(p));
-  if (loose.length && state.folders.length) h += `<div style="height:10px"></div>`;
+  if (loose.length && h) h += `<div style="height:10px"></div>`;
   h += loose.map(p => pageItem(p, false)).join("");
-  if (!h) h = `<div class="treeempty">${q ? "Sin resultados" : "Aún no hay temas"}</div>`;
-  $("#tree").innerHTML = h;
-
+  $("#tree").innerHTML = h || `<div class="treeempty">${q ? "Sin resultados" : tab === "new" ? "No hay temas por aprender. Crea uno." : "Aquí aparecen los temas que ya aprendiste."}</div>`;
   const lb = state.settings.lastBackup;
   $("#backupInfo").textContent = lb ? "Último respaldo: " + fmtAgo(lb) : "Aún no has exportado un respaldo";
+  $("#strictToggle").checked = !!state.cfg.strict;
 }
 
 /* =========================================================
    Página del tema
    ========================================================= */
-function rowHTML(r, p, nextCoverId) {
-  const lv = level(r);
-  const covered = ui.covered.has(r.id);
-  const revealed = ui.revealed.has(r.id);
-  const rated = ui.rated.get(r.id);
-  const hasExtra = !!(r.note || (r.images && r.images.length));
-  const open = ui.expanded.has(r.id) || (ui.showNotes && hasExtra);
-  const due = isDue(r);
-  const s = r.srs;
-
-  let meta = "";
-  if (isNew(r)) meta = "Nueva · sin repasar";
-  else meta = `${levelName(lv)} · repasada ${s.reviews} ${s.reviews === 1 ? "vez" : "veces"} · ` +
-    (due ? `<span class="duet">toca repasar</span>` : "próximo: " + fmtDue(s.due));
-
+function coachHTML(r) {
+  const t = htmlText(r.q).trim();
+  if (!t) return "";
+  const c = coach(r), k = kindOf(t), weak = WEAK.test(t);
+  return c.map(x => `<div class="co bad">${esc(x)}</div>`).join("") + (/_{2,}/.test(t) ? "" : relevant(r) ? (c.length ? "" : `<div class="co ok">✓ ${r.rel === "y" ? "Se queda" : "Sirve: " + k}</div>`)
+    : `<div class="co ask">${weak ? "Suele ser relleno. " : ""}¿Se la preguntarías a un paciente o vendría en tu examen?<span><button data-act="relY">Sí, se queda</button><button data-act="delRow">No, fuera</button></span></div>`);
+}
+function rowHTML(r, p) {
+  const lv = level(r), lk = locked(p, r), covered = lk || ui.covered.has(r.id);
+  const hasExtra = !!(r.note || r.images.length), open = !lk && (ui.expanded.has(r.id) || (ui.showNotes && hasExtra));
+  const s = r.srs, d = dueDay(p, r);
+  const meta = isNew(r) ? "" : `${levelName(lv)} · repasada ${plural(s.reviews, "vez", "veces")}` + (d == null ? "" : d <= today() ? ` · <span class="duet">toca hoy</span>` : ` · vuelve ${fmtDay(d)}`);
   return `<div class="row lv-${lv}" data-id="${r.id}">
     <div class="handle" draggable="true" title="Arrastra para cambiar el orden">⠿</div>
     <button class="ins" data-act="insAfter" tabindex="-1" title="Agregar una pregunta aquí debajo (Ctrl+Enter)">+</button>
     <div class="cell q">
       <div class="rt" contenteditable="true" spellcheck="true" lang="es" enterkeyhint="next" autocapitalize="sentences" data-f="q" data-ph="Escribe una pregunta…">${r.q}</div>
-      <div class="meta">${meta}</div>
+      <div class="coach">${isNew(r) && !lk ? coachHTML(r) : ""}</div>
+      ${meta ? `<div class="meta">${meta}</div>` : ""}
     </div>
     <div class="cell a">${covered
-      ? `<button class="cover${r.id === nextCoverId ? " next" : ""}" data-act="reveal" tabindex="-1">Di la respuesta en voz alta · luego toca para ver</button>`
+      ? `<button class="cover" data-act="reveal" tabindex="-1">${lk ? "Tapada hasta que la contestes" : "Tapada · toca para ver"}</button>`
       : `<div class="rt" contenteditable="true" spellcheck="true" lang="es" autocapitalize="sentences" data-f="a" data-ph="Respuesta…">${r.a}</div>`}
     </div>
     <div class="acts">
@@ -753,97 +1075,85 @@ function rowHTML(r, p, nextCoverId) {
       <button class="ic del" data-act="delRow" tabindex="-1" title="Eliminar fila">${IC.trash}</button>
       <button class="ic menu3" data-act="rowMenu" aria-label="Más opciones de esta pregunta">⋯</button>
     </div>
-    ${revealed && !rated ? `<div class="rate"><span>¿Qué tal la recordaste?</span>${GRADES.map(([g, n]) =>
-      `<button class="btn${g === 3 ? " primary" : ""}" data-act="rate" data-g="${g}">${n}<kbd>${g}</kbd><small>${fmtIv(schedule(s, g))}</small></button>`).join("")}</div>` : ""}
-    ${rated ? `<div class="rated">✓ Calificada «${GRADES[rated - 1][1]}» · próximo repaso: ${fmtDue(s.due)}</div>` : ""}
     ${open ? `<div class="extras"><div class="box">
       <div class="lbl">Nota · tip · ayuda</div>
       <textarea data-f="note" rows="1" placeholder="Una pista, mnemotecnia, ejemplo… ">${esc(r.note)}</textarea>
-      <div class="imgs">${(r.images || []).map((src, j) =>
+      <div class="imgs">${r.images.map((src, j) =>
         `<div class="im pend"><span>Imagen por descargar</span><img data-img="${esc(src)}" data-act="zoom" alt=""><button data-act="delImg" data-j="${j}" title="Quitar imagen">×</button></div>`).join("")}
         <button class="addimg" data-act="addImg">+ Imagen</button></div>
     </div></div>` : ""}
   </div>`;
 }
-
-function welcomeHTML() {
-  return `<div class="welcome">
-    <h1>Estudia con el método SQ3R</h1>
-    <p>Cada tema es una hoja con su título, la fuente y una tabla de preguntas y respuestas. Sigue los 5 pasos:</p>
-    <ol>
-      <li><b>Examinar</b>: hojea el material para ver el panorama.</li>
-      <li><b>Preguntar</b>: convierte los títulos en preguntas.</li>
-      <li><b>Leer</b>: busca y escribe las respuestas.</li>
-      <li><b>Recitar</b>: tapa las respuestas, dilas en voz alta y destápalas una por una.</li>
-      <li><b>Repasar</b>: la repetición espaciada te dice qué repasar cada día.</li>
-    </ol>
-    <p><button class="btn primary" data-act="newPage">+ Crear mi primer tema</button></p>
-  </div>`;
-}
-
-function renderMain() {
-  const el = $("#content");
-  const p = cur();
-  if (!p) { el.innerHTML = welcomeHTML(); renderDock(); $("#topTitle").textContent = ""; return; }
-
-  const rows = displayRows(p);
-  const now = Date.now();
-  const nDue = p.rows.filter(r => isDue(r, now)).length;
-  const nNew = p.rows.filter(isNew).length;
-  const nDom = p.rows.filter(r => level(r) === "l5").length;
-  const folder = state.folders.find(f => f.id === p.folderId);
-  const step = STEPS.find(s => s.k === p.step) || STEPS[0];
-  const anyVisible = rows.some(r => !ui.covered.has(r.id));
-  const anyCovered = rows.some(r => ui.covered.has(r.id));
-  const nextCover = rows.find(r => ui.covered.has(r.id));
-  const surveyOpen = ui.surveyOpen ?? (step.k === "S");
-
-  let empty = "";
-  if (!rows.length) {
-    if (ui.dueOnly && p.rows.length) {
-      const next = p.rows.filter(r => r.srs.due).sort((a, b) => a.srs.due - b.srs.due)[0];
-      empty = `<div class="emptyrows">🎉 No hay nada pendiente en este tema por hoy.${next ? " Próximo repaso: " + fmtDue(next.srs.due) + "." : ""}</div>`;
-    } else {
-      empty = `<div class="emptyrows">Aún no hay preguntas. Agrega la primera abajo.</div>`;
-    }
+// Para qué lo repaso: para la vida o para un examen, con las fechas que resultan
+function goalHTML(p) {
+  const t = today(), E = examDay(p), done = p.rows.filter(r => !isNew(r)), learned = done.length > 0;
+  const born = learned ? Math.min(...done.map(r => planOf(r).d0)) : null, d0 = born ?? t, st = learned ? Math.max(...done.map(r => planOf(r).st)) : -1;
+  let chips = "";
+  if (p.goal === "life" || (p.goal === "exam" && E != null && E > d0)) {
+    const off = p.goal === "life" ? lifeBase(p.adj) : examPlan(E - d0, p.adj).slice(0, 6), nx = learned ? nextDue(p) : null;
+    let later = 0;
+    const list = [[0, d0, learned]].concat(off.map((o, i) => {
+      if (!learned) return [o, d0 + o, false];
+      if (i < st) return [o, null, true];
+      if (p.goal === "exam") return [o, d0 + o, false];
+      later = i === st ? Math.max(nx ?? 0, 0) : later + lifeOff(i, p.adj) - lifeOff(i - 1, p.adj);
+      return [o, later, false];
+    }));
+    chips = `<div class="chips">${list.map(([o, d, ok]) => `<span class="${ok ? "ok" : ""}"><b>Día ${o}</b>${ok ? "✓ hecho" : d != null ? fmtDay(Math.max(d, t)) : ""}</span>`).join("")}${p.goal === "life" ? `<span><b>Después</b>cada 2 o 3 meses</span>` : `<span class="ex"><b>Examen</b>${fmtDay(E)}</span>`}</div>`;
+    if (!learned) chips += `<p class="mut">Fechas si lo aprendes hoy.</p>`;
   }
-
+  const b = (k, n) => `<button data-act="goal" data-g="${k}" aria-pressed="${p.goal === k}" class="${p.goal === k ? "on" : ""}">${n}</button>`;
+  return `<div class="goal"><div class="gr"><span>Repasarlo para</span><div class="segm">${b("life", "La vida")}${b("exam", "Un examen")}</div>${p.goal === "exam" ? `<label>Fecha <input type="date" data-act="exam" value="${esc(p.exam)}" min="${isoOf(t + 1)}"></label>` : ""}${p.goal === "off" ? `<span class="mut">Sin repasos</span>` : ""}</div>${p.goal === "exam" && E != null && E <= t ? `<p class="lock">Esa fecha ya pasó: pon otra o cámbialo a «La vida».</p>` : ""}${chips}</div>`;
+}
+// Lo único que toca hacer ahora en este tema, o por qué todavía no se puede
+function ctaHTML(p) {
+  const nDue = dueRows(p).length, nNew = p.rows.filter(isNew).length, learned = isLearned(p), i = STEPS.findIndex(s => s.k === p.step);
+  const nk = learned && !nNew ? null : ["Q", "R1", "R2", "R2"][i] || (nNew ? "R2" : null), why = nk && need(p, nk), over = p.rows.length > capQ() && nNew > 0;
+  const nx = nextDue(p);
+  return nDue ? `<div class="cta"><button class="btn primary big" data-act="reviewPage">Repasar ${plural(nDue, "pregunta")}</button><p class="mut">Nunca empieces un repaso releyendo: primero responde, aunque falles.</p></div>`
+    : nk ? `<div class="cta"><button class="btn big${why ? "" : " primary"}" data-act="step" data-k="${nk}">${nk === "Q" ? "Siguiente: escribir preguntas" : nk === "R1" ? "Empezar el pomodoro: leer una vez" : "Tapar y contestar de memoria"}</button>${why ? `<p class="lock">${esc(why)}</p>` : ""}${over ? `<button class="btn" data-act="split">Pasar las que sobran a un tema nuevo</button>` : ""}</div>`
+    : nx ? `<div class="cta"><p>✓ Al corriente. Próximo repaso: <b>${fmtDay(nx)}</b>. Olvidar un poco ayuda: no lo adelantes.</p></div>` : "";
+}
+function updateCta(p) { const el = $("#cta"), h = el && ctaHTML(p); if (el && el._h !== h) { el._h = h; el.innerHTML = h; } }
+function renderPage() {
+  const el = $("#content"), p = cur(), rows = sortRows(p, p.rows);
+  const nDue = dueRows(p).length, nNew = p.rows.filter(isNew).length, nDom = p.rows.filter(r => level(r) === "l5").length;
+  const learned = isLearned(p), folder = state.folders.find(f => f.id === p.folderId);
+  const k = nDue && learned ? "R3" : p.step, i = STEPS.findIndex(s => s.k === k), step = STEPS[i] || STEPS[0];
+  const anyVisible = rows.some(r => !ui.covered.has(r.id) && !locked(p, r));
+  const surveyOpen = ui.surveyOpen ?? (step.k === "S"), work = !learned || nNew > 0;
   el.innerHTML = `
-    <div class="crumb">${folder ? esc(folder.name) + " &nbsp;/&nbsp; " : ""}Creado el ${fDateMed.format(p.createdAt)}</div>
+    <div class="crumb">${folder ? esc(folder.name) + " &nbsp;/&nbsp; " : ""}${learned ? "Para repasar" : "Por aprender"} · creado el ${fDateMed.format(p.createdAt)}</div>
     <textarea class="title" data-f="title" rows="1" placeholder="Tema">${esc(p.title)}</textarea>
     <div class="source"><label>Fuente</label><input data-f="source" value="${esc(p.source)}" placeholder="Libro, capítulo, páginas, video, enlace…"></div>
-
-    <div class="steps">${STEPS.map((s, i) => `<button class="step${s.k === step.k ? " on" : ""}" data-act="step" data-k="${s.k}"><b>${i + 1}<i> · ${s.en}</i></b>${s.n}</button>`).join("")}</div>
+    ${goalHTML(p)}
+    <div class="steps">${STEPS.map((s, j) => { const w = s.k !== step.k && need(p, s.k); return `<button class="step${s.k === step.k ? " on" : ""}${w ? " no" : ""}" data-act="step" data-k="${s.k}"${w ? ` title="${esc(w)}"` : ""}><b>${j + 1}<i> · ${s.en}</i></b>${s.n}</button>`; }).join("")}</div>
     <div class="tip">${step.tip}</div>
-
+    <div id="cta">${ctaHTML(p)}</div>
     <details class="survey"${surveyOpen ? " open" : ""}><summary>Notas de exploración</summary>
       <textarea data-f="survey" rows="2" placeholder="Idea general, estructura, títulos importantes, lo que ya sé del tema…">${esc(p.surveyNotes)}</textarea>
     </details>
-
+    ${work ? `<div class="maker"><div class="mk"><b>Plantillas</b>${TEMPL.map(([n], j) => `<button data-act="templ" data-j="${j}">${n}</button>`).join("")}</div>
+      <div class="mk"><b>Claude</b><button data-act="claudeMake">Crear preguntas de mi material</button><button data-act="claudeCheck">Revisar cuáles sirven</button></div>
+      <details class="fix"><summary>¿Qué es relevante y cómo se pregunta?</summary>${relevHTML()}</details></div>` : ""}
     <div class="toolbar">
-      <button class="btn${anyVisible ? " primary" : ""}" data-act="coverAll">${anyVisible ? "Tapar respuestas" : "Destapar todas"}</button>
-      <label class="chk" title="Mostrar solo las preguntas que tocan hoy y las nuevas"><input type="checkbox" data-act="dueOnly"${ui.dueOnly ? " checked" : ""}> Solo las de hoy</label>
+      <button class="btn" data-act="coverAll">${anyVisible ? "Tapar respuestas" : "Destapar todas"}</button>
       <label class="chk" title="Mostrar las notas, tips e imágenes de todas las filas que tengan"><input type="checkbox" data-act="showNotes"${ui.showNotes ? " checked" : ""}> Notas</label>
       <span class="sp"></span>
       <label class="sort">Ordenar <select data-act="sort">${SORTS.map(([k, n]) => `<option value="${k}"${p.sort === k ? " selected" : ""}>${k === "manual" && matchMedia("(hover:none)").matches ? "Manual" : n}</option>`).join("")}</select></label>
     </div>
-    <div class="stats"><b>${p.rows.length}</b> pregunta${p.rows.length === 1 ? "" : "s"} · <b>${nDue}</b> para repasar hoy · <b>${nNew}</b> nueva${nNew === 1 ? "" : "s"} · <b>${nDom}</b> dominada${nDom === 1 ? "" : "s"}</div>
-
+    <div class="stats"><b>${p.rows.length}</b> de ${capQ()} preguntas · <b>${nDue}</b> para hoy · <b>${nNew}</b> sin aprender · <b>${nDom}</b> dominada${nDom === 1 ? "" : "s"}</div>
     <div class="table">
       <div class="thead"><div>Pregunta</div><div>Respuesta</div><div></div></div>
-      ${rows.map(r => rowHTML(r, p, nextCover && nextCover.id)).join("")}${empty}
+      ${rows.map(r => rowHTML(r, p)).join("") || `<div class="emptyrows">Aún no hay preguntas. Agrega la primera abajo, usa una plantilla o pídeselas a Claude.</div>`}
       <button class="addrow" data-act="addRow">+ Nueva pregunta</button>
     </div>
-    <div class="hint">${matchMedia("(hover:none)").matches ? (anyCovered ? "" : "Mantén presionado un texto para subrayarlo · <b>+</b> agrega una pregunta en ese lugar") : anyCovered
-      ? `<kbd>Espacio</kbd> destapar la siguiente · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> calificar`
+    <div class="hint">${matchMedia("(hover:none)").matches ? "Mantén presionado un texto para subrayarlo · <b>+</b> agrega una pregunta en ese lugar"
       : `<kbd>Enter</kbd> en la pregunta pasa a la respuesta · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> o <b>+</b> nueva pregunta debajo · selecciona texto para subrayarlo · arrastra <b>⠿</b> para reordenar`}</div>
-
-    <div class="legend">${LEVELS.map(([k, n]) => `<span class="lv-${k}" style="${legendVars(k)}"><i></i>${n}</span>`).join("")}</div>
-  `;
+    <div class="legend">${LEVELS.map(([k, n]) => `<span class="lv-${k}" style="${legendVars(k)}"><i></i>${n}</span>`).join("")}</div>`;
   $$("#content textarea").forEach(autosize);
   autosizeAll();
-  hydrateImages(); renderDock();
-  $("#topTitle").textContent = p.title;
+  hydrateImages();
   closeLtPop(); hideHL();
   ltApplyAll();
   ltSchedule(900);
@@ -855,45 +1165,570 @@ function legendVars(k) {
 
 function render() { renderSide(); renderMain(); }
 
+/* =========================================================
+   Navegación entre apartados
+   ========================================================= */
+const NAV = [
+  ["hoy", "Hoy", '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/>'],
+  ["semana", "Semana", '<path d="M4 5h16v15H4zM4 10h16M9 10v10M15 10v10"/>'],
+  ["temas", "Temas", '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>'],
+  ["casos", "Casos", '<path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/>'],
+  ["guia", "Guía", '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.7-.9 1.4v.3M12 16.7v.1"/>']
+];
+function go(v, id = null, push = true) {
+  document.body.classList.remove("drawer"); $("#toast").classList.remove("on");
+  if (ui.view === "ses" && v !== "ses") ses = null;
+  ui.view = v;
+  if (v === "page" && id && state.currentPageId !== id) { state.currentPageId = id; resetSession(); save(); }
+  if (v === "page" && cur() && cur().kind !== "case") ui.tab = isLearned(cur()) && !cur().rows.some(isNew) ? "rep" : hasNew(cur()) && !isLearned(cur()) ? "new" : ui.tab;
+  if (push) { const st = { v, id: v === "page" ? state.currentPageId : null }; pushView(st); }
+  render();
+  $("#main").scrollTop = 0;
+}
+function pushView(st) { try { window.history.pushState(st, ""); } catch (_) {} }
+addEventListener("popstate", e => {      // botón «atrás» del celular
+  if (!state) return;
+  $$(".overlay,.lightbox").forEach(x => x.remove());
+  const s = e.state || { v: "hoy" };
+  if (s.v === "ses" || (s.v === "page" && !state.pages.some(p => p.id === s.id))) return go("hoy", null, false);
+  go(s.v, s.id, false);
+});
+function renderNav() {
+  const on = ui.view === "page" ? (cur() && cur().kind === "case" ? "casos" : "temas") : ui.view;
+  const due = allDue().length;
+  const item = ([k, n, p]) => `<button data-nav="${k}" class="${on === k ? "on" : ""}"${on === k ? ' aria-current="page"' : ""}>${svg(p).replace(/19/g, "22")}<span>${n}</span>${k === "hoy" && due ? `<em>${due}</em>` : ""}</button>`;
+  $("#sidenav").innerHTML = NAV.filter(x => x[0] !== "temas").map(item).join("");
+  $("#tabs").innerHTML = NAV.map(item).join("");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-nav]");
+  if (!b) return;
+  if (b.dataset.nav === "temas") document.body.classList.toggle("drawer");
+  else go(b.dataset.nav);
+});
+
+function topTitle() {     // en el celular el título sube a la barra cuando ya no se ve
+  const t = $("textarea.title");
+  $("#topTitle").classList.toggle("on", ui.view === "page" ? !!t && t.getBoundingClientRect().bottom < 54 : ui.view !== "ses");
+}
+function renderMain() {
+  const v = ui.view, el = $("#content");
+  document.body.classList.toggle("inses", v === "ses");
+  renderNav();
+  $("#topTitle").textContent = v === "page" && cur() ? cur().title || (cur().kind === "case" ? "Caso" : "") : (NAV.find(n => n[0] === v) || [, ""])[1];
+  topTitle();
+  if (v !== "page") { closeLtPop(); hideHL(); LT.ranges.clear(); ltRebuild(); }
+  if (v === "hoy") el.innerHTML = hoyHTML();
+  else if (v === "semana") el.innerHTML = semanaHTML();
+  else if (v === "casos") el.innerHTML = casosHTML();
+  else if (v === "guia") el.innerHTML = guiaHTML();
+  else if (v === "ses") return renderSes();
+  else if (!cur()) { ui.view = "hoy"; return renderMain(); }
+  else if (cur().kind === "case") { el.innerHTML = casoHTML(cur()); autosizeAll(); }
+  else renderPage();
+}
+
+/* ---------- Hoy ---------- */
+const typeSelect = (n, lbl) => `<select data-act="dayType" data-day="${n}" aria-label="${lbl || "Tipo de día"}">${Object.entries(DAYTYPES).map(([k, d]) => `<option value="${k}"${dayType(n) === k ? " selected" : ""}>${d[0]}</option>`).join("")}</select>`;
+function task(n, done, title, sub, btn) {
+  return `<li class="task${done ? " done" : ""}"><span class="tn">${done ? "✓" : n}</span><div><b>${title}</b><p>${sub}</p></div>${btn || ""}</li>`;
+}
+function hoyHTML() {
+  const t = today(), ty = dayType(t), due = allDue(), g = gate(null), plan = planNew(t), learnt = bornOn(t), wk = weekGoal(monday(t));
+  const did = topics().some(p => p.rows.some(r => r.plan && r.plan.h.some(e => e[0] === t && e[1] !== 0)));
+  const nTop = new Set(due.map(d => d[0])).size;
+  let n = 0; const li = [];
+  const exam = examsOn(t + 1);
+  li.push(task(++n, !due.length, ty === "examen" ? "Simulacro, corregir y repetir fallos" : "Repasos",
+    due.length ? `${plural(due.length, "pregunta")} de ${plural(nTop, "tema")}, mezcladas · unos ${mins(due.length)} min` : did ? "Hechos. Lo que fallaste vuelve mañana." : "Hoy no toca ninguno.",
+    due.length ? `<button class="btn primary" data-act="review">Empezar</button>` : ""));
+  if (ty === "examen") {
+    const ids = exam.length ? exam : topics().filter(p => p.goal === "exam" && examDay(p) > t);
+    const q = ids.flatMap(p => p.rows.filter(r => !isNew(r))).length;
+    li.push(task(++n, false, "Simulacro final", q ? `${plural(q, "pregunta")} sin repetir fallos, para medir cómo vas` : "Aún no hay temas de examen aprendidos", q && !due.length ? `<button class="btn" data-act="sim">Empezar</button>` : ""));
+  }
+  if (ty === "finde" && casesReady()) {
+    const c = caseOn(t).length;
+    li.push(task(++n, !!c, "Un bloque de casos", c ? "Hecho." : "Mezcla temas que se confundan entre sí, con reflexión estructurada.", c ? "" : `<button class="btn" data-act="newCase"${due.length ? " disabled" : ""}>Resolver un caso</button>`));
+  }
+  if (takesNew(t) || learnt.length || (ty === "finde" && caseOn(t).length)) {
+    const p = plan[t] || planNew(t + 13)[Object.keys(planNew(t + 13))[0]];
+    if (learnt.length) li.push(task(++n, true, "Tema nuevo", `Aprendiste ${learnt.map(x => `«${esc(x.title || "Sin título")}»`).join(", ")}. Primer repaso: mañana, después de dormir.`));
+    else li.push(task(++n, false, "Tema nuevo", (p ? `Sigue «${esc(p.title || "Sin título")}»` : "Un solo tema, máximo " + capQ() + " preguntas") + (g ? `<br><span class="lock">${esc(g)}</span>` : ""),
+      p ? `<button class="btn${g ? "" : " primary"}" data-act="open" data-pid="${p.id}">${g ? "Preparar" : "Estudiar"}</button>` : `<button class="btn${g ? "" : " primary"}" data-act="newPage">Crear tema</button>`));
+  }
+  const past = topics().filter(p => p.goal === "exam" && examDay(p) != null && examDay(p) <= t && isLearned(p));
+  const m = metric7(), days = [0, 1, 2, 3, 4, 5, 6].filter(i => activeOn(monday(t) + i)).length;
+  const nw = [0, 1, 2, 3, 4, 5, 6].reduce((a, i) => a + bornOn(monday(t) + i).length, 0);
+  const ds = fDateLong.format(Date.now()).replace(/ de \d{4}$/, "");
+  return `<div class="view"><h1>${ds.charAt(0).toUpperCase() + ds.slice(1)}</h1>
+    <div class="dayrow"><span>Hoy es un día</span>${typeSelect(t)}<span class="mut">${DAYTYPES[ty][1]} · ${DAYTYPES[ty][2]}</span></div>
+    ${past.map(p => `<div class="note"><b>Ya pasó el examen de «${esc(p.title)}».</b> ¿Qué hacemos con sus repasos?<div class="bts"><button class="btn primary" data-act="afterExam" data-pid="${p.id}" data-g="life">Conservarlo para la vida</button><button class="btn" data-act="afterExam" data-pid="${p.id}" data-g="off">Dejar de repasarlo</button></div></div>`).join("")}
+    <ol class="tasks">${li.join("")}</ol>
+    <h2>Cómo vas</h2>
+    <div class="kpis">
+      <div><b>${m ? m.pct + "%" : "—"}</b><span>Aciertos al primer intento el día 7</span><p>${!m ? "Aparece cuando repases al menos 10 preguntas de día 7. Es el único número que necesitas vigilar." : m.pct < 60 ? "Demasiadas preguntas o mal entendidas. Tus temas nuevos bajan a 10 preguntas y llevan un repaso extra el día 3." : m.pct <= 90 ? "Zona correcta. No cambies nada." : "Vas sobrado. Sube la dificultad con más casos."}</p></div>
+      <div><b>${nw} de ${wk.n}</b><span>Temas nuevos esta semana</span><p>${wk.k >= 0 && wk.k < 4 ? `Semana ${wk.k + 1} de arranque. ` : ""}Meta: ${wk.meta.charAt(0).toLowerCase() + wk.meta.slice(1)}.</p></div>
+      <div><b>${days} de 7</b><span>Días cumplidos</span><p>${plural(Object.keys(state.cfg.pomos).filter(k => dayOf(+k) === t).length, "pomodoro")} hoy. Cada pregunta te toma unos ${Math.round(secsPerQ())} segundos.</p></div>
+    </div></div>`;
+}
+
+/* ---------- Semana ---------- */
+function semanaHTML() {
+  const t = today(), mon = monday(t) + 7 * (ui.week || 0), plan = planNew(mon + 6), wk = weekGoal(mon);
+  const load = {};
+  for (const p of topics()) for (const r of p.rows) { const d = dueDay(p, r); if (d != null) { const k = Math.max(d, t); load[k] = (load[k] || 0) + 1; } }
+  for (const [d, p] of Object.entries(plan)) load[+d + 1] = (load[+d + 1] || 0) + Math.min(capQ(), p.rows.filter(r => !blank(r)).length || 15);
+  let tot = 0, nw = 0;
+  const rows = [0, 1, 2, 3, 4, 5, 6].map(i => {
+    const n = mon + i, ty = dayType(n), past = n < t, born = bornOn(n), pl = plan[n], did = activeOn(n), q = past ? 0 : load[n] || 0;
+    tot += q; nw += born.length + (pl ? 1 : 0);
+    const L = [];
+    if (past) L.push(did ? "✓ Estudiaste" : "Sin actividad");
+    else L.push(q ? `<b>${plural(q, "repaso")}</b> · unos ${mins(q)} min` : "Sin repasos programados");
+    born.forEach(p => L.push(`✓ Tema nuevo: <button class="lk" data-act="open" data-pid="${p.id}">${esc(p.title || "Sin título")}</button>`));
+    if (!past && pl) L.push(`Tema nuevo: <button class="lk" data-act="planMenu" data-pid="${pl.id}" data-day="${n}">${esc(pl.title || "Sin título")} ▾</button>`);
+    else if (!past && !born.length && takesNew(n)) L.push(`<button class="lk" data-act="planAdd" data-day="${n}">+ Elegir tema nuevo</button>`);
+    if (ty === "finde" && (casesReady() || caseOn(n).length)) L.push(caseOn(n).length ? "✓ Caso resuelto" : past ? "Sin caso" : "1 bloque de casos");
+    examsOn(n).forEach(p => L.push(`<span class="exam">Examen: ${esc(p.title || "Sin título")}</span>`));
+    if (ty === "examen" && !past) L.push("Simulacro, corregir, fallos, simulacro");
+    return `<div class="day${n === t ? " now" : ""}${past ? " past" + (did || born.length ? "" : " nada") : ""}"><div class="dn"><b>${DOW[i]}</b><span>${fDateShort.format(dayTs(n)).replace(/^\S+\s/, "")}</span></div><div class="dl">${L.map(x => `<div>${x}</div>`).join("")}</div>${past ? "" : typeSelect(n, "Tipo de día: " + DOW[i])}</div>`;
+  });
+  return `<div class="view"><h1>Tu semana</h1>
+    <div class="dayrow"><button class="btn" data-act="week" data-w="-1"${(ui.week || 0) <= -4 ? " disabled" : ""}>←</button><b>${fDateShort.format(dayTs(mon)).replace(/^\S+\s/, "")} – ${fDateShort.format(dayTs(mon + 6)).replace(/^\S+\s/, "")}</b><button class="btn" data-act="week" data-w="1"${(ui.week || 0) >= 8 ? " disabled" : ""}>→</button></div>
+    <p class="mut">${wk.k >= 0 && wk.k < 4 ? `Semana ${wk.k + 1} de arranque: ` : ""}${nw} de ${wk.n} temas nuevos, contando los planeados · ${plural(tot, "repaso")} por hacer, unos ${tot ? mins(tot) : 0} min en total. Meta: ${wk.meta.charAt(0).toLowerCase() + wk.meta.slice(1)}.</p>
+    <div class="days">${rows.join("")}</div>
+    <p class="mut">Marca aquí tus guardias y la app reacomoda los temas nuevos. Los repasos se quedan en su fecha; si te atrasas unos días no pasa nada.</p>
+    <details class="fix"><summary>Mi semana normal</summary><p class="mut">Se repite todas las semanas, salvo los días que cambies arriba.</p>${DOW.map((d, i) => `<label class="wk"><span>${d}</span><select data-act="weekType" data-i="${i}">${["normal", "guardia", "finde"].map(k => `<option value="${k}"${(state.cfg.week[i] || (i > 4 ? "finde" : "normal")) === k ? " selected" : ""}>${DAYTYPES[k][0]}</option>`).join("")}</select></label>`).join("")}</details></div>`;
+}
+
+/* ---------- Casos ---------- */
+const CASE_STEPS = [
+  ["texto", "El caso", "Escribe o pega el caso. No anotes datos que identifiquen al paciente."],
+  ["dx", "1. Tu diagnóstico más probable", "Decídete por uno antes de seguir."],
+  ["favor", "2. ¿Qué datos lo apoyan?", ""],
+  ["contra", "3. ¿Qué datos no cuadran?", ""],
+  ["falta", "4. ¿Qué esperarías encontrar y no está?", ""],
+  ["alt1", "5a. Primera alternativa: a favor, y qué no cuadra o falta", "Pásala por el mismo filtro."],
+  ["alt2", "5b. Segunda alternativa: a favor, y qué no cuadra o falta", ""],
+  ["dec", "6. Decide: diagnóstico final y conducta", "Con el paciente, decide siempre con la guía y tu supervisor."]
+];
+const filled = s => String(s || "").trim().length > 2;
+function mixTopics() {     // temas aprendidos de materias distintas, para mezclarlos
+  const a = topics().filter(isLearned), out = [], seen = new Set();
+  const k = today() % Math.max(1, a.length), rot = [...a.slice(k), ...a.slice(0, k)];
+  for (const p of rot) if (out.length < 3 && !seen.has(p.folderId || p.id)) { out.push(p); seen.add(p.folderId || p.id); }
+  for (const p of rot) if (out.length < 3 && !out.includes(p)) out.push(p);
+  return out;
+}
+function casosHTML() {
+  const c = [...cases()].sort((a, b) => b.createdAt - a.createdAt), mix = mixTopics();
+  return `<div class="view"><h1>Casos</h1>
+    <p>El repaso con preguntas sirve más para datos que para razonar. Los casos mezclados lo compensan: un bloque fijo cada fin de semana.</p>
+    ${mix.length ? `<div class="note"><b>Mezcla para hoy:</b> ${mix.map(p => esc(p.title || "Sin título")).join(" · ")}</div>` : ""}
+    <div class="bts"><button class="btn primary" data-act="newCase">+ Nuevo caso</button><button class="btn" data-act="claudeCase"${mix.length ? "" : " disabled"}>Pedirle un caso a Claude</button></div>
+    <div class="list">${c.map(p => `<button data-act="open" data-pid="${p.id}"><span>${esc(p.title || p.cs.texto.slice(0, 70) || "Caso sin escribir")}</span><small>${p.cs.done ? "Resuelto " + fmtDay(p.cs.done) : "En curso"}</small></button>`).join("") || `<p class="mut">Aún no hay casos. Puedes usar los de tus libros, los de tu banco de preguntas o uno que viste en el hospital.</p>`}</div></div>`;
+}
+function casoHTML(p) {
+  const c = p.cs, strict = state.cfg.strict; let open = true;
+  const ta = ([k, t, h]) => {
+    const show = open || !strict || c[k];
+    if (!filled(c[k])) open = false;
+    return show ? `<label class="cf"><b>${t}</b>${h ? `<small>${h}</small>` : ""}<textarea data-cf="${k}" rows="${k === "texto" ? 4 : 2}">${esc(c[k])}</textarea></label>` : `<div class="cf wait">${t}<small>Se abre al completar el paso anterior</small></div>`;
+  };
+  const body = CASE_STEPS.map(ta).join(""), ready = CASE_STEPS.every(([k]) => filled(c[k]));
+  return `<div class="view"><textarea class="title" data-f="title" rows="1" placeholder="Nombre del caso">${esc(p.title)}</textarea>
+    <p class="mut">Contesta en orden. Cada paso se abre al completar el anterior.</p>${body}
+    ${ready || c.done ? `<div class="note">${c.sol ? `<b>Solución</b><p class="pre">${esc(c.sol)}</p><p class="mut">Verifica dosis y conductas con la guía vigente.</p>` : `<b>Ahora verifica</b> con la guía, tu libro o la solución del caso.`}</div>
+      <button class="btn" data-act="claudeCrit">Pedirle a Claude que critique mi razonamiento</button>
+      <label class="cf"><b>Qué corriges o te llevas</b><small>La corrección que sirve incluye la respuesta correcta, no solo «bien o mal».</small><textarea data-cf="ver" rows="2">${esc(c.ver)}</textarea></label>
+      ${c.done ? `<p class="mut">✓ Resuelto ${fmtDay(c.done)}</p>` : `<button class="btn primary" data-act="caseDone"${filled(c.ver) ? "" : " disabled"}>Terminar caso</button>`}` : `<div class="cf wait">Verifica</div>`}
+    <div class="bts"><button class="btn" data-nav="casos">← Todos los casos</button><button class="btn danger" data-act="delCase">Eliminar</button></div></div>`;
+}
+function newCase(cs = {}) {
+  const p = newPage(); p.kind = "case"; p.cs = Object.assign(blankCase(), cs);
+  state.pages.push(p); state.currentPageId = p.id; save();
+  if (!pomo.end) pomoStart("caso");
+  go("page", p.id);
+}
+
+/* =========================================================
+   Sesión: contestar de memoria, una por una
+   ========================================================= */
+let ses = null;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function startSes(kind, items) {
+  if (!items.length) return;
+  ses = { kind, queue: shuffle([...items]), total: items.length, done: 0, first: new Map(), shown: false, at: Date.now(), t0: Date.now() };
+  if (!pomo.end || pomo.phase === "rest") pomoStart(kind === "learn" ? "nuevo" : dayType(today()) === "guardia" ? "guardia" : "repaso");
+  go("ses");
+}
+function startLearn(p) {
+  const why = need(p, "R2");
+  if (why) return toast(why);
+  p.step = "R2"; p.rows = p.rows.filter(r => !blank(r));
+  if (!isLearned(p)) p.adj = struggling() ? "3" : "";
+  save();
+  startSes("learn", p.rows.filter(isNew).map(r => [p.id, r.id]));
+}
+const sesItem = () => { for (; ses.queue.length; ses.queue.shift()) { const p = state.pages.find(x => x.id === ses.queue[0][0]), r = p && rowById(p, ses.queue[0][1]); if (r) return [p, r]; } return null; };
+function renderSes() {
+  const el = $("#content"), it = sesItem();
+  if (!it) { el.innerHTML = sesEndHTML(); hydrateImages(); return; }
+  const [p, r] = it, left = new Set(ses.queue.map(x => x[1])).size, again = ses.first.has(r.id);
+  const wait = state.cfg.strict && !ses.shown ? Math.max(0, 4000 - (Date.now() - ses.at)) : 0;
+  const pl = planOf(r), lbl = ses.kind === "learn" ? "Día 0" : ses.kind === "sim" ? "Simulacro" : pl.re && pl.l < today() ? "Falló la vez pasada" : `Repaso ${pl.st + 1}`;
+  el.innerHTML = `<div class="ses"><div class="sestop"><button class="btn" data-act="sesExit">Salir</button><div class="bar"><i style="width:${100 * (ses.total - left) / ses.total}%"></i></div><span>${ses.total - left} de ${ses.total}</span></div>
+    <div class="crumb">${esc(p.title || "Sin título")} · ${lbl}${again ? " · otra vez, hasta acertar" : ""}</div>
+    <div class="sesg"><div class="sq">${r.q || "<i>Sin pregunta</i>"}</div>
+    <div class="sa">${ses.shown ? `<div class="ans">${r.a || "<i>Sin respuesta escrita</i>"}</div>${r.note ? `<p class="snote">${esc(r.note).replace(/\n/g, "<br>")}</p>` : ""}${r.images.length ? `<div class="imgs">${r.images.map(x => `<div class="im pend"><span>Imagen por descargar</span><img data-img="${esc(x)}" data-act="zoom" alt=""></div>`).join("")}</div>` : ""}` : `<div class="hush">Di la respuesta completa y en voz baja</div>`}</div></div>
+    <div class="sesb">${ses.shown ? `<div class="q">¿La dijiste completa antes de ver?</div><button class="btn no" data-act="sesNo">No, o me faltó algo<kbd>1</kbd></button><button class="btn primary" data-act="sesOk">Sí, completa<kbd>2</kbd></button>`
+      : `<button class="btn primary big" data-act="sesShow"${wait ? " disabled" : ""}>${wait ? "Primero dila…" : "Ver respuesta"}</button>`}</div></div>`;
+  hydrateImages();
+  clearTimeout(ses.timer);
+  if (wait) ses.timer = setTimeout(() => { const b = $('[data-act="sesShow"]'); if (b) { b.disabled = false; b.textContent = "Ver respuesta"; } }, wait);
+}
+function sesShow() { if (!ses || ses.shown || ($('[data-act="sesShow"]') || {}).disabled) return; ses.shown = true; renderSes(); }
+function sesRate(ok) {
+  if (!ses || !ses.shown) return;
+  const it = sesItem(); if (!it) return renderSes();
+  const [p, r] = it, x = ses.queue.shift();
+  if (!ses.first.has(r.id)) ses.first.set(r.id, { ok, p: p.id });
+  if (ses.kind !== "sim") {
+    answer(p, r, ok, Math.min(180, Math.round((Date.now() - ses.at) / 1000)));
+    p.updatedAt = Date.now(); save();
+    if (!ok) ses.queue.push(x);            // se repite hasta un acierto
+  }
+  ses.shown = false; ses.at = Date.now();
+  if (!sesItem()) finishSes();
+  render(); $("#main").scrollTop = 0;
+}
+function finishSes() {
+  for (const id of new Set([...ses.first.values()].map(x => x.p))) {
+    const p = state.pages.find(x => x.id === id);
+    if (p && ses.kind === "learn" && !p.rows.some(isNew)) { p.step = "R3"; save(); }
+  }
+}
+function sesEndHTML() {
+  const f = [...ses.first.entries()], ok = f.filter(x => x[1].ok).length, bad = f.filter(x => !x[1].ok).map(([id, x]) => [state.pages.find(p => p.id === x.p), id]).filter(x => x[0]).map(([p, id]) => [p, rowById(p, id)]).filter(x => x[1]);
+  const p = ses.kind === "learn" && f.length ? state.pages.find(x => x.id === f[0][1].p) : null, nx = p && nextDue(p);
+  return `<div class="view"><h1>${ses.kind === "learn" ? "Tema aprendido" : ses.kind === "sim" ? "Simulacro terminado" : "Repaso terminado"}</h1>
+    <p><b>${ok} de ${f.length}</b> al primer intento (${f.length ? Math.round(100 * ok / f.length) : 0}%).${ses.kind === "sim" ? "" : " Ya acertaste todas una vez: aquí se detiene la sesión, aunque te sientas inseguro."}</p>
+    ${p ? `<p>${nx ? `Siguiente repaso: <b>${fmtDay(nx)}</b>${nx === today() + 1 ? ", después de dormir" : ""}.` : "No quedan repasos antes del examen."}</p>` : ""}
+    ${bad.length ? `<h2>${ses.kind === "sim" ? "Corrige con la respuesta completa" : "Lo que falló vuelve mañana"}</h2><div class="fails">${bad.map(([, r]) => `<div><b>${r.q}</b><div>${r.a}</div></div>`).join("")}</div>` : ""}
+    <div class="note">Descansa 5 minutos. No escribas resúmenes. Si te costó y fallaste, el método está funcionando.</div>
+    <div class="bts"><button class="btn primary" data-nav="hoy">Volver a Hoy</button>${bad.length ? `<button class="btn" data-act="claudeFails">Preguntarle a Claude por mis fallos</button>` : ""}</div></div>`;
+}
+
+/* =========================================================
+   Pomodoro
+   ========================================================= */
+const POMO = { nuevo: ["Tema nuevo", 25], repaso: ["Repasos", 25], caso: ["Casos", 25], prep: ["Preparar preguntas", 10], guardia: ["Guardia", 10] };
+let pomo = { end: 0 }, pomoAudio = null, wake = null;
+const pomoSave = () => { try { localStorage.setItem("sq3r-pomo", JSON.stringify(pomo)); } catch (_) {} };
+function pomoLoad() { try { const x = JSON.parse(localStorage.getItem("sq3r-pomo")); if (x && typeof x.end === "number" && (POMO[x.kind] || !x.end)) pomo = x; } catch (_) {} }
+function pomoStart(kind, phase = "work") {
+  const m = phase === "rest" ? 5 : POMO[kind][1];
+  pomo = { kind, phase, start: Date.now(), end: Date.now() + m * MIN, left: 0, said: 0 };
+  try { pomoAudio = pomoAudio || new AudioContext(); pomoAudio.resume(); } catch (_) {}
+  pomoSave(); pomoTick(); wakeLock();
+}
+function pomoPause() { pomo.left ? (pomo.end = Date.now() + pomo.left, pomo.left = 0) : (pomo.left = Math.max(1, pomo.end - Date.now())); pomoSave(); pomoTick(); wakeLock(); }
+function pomoStop() { pomo = { end: 0 }; pomoSave(); pomoTick(); wakeLock(); }
+async function wakeLock() {      // la pantalla no se apaga mientras corre el bloque
+  try {
+    if (pomo.end && !pomo.left && !document.hidden) { if (!wake) { wake = await navigator.wakeLock.request("screen"); wake.addEventListener("release", () => wake = null); } }
+    else if (wake) { await wake.release(); wake = null; }
+  } catch (_) {}
+}
+function beep() {
+  try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (_) {}
+  try { [0, .25, .5].forEach(d => { const o = pomoAudio.createOscillator(), g = pomoAudio.createGain(), t = pomoAudio.currentTime + d; o.frequency.value = 660; g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(pomoAudio.destination); o.start(t); o.stop(t + .23); }); } catch (_) {}
+}
+const PHASES = [[0, "Lee una sola vez"], [10, "Tapa y contesta"], [20, "Solo los fallos"]];
+function pomoTick() {
+  if (!state) return;
+  const b = $("#pomoBtn"), ic = svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>').replace(/19/g, "22");
+  if (!pomo.end) { b.className = "tb"; b.innerHTML = ic; b.setAttribute("aria-label", "Pomodoro"); return; }
+  let left = pomo.left || pomo.end - Date.now();
+  if (left <= 0) {
+    const { kind, phase, end } = pomo, late = Date.now() - end > 10 * MIN;
+    if (phase === "work") {
+      if (kind !== "prep") { state.cfg.pomos[end] = kind; save(); }
+      if (late || kind === "prep" || kind === "guardia") pomoStop(); else pomoStart(kind, "rest");
+      if (!late) { beep(); toast(kind === "prep" ? "Se acabó la preparación. Quédate con las preguntas que tengas y empieza a contestar." : "Bloque terminado. Descansa 5 minutos."); }
+    } else { pomoStop(); if (!late) { beep(); toast("Terminó el descanso."); } }
+    if (ui.view === "hoy") renderMain();
+    return;
+  }
+  const s = Math.ceil(left / 1000), txt = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  let name = pomo.phase === "rest" ? "Descanso" : POMO[pomo.kind][0];
+  if (pomo.phase === "work" && pomo.kind === "nuevo") {
+    const el = 25 - left / MIN, i = el >= 20 ? 2 : el >= 10 ? 1 : 0;
+    name = PHASES[i][1];
+    if (i > pomo.said) { pomo.said = i; pomoSave(); beep(); toast(i === 1 ? "Minuto 10: deja de leer. Tapa las respuestas y contesta." : "Minuto 20: repite solo los fallos hasta acertar una vez."); }
+  }
+  b.className = "tb run" + (pomo.phase === "rest" ? " rest" : "") + (pomo.left ? " paus" : "");
+  b.innerHTML = `${ic}<b>${txt}</b><span class="t">${pomo.left ? "En pausa" : name}</span>`;
+  b.setAttribute("aria-label", `Pomodoro: ${name}, quedan ${txt}`);
+}
+$("#pomoBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  const it = pomo.end ? [{ title: pomo.phase === "rest" ? "Descanso" : POMO[pomo.kind][0] }, { label: pomo.left ? "Continuar" : "Pausar", fn: pomoPause }, { label: "Terminar", fn: pomoStop }, "-"] : [];
+  showMenu($("#pomoBtn"), [...it, { title: "Empezar un bloque" }, ...Object.entries(POMO).map(([k, [n, m]]) => ({ label: `${n} · ${m} min`, fn: () => pomoStart(k) }))]);
+});
+setInterval(pomoTick, 1000);
+
+/* =========================================================
+   Claude: la app escribe la petición con las reglas del método y luego acomoda la respuesta
+   ========================================================= */
+const REGLAS = n => `Reglas del método (reaprendizaje sucesivo):
+- Un solo tema y máximo ${n} preguntas.
+- Prioriza lo que cambia una conducta: cómo se diagnostica, qué se hace primero, dosis, contraindicaciones y datos de alarma.
+- Deja fuera lo que nunca se le preguntaría a un paciente ni vendría en un examen.
+- Una idea por renglón. Nada de "todo sobre…" ni "definición de…".
+- Que obligue a producir la respuesta: nunca preguntas de sí o no ni de opción múltiple.
+- Pregunta el porqué, contrasta lo que se confunde y pon algunas en situación clínica.
+- Respuestas cortas (máximo 25 palabras) que se puedan decir en voz alta completas.
+- Usa el material que te doy. No inventes datos; si una dosis o criterio no está claro o difiere de la guía vigente, escribe "(verificar)".`;
+const PROY = () => `Eres mi tutor de medicina y sigues mi método de estudio: reaprendizaje sucesivo.
+${REGLAS(20)}
+Cómo trabajar conmigo:
+- Antes de darme una respuesta, pídeme que la diga de memoria. Después corrige con la respuesta completa, no solo "bien o mal".
+- No me hagas resúmenes para releer. Si te pido un resumen, dame preguntas.
+- Repaso en los días 1, 7, 21 y 60, o según la fecha de mi examen. Un acierto por pregunta y sigo.
+- En los casos usa reflexión estructurada: diagnóstico más probable, qué lo apoya, qué no cuadra, qué falta, dos alternativas y decisión.
+- Si detectas que quiero abarcar de más, dime qué dejar fuera y por qué.`;
+function readJSON(t) {
+  const tries = [t, t.replace(/[“”]/g, '"')];
+  for (const s of tries) for (const [o, c] of [["{", "}"], ["[", "]"]]) {
+    const i = s.indexOf(o), j = s.lastIndexOf(c);
+    if (i >= 0 && j > i) try { return JSON.parse(s.slice(i, j + 1)); } catch (_) {}
+  }
+  return null;
+}
+const str = v => typeof v === "string" ? v.trim() : typeof v === "number" ? String(v) : "";
+function parseQuestions(t) {
+  const d = readJSON(t), arr = Array.isArray(d) ? d : d && Array.isArray(d.preguntas) ? d.preguntas : d && (d.n || d.p || d.pregunta) ? [d] : null;
+  if (arr) return { list: arr.map(x => ({ q: str(x && (x.p ?? x.pregunta)), a: str(x && (x.r ?? x.respuesta)), k: str(x && x.tipo), n: +(x && x.n), v: str(x && x.veredicto).toLowerCase(), why: str(x && x.motivo) })).filter(x => x.q || x.n), out: Array.isArray(d.fuera) ? d.fuera.map(str).filter(Boolean) : [] };
+  const list = [];
+  for (const l of t.split("\n")) {     // también acepta una tabla | pregunta | respuesta |
+    const m = l.match(/^\s*\|(.+)\|(.+?)\|/);
+    if (m && !/^[\s:|-]+$/.test(l) && !/^\s*\**pregunta/i.test(m[1])) list.push({ q: m[1].split("|")[0].replace(/\*\*/g, "").trim(), a: l.trim().replace(/^\||\|$/g, "").split("|")[1].replace(/\*\*/g, "").trim() });
+  }
+  if (!list.length) for (const m of t.matchAll(/^\W*P(?:regunta)?\W*\d*\s*[:.)]\s*(.+)\n+\W*R(?:espuesta)?\W*[:.)]\s*(.+)$/gim)) list.push({ q: m[1].trim(), a: m[2].trim() });
+  return list.length ? { list, out: [] } : null;
+}
+function sheet(html) {
+  const o = document.createElement("div");
+  o.className = "overlay"; o.innerHTML = `<div class="dialog sheet" role="dialog" aria-modal="true">${html}</div>`;
+  document.body.appendChild(o);
+  const close = () => o.remove();
+  o.addEventListener("click", e => { if (e.target === o || e.target.dataset.x === "close") close(); });
+  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  return { o, close };
+}
+async function copy(t) {
+  const a = document.createElement("textarea"); a.value = t; a.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(a); a.select();     // primero la forma inmediata: al abrirse Claude esta página pierde el foco
+  let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} a.remove();
+  if (!ok) try { await navigator.clipboard.writeText(t); ok = true; } catch (_) {}
+  return ok;
+}
+function claudeSheet({ title, intro, material, prompt, paste, onText }) {
+  const { o, close } = sheet(`<h2>${title}</h2><p class="sub">${intro}</p>
+    ${material ? `<label for="clMat">Tu material (opcional)</label><textarea id="clMat" rows="4" placeholder="Pega aquí el texto. Si es un PDF o fotos, déjalo vacío y adjúntalo en Claude."></textarea>` : ""}
+    <a class="btn primary wide" id="clGo" href="https://claude.ai/new" target="_blank" rel="noopener">1. Copiar la petición y abrir Claude</a>
+    <p class="sub" id="clMsg">En Claude: pega, ${material ? "adjunta tu material si hace falta, " : ""}envía y copia ${paste ? "su respuesta" : "lo que te sirva"}.</p>
+    ${paste ? `<label for="clOut">2. Pega aquí la respuesta de Claude</label><textarea id="clOut" rows="4"></textarea><div class="err" role="status"></div><div id="clPrev"></div>` : ""}
+    <div class="links"><span></span><button class="lnk" data-x="close">Cerrar</button></div>`);
+  $("#clGo", o).addEventListener("click", () => { copy(prompt(material ? $("#clMat", o).value.trim() : "")).then(ok => { $("#clMsg", o).textContent = ok ? "Petición copiada. Pégala en Claude, envíala y vuelve aquí con su respuesta." : "Tu navegador no dejó copiar. Vuelve a tocar el botón."; }); });
+  if (paste) $("#clOut", o).addEventListener("input", e => onText(e.target.value, { o, close, say: t => $(".err", o).textContent = t, prev: $("#clPrev", o) }));
+  return o;
+}
+const checks = list => `<div class="picks">${list.map((x, i) => `<label><input type="checkbox" data-i="${i}"${x.on ? " checked" : ""}><span>${x.html}</span></label>`).join("")}</div>`;
+const picked = (o, list) => $$(".picks input", o).filter(c => c.checked).map(c => list[+c.dataset.i]);
+function claudeMake(p) {
+  const room = () => Math.max(0, capQ() - p.rows.filter(r => !blank(r)).length);
+  if (!room()) return toast(`Este tema ya tiene ${capQ()} preguntas, el máximo.`);
+  const have = p.rows.filter(r => !blank(r)).map(r => "- " + htmlText(r.q)).join("\n");
+  claudeSheet({
+    title: "Crear preguntas con Claude", intro: "Claude decide qué es relevante y te dice qué dejó fuera. No incluyas datos que identifiquen a un paciente.", material: true, paste: true,
+    prompt: m => `Convierte mi material en preguntas de estudio sobre: ${p.title.trim() || "(el tema del material)"}${p.source ? ` (fuente: ${p.source})` : ""}.
+${p.goal === "exam" && p.exam ? `Es para un examen el ${p.exam}.` : "Quiero recordarlo para la práctica clínica."}
+
+${REGLAS(room())}
+${have ? `\nYa tengo estas preguntas, no las repitas:\n${have}\n` : ""}
+Responde SOLO con un bloque de código json con esta forma:
+{"preguntas":[{"p":"pregunta","r":"respuesta","tipo":"diagnóstico | primero | dosis | contraindicación | alarma | porqué | contraste | caso"}],"fuera":["qué dejaste fuera y por qué, en una línea"]}
+
+${m ? "Material:\n" + m : "El material va adjunto en este chat. Si no ves ningún archivo, pídemelo antes de contestar."}`,
+    onText: (t, { close, say, prev, o }) => {
+      if (!t.trim()) { say(""); prev.innerHTML = ""; return; }
+      const d = parseQuestions(t), list = d && d.list.filter(x => x.q && x.a).map((x, i) => ({ ...x, on: i < room(), html: `<b>${esc(x.q)}</b><br>${esc(x.a)}${x.k ? ` <small>${esc(x.k)}</small>` : ""}` }));
+      if (!list || !list.length) { say("No encontré preguntas ahí. Copia la respuesta completa de Claude, con el bloque json."); prev.innerHTML = ""; return; }
+      say("");
+      prev.innerHTML = checks(list) + (d.out.length ? `<div class="note"><b>Lo que Claude dejó fuera</b><ul>${d.out.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "") + `<button class="btn primary wide" id="clAdd">Agregar las marcadas</button>`;
+      $("#clAdd", o).onclick = () => {
+        const s = picked(o, list);
+        if (s.length > room()) return say(`Caben ${room()} más. Desmarca ${s.length - room()}.`);
+        if (!s.length) return say("Marca al menos una.");
+        close(); if (p.step === "S" && !need(p, "Q")) p.step = "Q";
+        insertRows(p, s.map(x => ({ q: x.q, a: x.a, rel: "y" }))); toast(`${plural(s.length, "pregunta agregada", "preguntas agregadas")}. Revisa dosis y criterios con tu guía.`);
+      };
+    }
+  });
+}
+function claudeCheck(p) {
+  const rows = sortRows(p, p.rows).filter(r => !blank(r) && !locked(p, r));
+  if (!rows.length) return toast("Primero contesta las preguntas de hoy.");
+  claudeSheet({
+    title: "Revisar cuáles sirven", intro: "Claude marca qué se queda, qué se mejora y qué sobra. Tú decides.", paste: true,
+    prompt: () => `Revisa mis preguntas de estudio sobre «${p.title.trim() || "este tema"}» y dime cuáles sirven.
+
+${REGLAS(capQ())}
+
+Mis preguntas:
+${rows.map((r, i) => `${i + 1}. P: ${htmlText(r.q)} | R: ${htmlText(r.a) || "(vacía)"}`).join("\n")}
+
+Responde SOLO con un bloque de código json, un elemento por cada una:
+[{"n":1,"veredicto":"sirve | mejorar | quitar","motivo":"en una línea","p":"pregunta corregida (solo si es mejorar)","r":"respuesta corregida (solo si es mejorar)"}]`,
+    onText: (t, { close, say, prev, o }) => {
+      if (!t.trim()) { say(""); prev.innerHTML = ""; return; }
+      const d = parseQuestions(t), list = d && d.list.filter(x => rows[x.n - 1] && /mejor|quit/.test(x.v)).map(x => ({ ...x, r0: rows[x.n - 1], on: true, html: x.v.startsWith("quit") ? `<b>Quitar:</b> ${esc(htmlText(rows[x.n - 1].q))}<br><small>${esc(x.why)}</small>` : `<b>Mejorar:</b> ${esc(x.q || htmlText(rows[x.n - 1].q))}<br>${esc(x.a)}<br><small>${esc(x.why)}</small>` }));
+      if (!d || !d.list.some(x => rows[x.n - 1])) { say("No reconocí la revisión. Copia la respuesta completa de Claude, con el bloque json."); prev.innerHTML = ""; return; }
+      say(""); prev.innerHTML = list.length ? checks(list) + `<button class="btn primary wide" id="clAdd">Aplicar lo marcado</button>` : `<div class="note">Claude dice que todas sirven.</div><button class="btn primary wide" id="clAdd">Entendido</button>`;
+      $("#clAdd", o).onclick = () => {
+        const s = picked(o, list), cut = new Set();
+        for (const x of s) { if (x.v.startsWith("quit")) cut.add(x.r0.id); else { if (x.q) x.r0.q = txt2html(x.q); if (x.a) x.r0.a = txt2html(x.a); x.r0.rel = "y"; } }
+        d.list.forEach(x => { const r = rows[x.n - 1]; if (r && x.v.startsWith("sirve")) r.rel = "y"; });
+        const before = p.rows; p.rows = p.rows.filter(r => !cut.has(r.id)); p.updatedAt = Date.now(); close(); save(); render();
+        if (cut.size) toast(`${plural(cut.size, "pregunta quitada", "preguntas quitadas")}`, "Deshacer", () => { p.rows = before; save(); render(); });
+      };
+    }
+  });
+}
+function claudeCase() {
+  const mix = mixTopics();
+  claudeSheet({
+    title: "Un caso mezclado", intro: `Temas: ${mix.map(p => esc(p.title || "Sin título")).join(" · ")}. La solución queda escondida hasta que decidas.`, paste: true,
+    prompt: () => `Escribe un caso clínico para practicar razonamiento. Debe obligarme a distinguir entre estos temas que ya estudié, sin decir cuál es:
+${mix.map(p => "- " + (p.title || "Sin título") + ": " + p.rows.slice(0, 6).map(r => htmlText(r.q)).join("; ")).join("\n")}
+
+Caso de 80 a 140 palabras: edad, motivo, evolución, exploración y signos vitales; incluye un dato que distraiga y deja fuera un estudio clave. Paciente ficticio. No inventes criterios ni dosis; si dudas, escribe "(verificar)".
+
+Responde SOLO con un bloque de código json:
+{"caso":"texto del caso, sin el diagnóstico","solucion":"diagnóstico; qué lo apoya; qué no cuadra; qué falta pedir; dos alternativas y por qué se descartan; conducta inicial"}`,
+    onText: (t, { close, say }) => {
+      const d = t.trim() && readJSON(t);
+      if (!d || !str(d.caso)) return say(t.trim() ? "No encontré el caso. Copia la respuesta completa de Claude, con el bloque json." : "");
+      close(); newCase({ texto: str(d.caso), sol: str(d.solucion) });
+    }
+  });
+}
+function claudeCrit(p) {
+  const c = p.cs;
+  claudeSheet({ title: "Criticar mi razonamiento", intro: "Claude revisa cada paso, no solo si acertaste.", paste: false,
+    prompt: () => `Critica mi razonamiento en este caso clínico, paso por paso. No me digas solo «bien o mal»: dime qué dato pasé por alto, qué pesa más y qué haría cambiar la decisión. Si una dosis o criterio puede diferir de la guía vigente, escribe "(verificar)".\n\nCASO: ${c.texto}\n\n${CASE_STEPS.slice(1).map(([k, t]) => t + "\n" + (c[k] || "(vacío)")).join("\n\n")}` });
+}
+function claudeFails() {
+  const f = [...ses.first.entries()].filter(x => !x[1].ok).map(([id, x]) => { const p = state.pages.find(q => q.id === x.p), r = p && rowById(p, id); return r && `- [${p.title}] ${htmlText(r.q)} → ${htmlText(r.a)}`; }).filter(Boolean);
+  claudeSheet({ title: "Entender mis fallos", intro: "Claude te explica el porqué y te pregunta de nuevo de otra forma.", paste: false,
+    prompt: () => `Fallé estas preguntas al recordarlas de memoria:\n${f.join("\n")}\n\nPara cada una explícame en máximo 3 líneas el porqué, con qué se confunde y una pista para recordarla. Después hazme las mismas preguntas reformuladas, de una en una, y espera mi respuesta antes de corregirme. Si algún dato contradice la guía vigente, dímelo.` });
+}
+
+/* =========================================================
+   Guía: cómo usar la aplicación con el método
+   ========================================================= */
+const BADGOOD = [
+  ["Todo sobre preeclampsia", "¿Con qué TA se diagnostica?", "Una idea por renglón"],
+  ["¿El MgSO₄ previene convulsiones?", "¿Qué previene la eclampsia y a qué dosis?", "Que obligue a producir la respuesta, no sí o no"],
+  ["Signo de toxicidad: arreflexia", "¿Qué exploras antes de seguir con MgSO₄ y por qué?", "Pregunta el porqué"],
+  ["Definición de HELLP", "¿Qué separa HELLP de hígado graso agudo?", "Contrasta lo que se parece"],
+  ["Antídoto del magnesio", "Deja de respirar bien con MgSO₄: ¿qué pasas?", "Ponla en situación"]
+];
+const relevHTML = () => `<div class="rel2"><div><b>Se queda</b><ul><li>Cómo se diagnostica</li><li>Qué se hace primero</li><li>Dosis</li><li>Contraindicaciones</li><li>Datos de alarma</li><li>Con qué se confunde y por qué</li></ul></div><div><b>Fuera</b><ul><li>Historia, epónimos y fechas</li><li>Definiciones de memoria</li><li>Datos que no cambian lo que harías</li><li>Lo que nunca preguntarías a un paciente ni verías en un examen</li></ul></div></div>
+  <div class="bg">${BADGOOD.map(([a, b, c]) => `<div><small>${c}</small><s>${a}</s><b>${b}</b></div>`).join("")}</div>`;
+function guiaHTML() {
+  const h = (id, t, b) => `<section id="g-${id}"><h2>${t}</h2>${b}</section>`;
+  return `<div class="view guia"><h1>Cómo usar la aplicación</h1>
+    <p>Lees una vez, lo vuelves preguntas, las contestas de memoria hasta acertar <b>una</b> vez y repites en fechas fijas. La app lleva el orden: abre <b>Hoy</b>, haz lo primero de la lista y sigue bajando.</p>
+    ${h("tema", "Aprender un tema nuevo (un pomodoro)", `<ol>
+      <li><b>Crea el tema</b> con «+ Nuevo tema» y ponle título.</li>
+      <li><b>Elige para qué es:</b> «La vida» o «Un examen» con su fecha. Verás los días de repaso.</li>
+      <li><b>Escribe las preguntas</b>, máximo 20. Usa las plantillas o pídeselas a Claude. Tienes 10 minutos: lo que no quepa, sobra.</li>
+      <li><b>Toca «Empezar el pomodoro».</b> Minutos 0 a 10: lee una sola vez, buscando las respuestas, y anótalas.</li>
+      <li><b>Minutos 10 a 20:</b> toca «Tapar y contestar de memoria». Di la respuesta completa en voz baja, destápala y compara.</li>
+      <li><b>Minutos 20 a 25:</b> solo regresan las que fallaste. Al acertar cada una una vez, la sesión termina, aunque te sientas inseguro.</li></ol>`)}
+    ${h("repaso", "Repasar", `<p>En <b>Hoy</b> toca «Empezar». Salen mezcladas las preguntas de todos los temas que tocan ese día. Nunca empieces releyendo: por eso las respuestas están tapadas hasta que contestas.</p>
+      <ul><li>Si no la dijiste completa antes de ver, cuenta como falla.</li><li>Lo que falla se repite hasta acertar una vez y además vuelve al día siguiente.</li><li>Si te atrasas unos días no pasa nada: sigues donde ibas.</li></ul>
+      <table><tr><th>Para qué</th><th>Días de repaso</th></tr><tr><td>Para la vida, internado o ENARM</td><td>1, 7, 21, 60 y luego cada 2 o 3 meses</td></tr><tr><td>Examen en un mes</td><td>1, 7, 18 y un día antes</td></tr><tr><td>Examen en una semana</td><td>1, 3 y un día antes</td></tr></table>
+      <p>Si cambias la fecha del examen, los repasos se reacomodan solos. Cuando pasa el examen, la app te pregunta si conservas el tema para la vida.</p>`)}
+    ${h("preguntas", "Qué preguntar y qué dejar fuera", relevHTML() + `<p>Debajo de cada pregunta la app te dice si sirve («✓ Sirve: tratamiento o dosis») o te pide decidir si se queda o sale. Es una revisión por palabras: la última palabra es tuya.</p>`)}
+    ${h("claude", "Usar Claude con este método", `<p>Funciona con tu propia cuenta de Claude, copiando y pegando:</p><ol><li>Toca «Crear preguntas de mi material» en un tema, o «Revisar cuáles sirven».</li><li>La app copia la petición, con las reglas del método y tu tema, y abre Claude.</li><li>Pégala, adjunta tu PDF o tus fotos y envíala.</li><li>Copia la respuesta, regresa y pégala. Marcas las que quieres y se acomodan solas.</li></ol>
+      <p>También escribe casos mezclados, critica tu razonamiento y explica lo que fallaste. Claude puede equivocarse: confirma dosis y criterios con la guía vigente. No le des datos que identifiquen a un paciente.</p>
+      <div class="note noprint"><b>Haz un proyecto en Claude con tu método</b><p>Crea un proyecto en Claude y pega esto en sus instrucciones. Así todos tus chats de estudio siguen estas reglas.</p><button class="btn" data-act="claudeProj">Copiar instrucciones</button></div>`)}
+    ${h("semana", "Planear la semana", `<p>En <b>Semana</b> marca tus guardias. La app reparte un tema nuevo por día donde cabe y te dice cuántos repasos y minutos tocan.</p>
+      <table><tr><th>Día</th><th>Qué toca</th></tr>${Object.values(DAYTYPES).map(d => `<tr><td>${d[0]}</td><td>${d[1]} (${d[2]})</td></tr>`).join("")}</table>
+      <p>Si solo cabe una cosa, que sea el repaso. Las primeras 4 semanas suben poco a poco: 3, 4, 5 y 5 temas nuevos.</p>`)}
+    ${h("casos", "Casos", `<p>Una vez por semana resuelves un caso que mezcle temas que se confunden, en seis pasos: diagnóstico, qué lo apoya, qué no cuadra, qué falta, dos alternativas y decisión. Cada paso se abre al terminar el anterior. Empiezan cuando ya aprendiste 3 temas.</p>`)}
+    ${h("pomo", "Pomodoro", `<p>El reloj de arriba arranca solo al estudiar; también puedes tocarlo para empezar, pausar o terminar un bloque. En un tema nuevo te avisa a los 10 y a los 20 minutos. Deja la app abierta: si apagas la pantalla, el aviso llega cuando vuelvas.</p>`)}
+    ${h("reglas", "Lo que la app no te deja hacer", `<table><tr><th>Error común</th><th>Qué hace la app</th></tr>
+      <tr><td>Empezar temas con repasos pendientes</td><td>El tema nuevo se abre al terminar los repasos</td></tr>
+      <tr><td>Más de 20 preguntas por tema</td><td>No avanza: quitas o divides</td></tr>
+      <tr><td>Más de un tema nuevo al día, o en guardia</td><td>Lo deja para otro día</td></tr>
+      <tr><td>Releer antes de repasar</td><td>Las respuestas quedan tapadas</td></tr>
+      <tr><td>Destapar a los 2 segundos</td><td>El botón tarda 4 segundos en abrirse</td></tr>
+      <tr><td>Repetir lo que ya dominas</td><td>Un acierto y sale de la sesión</td></tr>
+      <tr><td>Memorizar el orden</td><td>Las preguntas salen revueltas</td></tr></table>
+      <p>Lo que no puede comprobar es si de verdad la dijiste completa: eso depende de ti. Si un día necesitas saltarte las reglas, apaga «Exigir el método» en el menú de temas.</p>`)}
+    ${h("numero", "El único número que importa", `<p>En <b>Hoy</b> verás tu porcentaje de aciertos al primer intento el día 7.</p><ul><li><b>Menos de 60%:</b> demasiadas preguntas o mal entendidas. Los temas nuevos bajan a 10 preguntas y llevan un repaso extra el día 3.</li><li><b>De 60 a 90%:</b> zona correcta. No cambies nada.</li><li><b>Más de 90%:</b> sube la dificultad con más casos.</li></ul>`)}
+    ${h("datos", "Tus datos", `<p>Todo se guarda en el dispositivo y funciona sin internet. Con tu cuenta se sincroniza al volver la conexión. De vez en cuando exporta un respaldo desde el menú de temas.</p>`)}
+    <p class="noprint"><button class="btn" data-act="print">Imprimir o guardar como PDF</button></p></div>`;
+}
+
+
 function autosize(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
 function autosizeAll() { requestAnimationFrame(() => $$("#content textarea").forEach(autosize)); }
 
 /* =========================================================
    Acciones
    ========================================================= */
-function resetSession() {
-  ui.covered.clear(); ui.revealed.clear(); ui.rated.clear(); ui.session.clear(); ui.expanded.clear();
-  ui.dueOnly = false; ui.surveyOpen = null; ui.lastRevealed = null;
-}
-function openPage(id) {
-  document.body.classList.remove("drawer");
-  if (state.currentPageId === id) return;
-  state.currentPageId = id; resetSession();
-  const p = cur();
-  if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false);
-  save(); render();
-  $("#main").scrollTop = 0;
-}
-function createPage(folderId = null) {
-  document.body.classList.remove("drawer");
+function resetSession() { ui.covered.clear(); ui.expanded.clear(); ui.surveyOpen = null; }
+function openPage(id) { go("page", id); }
+function createPage(folderId = null, extra = {}) {
   const p = newPage(folderId);
+  Object.assign(p, extra);
   state.pages.push(p);
   if (folderId) { const f = state.folders.find(f => f.id === folderId); if (f) f.collapsed = false; }
-  state.currentPageId = p.id; resetSession();
-  save(); render();
-  $("#main").scrollTop = 0;
+  state.currentPageId = p.id; resetSession(); ui.tab = "new";
+  save(); go("page", p.id);
   const tt = $("textarea.title"); if (tt) tt.focus();
 }
-function coverAll(p) {
-  for (const r of displayRows(p)) { ui.covered.add(r.id); ui.revealed.delete(r.id); ui.rated.delete(r.id); }
+function setStep(p, k) {
+  const why = need(p, k);
+  if (why) return toast(why);
+  if (k === "R3") return startSes("review", dueRows(p).map(r => [p.id, r.id]));
+  if (k === "R2") return startLearn(p);
+  if (k === "R1" && !isLearned(p) && (!pomo.end || pomo.phase === "rest" || pomo.kind === "prep")) pomoStart("nuevo");
+  if (k === "Q" && !isLearned(p) && !pomo.end) pomoStart("prep");
+  p.step = k; ui.surveyOpen = null; ui.covered.clear();
+  save(); renderMain();
+  $("#main").scrollTop = 0;
 }
-function uncoverAll() { ui.covered.clear(); ui.revealed.clear(); }
-function applyStep(p, k, persist = true) {
-  p.step = k; ui.surveyOpen = null;
-  if (k === "R2") { ui.dueOnly = false; coverAll(p); }
-  else if (k === "R3") { ui.dueOnly = true; ui.session.clear(); coverAll(p); }
-  else { ui.dueOnly = false; uncoverAll(); }
-  if (persist) save();
+async function splitPage(p) {
+  const all = sortRows(p, p.rows), extra = all.slice(capQ()).filter(isNew);
+  if (!extra.length) return;
+  if (!await dialog({ text: `Las últimas ${extra.length} preguntas pasan a un tema nuevo: «${p.title} (parte 2)».`, ok: "Dividir" })) return;
+  const q = newPage(p.folderId);
+  Object.assign(q, { title: p.title + " (parte 2)", source: p.source, goal: p.goal, exam: p.exam, step: "Q" });
+  p.rows = p.rows.filter(r => !extra.includes(r));
+  q.rows = extra.map((r, i) => ({ ...r, id: uid() + i, order: i, plan: null, _t: {} }));
+  state.pages.push(q); save(); render(); toast("Tema dividido");
+}
+function insertRows(p, list) {     // [{q, a, rel, note}] en texto plano
+  p.rows = p.rows.filter(r => !blank(r));
+  for (const x of list) { const r = newRow(p, txt2html(x.q || ""), txt2html(x.a || "")); r.rel = x.rel || ""; r.note = x.note || ""; p.rows.push(r); }
+  p.updatedAt = Date.now(); save(); render();
 }
 function addRow(p, focus = true, afterId = null) {
   const r = newRow(p);
@@ -905,7 +1740,6 @@ function addRow(p, focus = true, afterId = null) {
     ids.splice(ids.indexOf(afterId) + 1, 0, r.id);
     ids.forEach((x, k) => { rowById(p, x).order = k; });
   }
-  ui.session.add(r.id);
   p.updatedAt = Date.now();
   save(); renderMain(); renderSide();
   if (focus) {
@@ -925,20 +1759,6 @@ function deleteRow(p, id) {
   const [r] = p.rows.splice(i, 1);
   save(); render();
   toast("Fila eliminada", "Deshacer", () => { p.rows.splice(i, 0, r); save(); render(); });
-}
-function reveal(p, id) {
-  ui.covered.delete(id); ui.revealed.add(id); ui.rated.delete(id); ui.session.add(id); ui.lastRevealed = id;
-  renderMain();
-  const el = $(`.row[data-id="${id}"]`);
-  if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
-}
-function rate(p, id, g) {
-  const r = rowById(p, id);
-  if (!r) return;
-  r.srs = schedule(r.srs, g);
-  ui.rated.set(id, g); ui.session.add(id);
-  p.updatedAt = Date.now();
-  save(); render();
 }
 function moveRow(p, id, targetId, after) {
   const ids = sortRows(p, p.rows).map(r => r.id).filter(x => x !== id);
@@ -1065,7 +1885,7 @@ async function importBackup(file) {
     }
     let n = 0;
     for (const p of inc.pages) {
-      if (p.title.startsWith("Ejemplo: cómo usar el método SQ3R")) continue;
+      if (p.id === "ejemplo") continue;
       p.folderId = fmap[p.folderId] || null; bare(p).rows.forEach(bare); p._del = {}; p._t = {};
       const mine = state.pages.find(x => x.id === p.id);
       if (!mine) { state.pages.push(p); n++; continue; }
@@ -1073,6 +1893,7 @@ async function importBackup(file) {
       PF.forEach(f => mine[f] = p[f]); mine.updatedAt = p.updatedAt; n++;
       for (const r of p.rows) { const m = rowById(mine, r.id); m ? RF.forEach(f => m[f] = r[f]) : mine.rows.push(r); }
     }
+    CF.forEach(f => { if (state.cfg._t[f] <= 1) state.cfg[f] = inc.cfg[f]; }); Object.assign(state.cfg.pomos, inc.cfg.pomos);
     for (const w of inc.settings.ltIgnore) if (!state.settings.ltIgnore.includes(w)) state.settings.ltIgnore.push(w);
     const c = cur(); if (!c || c.id === "ejemplo") { const l = inc.pages.find(p => state.pages.includes(p)); if (l) state.currentPageId = l.id; }
     resetSession(); document.body.classList.remove("drawer"); await flush(); render();
@@ -1088,6 +1909,7 @@ function normalize(s) {
   s.pages = s.pages.filter(p => p && ID_OK.test(p.id));
   s.settings = Object.assign({ fontSize: 22, lastBackup: null, lt: true, ltIgnore: [] }, s.settings || {});
   if (!Array.isArray(s.settings.ltIgnore)) s.settings.ltIgnore = [];
+  s.cfg = cleanCfg(s.cfg);
   s.pages.forEach(p => {
     p.rows = p.rows || [];
     p.sort = p.sort || "manual"; p.step = p.step || "S";
@@ -1125,19 +1947,52 @@ main.addEventListener("click", async e => {
 
   switch (act) {
     case "newPage": createPage(); break;
-    case "step": applyStep(p, b.dataset.k); renderMain(); if (narrow.matches) toNext(); break;
+    case "open": openPage(b.dataset.pid); break;
+    case "step": setStep(p, b.dataset.k); break;
+    case "review": { const it = allDue(); startSes("review", it); break; }
+    case "reviewPage": startSes("review", dueRows(p).map(r => [p.id, r.id])); break;
+    case "sim": { const ex = examsOn(today() + 1), l = ex.length ? ex : topics().filter(x => examDay(x) > today()); startSes("sim", l.flatMap(x => x.rows.filter(r => !isNew(r)).map(r => [x.id, r.id]))); break; }
+    case "sesShow": sesShow(); break;
+    case "sesOk": sesRate(true); break;
+    case "sesNo": sesRate(false); break;
+    case "sesExit": go("hoy"); break;
+    case "goal": setGoal(p, b.dataset.g); save(); render(); if (p.goal === "exam" && !p.exam) { const d = $('input[data-act="exam"]'); d && d.focus(); } break;
+    case "afterExam": { const x = state.pages.find(x => x.id === b.dataset.pid); setGoal(x, b.dataset.g); save(); render(); break; }
+    case "templ": { const r = newRow(p, txt2html(TEMPL[+b.dataset.j][1](p.title.trim() || "___"))); p.rows = p.rows.filter(x => !blank(x)); p.rows.push(r); p.updatedAt = Date.now(); save(); render(); const q = $(`.row[data-id="${r.id}"] [data-f="q"]`); if (q) { focusEnd(q); q.scrollIntoView({ block: "center" }); } break; }
+    case "relY": rowById(p, rid).rel = "y"; save(); renderMain(); break;
+    case "split": splitPage(p); break;
+    case "claudeMake": claudeMake(p); break;
+    case "claudeCheck": claudeCheck(p); break;
+    case "claudeCase": claudeCase(); break;
+    case "claudeCrit": claudeCrit(p); break;
+    case "claudeFails": claudeFails(); break;
+    case "claudeProj": copy(PROY()).then(ok => toast(ok ? "Instrucciones copiadas" : "Tu navegador no dejó copiar")); break;
+    case "print": print(); break;
+    case "newCase": newCase(); break;
+    case "caseDone": p.cs.done = today(); p.updatedAt = Date.now(); save(); renderSide(); go("casos"); toast("Caso terminado"); break;
+    case "delCase": if (await dialog({ text: "¿Eliminar este caso? No se puede deshacer.", ok: "Eliminar", danger: true })) { state.pages = state.pages.filter(x => x !== p); state.currentPageId = null; save(); renderSide(); go("casos"); } break;
+    case "week": ui.week += +b.dataset.w; renderMain(); break;
+    case "planAdd": case "planMenu": {
+      e.stopPropagation();
+      const day = +b.dataset.day, wait = topics().filter(x => x.id !== "ejemplo" && hasNew(x) && !isLearned(x)), it = [];
+      if (act === "planMenu") it.push({ label: "Abrir el tema", fn: () => openPage(b.dataset.pid) }, "-");
+      it.push({ title: "Tema para este día" }, ...wait.slice(0, 12).map(x => ({ label: x.title || "Sin título", fn: () => { topics().forEach(y => { if (y.pday === isoOf(day)) y.pday = ""; }); x.pday = isoOf(day); save(); renderMain(); } })), "-",
+        { label: "+ Crear tema", fn: () => createPage(null, { pday: isoOf(day) }) });
+      showMenu(b, it); break;
+    }
     case "coverAll": {
-      const anyVisible = displayRows(p).some(r => !ui.covered.has(r.id));
-      anyVisible ? coverAll(p) : uncoverAll();
+      const any = p.rows.some(r => !ui.covered.has(r.id) && !locked(p, r));
+      if (any) p.rows.forEach(r => ui.covered.add(r.id));
+      else { ui.covered.clear(); if (p.rows.some(r => locked(p, r))) toast("Las que toca contestar se destapan en la sesión."); }
       renderMain(); break;
     }
     case "addRow": addRow(p); break;
     case "insAfter": addRow(p, true, rid); break;
-    case "reveal": reveal(p, rid); break;
-    case "toggleCover":
-      if (ui.covered.has(rid)) { ui.covered.delete(rid); }
-      else { ui.covered.add(rid); ui.revealed.delete(rid); ui.rated.delete(rid); }
+    case "reveal": case "toggleCover": {
+      if (locked(p, rowById(p, rid))) { toast("Contéstala primero de memoria: toca el botón azul de arriba."); break; }
+      ui.covered.has(rid) ? ui.covered.delete(rid) : ui.covered.add(rid);
       renderMain(); break;
+    }
     case "toggleExtra":
       if (ui.showNotes) { ui.showNotes = false; ui.expanded = new Set(p.rows.map(r => r.id).filter(x => x !== rid)); }
       else ui.expanded.has(rid) ? ui.expanded.delete(rid) : ui.expanded.add(rid);
@@ -1147,12 +2002,11 @@ main.addEventListener("click", async e => {
     case "delRow": deleteRow(p, rid); break;
     case "rowMenu": {
       e.stopPropagation();
-      const ids = displayRows(p).map(r => r.id), k = ids.indexOf(rid), it = [{ label: "+ Pregunta debajo", fn: () => addRow(p, true, rid) }];
+      const ids = sortRows(p, p.rows).map(r => r.id), k = ids.indexOf(rid), it = [{ label: "+ Pregunta debajo", fn: () => addRow(p, true, rid) }];
       if (k > 0) it.push({ label: "↑ Subir", fn: () => moveRow(p, rid, ids[k - 1], false) });
       if (k < ids.length - 1) it.push({ label: "↓ Bajar", fn: () => moveRow(p, rid, ids[k + 1], true) });
       showMenu(b, [...it, "-", { label: "Eliminar pregunta", danger: true, fn: () => deleteRow(p, rid) }]); break;
     }
-    case "rate": rate(p, rid, +b.dataset.g); break;
     case "addImg": ui.imgTarget = rid; $("#fileImg").value = ""; $("#fileImg").click(); break;
     case "delImg": rowById(p, rid).images.splice(+b.dataset.j, 1); save(); renderMain(); break;
     case "zoom": {
@@ -1165,15 +2019,27 @@ main.addEventListener("click", async e => {
 });
 
 main.addEventListener("change", e => {
-  const t = e.target, p = cur();
+  const t = e.target, p = cur(), c = state.cfg;
+  if (t.dataset.act === "dayType") {
+    const n = +t.dataset.day, k = isoOf(n); delete c.days[k];
+    if (dayType(n) !== t.value) c.days[k] = t.value;
+    save(); render(); return;
+  }
+  if (t.dataset.act === "weekType") { c.week[+t.dataset.i] = t.value; save(); const o = $(".fix").open; render(); $(".fix").open = o; return; }
   if (!p) return;
-  if (t.dataset.act === "dueOnly") { ui.dueOnly = t.checked; ui.session.clear(); renderMain(); }
+  if (t.dataset.act === "exam") { if (t.value && t.value < "2000") return; p.exam = t.value; p.updatedAt = Date.now(); save(); render(); }
   if (t.dataset.act === "showNotes") { ui.showNotes = t.checked; if (!t.checked) ui.expanded.clear(); renderMain(); }
   if (t.dataset.act === "sort") { p.sort = t.value; save(); renderMain(); }
 });
 
 main.addEventListener("input", e => {
   const t = e.target, f = t.dataset.f, p = cur();
+  if (t.dataset.cf && p && p.cs) {
+    const k = t.dataset.cf, was = filled(p.cs[k]);
+    p.cs[k] = t.value; p.updatedAt = Date.now(); autosize(t); save();
+    if (was !== filled(t.value)) renderKeepingFocus();
+    return;
+  }
   if (!f || !p) return;
   if (t.tagName === "TEXTAREA") autosize(t);
   closeLtPop();
@@ -1181,6 +2047,7 @@ main.addEventListener("input", e => {
     if (t.innerHTML === "<br>") t.innerHTML = "";
     const r = rowById(p, t.closest(".row").dataset.id);
     if (r) r[f] = sanitizeRich(t.innerHTML);
+    if (r && isNew(r)) $(".coach", t.closest(".row")).innerHTML = coachHTML(r);
     ltSchedule(1500);
   }
   else if (f === "title") { p.title = t.value; renderSide(); }
@@ -1188,7 +2055,7 @@ main.addEventListener("input", e => {
   else if (f === "survey") p.surveyNotes = t.value;
   else { const r = rowById(p, t.closest(".row").dataset.id); if (r) r[f] = t.value; }
   p.updatedAt = Date.now();
-  save();
+  save(); updateCta(p);
 });
 
 main.addEventListener("toggle", e => {
@@ -1202,7 +2069,7 @@ main.addEventListener("keydown", e => {
   const t = e.target, f = t.dataset && t.dataset.f, p = cur();
   if (!f || !p) return;
   const mod = e.ctrlKey || e.metaKey;
-  if (e.key === "Enter" && f === "title") { e.preventDefault(); $('input[data-f="source"]').focus(); return; }
+  if (e.key === "Enter" && f === "title") { e.preventDefault(); const s = $('input[data-f="source"]'); s ? s.focus() : t.blur(); return; }
   if (e.key === "Enter" && f === "source") {
     e.preventDefault();
     const first = $('.row [data-f="q"]');
@@ -1281,15 +2148,10 @@ main.addEventListener("dragend", dragEnd);
 document.addEventListener("keydown", e => {
   if (e.target.closest && e.target.closest("textarea,input,select,.overlay,[contenteditable]")) return;
   if ($(".overlay")) return;
-  const p = cur();
-  if (!p) return;
-  if (e.key === " " || e.key === "Spacebar") {
-    const next = displayRows(p).find(r => ui.covered.has(r.id));
-    if (next) { e.preventDefault(); reveal(p, next.id); }
-  } else if (/^[1-4]$/.test(e.key)) {
-    const id = ui.lastRevealed;
-    if (id && ui.revealed.has(id) && !ui.rated.has(id)) { e.preventDefault(); rate(p, id, +e.key); }
-  } else if (e.key === "Escape") { closeMenu(); }
+  if (e.key === "Escape") return closeMenu();
+  if (ui.view !== "ses" || !ses || (e.target.closest && e.target.closest("button") && e.key === " " && !e.target.closest("[data-act=sesShow]"))) return;
+  if (e.key === " " && !ses.shown) { e.preventDefault(); sesShow(); }
+  else if (ses.shown && /^[12]$/.test(e.key)) { e.preventDefault(); sesRate(e.key === "2"); }
 });
 
 /* =========================================================
@@ -1491,7 +2353,7 @@ async function ltRequest(text) {
 }
 async function ltScan() {
   const p = cur();
-  if (!p || !state.settings.lt || !navigator.onLine) return;
+  if (!p || ui.view !== "page" || p.kind === "case" || !state.settings.lt || !navigator.onLine) return;
   if (LT.busy) { ltSchedule(1500); return; }
   const wait = LT.lastReq + 3200 - Date.now();   // máx. ~18 revisiones por minuto (límite del servicio gratuito)
   if (wait > 0) { ltSchedule(wait); return; }
@@ -1638,7 +2500,8 @@ $("#side").addEventListener("click", async e => {
   if (act !== "pageMenu" && act !== "folderMenu") closeMenu();
   switch (act) {
     case "open": openPage(b.dataset.pid); break;
-    case "newPage": createPage(cur() ? cur().folderId : null); break;
+    case "tab": ui.tab = b.dataset.tab; ui.search = $("#search").value = ""; renderSide(); break;
+    case "newPage": createPage(ui.view === "page" && cur() ? cur().folderId : null); break;
     case "newFolder": {
       const name = await dialog({ text: "Nombre de la materia", value: "" });
       if (name) { state.folders.push({ id: uid(), name, collapsed: false, createdAt: Date.now() }); save(); renderSide(); }
@@ -1658,15 +2521,15 @@ $("#side").addEventListener("click", async e => {
         items.push({ label: (p.folderId ? "   " : "✓ ") + "Sin materia", fn: () => { p.folderId = null; save(); render(); } });
         items.push("-");
       }
-      items.push({ label: "Reiniciar repetición espaciada", fn: async () => {
-        if (await dialog({ text: `¿Reiniciar el progreso de repaso de «${p.title || "Sin título"}»? Todas las filas volverán a ser nuevas.`, ok: "Reiniciar", danger: true })) {
-          p.rows.forEach(r => r.srs = blankSrs()); resetSession(); save(); render();
+      items.push({ label: "Empezar de nuevo este tema", fn: async () => {
+        if (await dialog({ text: `¿Empezar de nuevo «${p.title || "Sin título"}»? Se conservan las preguntas, pero se borra su historial de repasos.`, ok: "Reiniciar", danger: true })) {
+          p.rows.forEach(r => { r.srs = blankSrs(); r.plan = null; }); p.step = "Q"; resetSession(); save(); render();
         }
       } });
       items.push({ label: "Eliminar tema", danger: true, fn: async () => {
         if (await dialog({ text: `¿Eliminar el tema «${p.title || "Sin título"}» con sus ${p.rows.length} preguntas? No se puede deshacer.`, ok: "Eliminar", danger: true })) {
           state.pages = state.pages.filter(x => x.id !== p.id);
-          if (state.currentPageId === p.id) { state.currentPageId = state.pages[0] ? state.pages[0].id : null; resetSession(); }
+          if (state.currentPageId === p.id) { state.currentPageId = null; if (ui.view === "page") ui.view = "hoy"; resetSession(); }
           save(); render();
         }
       } });
@@ -1697,6 +2560,7 @@ $("#side").addEventListener("click", async e => {
     case "import": $("#fileImport").value = ""; $("#fileImport").click(); break;
   }
 });
+$("#strictToggle").addEventListener("change", e => { state.cfg.strict = e.target.checked; save(); if (!isTyping()) renderMain(); });
 $("#search").addEventListener("input", e => { ui.search = e.target.value; renderSide(); });
 $("#toggleSide").addEventListener("click", () => { document.body.classList.toggle(narrow.matches ? "drawer" : "noside"); setTimeout(autosizeAll, 220); });
 document.addEventListener("click", e => { if (!e.target.closest(".menu,.more,.menu3")) closeMenu(); });
@@ -1710,8 +2574,9 @@ window.addEventListener("beforeunload", () => { if (saveTimer) flush(); });
    Cada campo lleva la hora en que se cambió. Al juntar dos dispositivos gana, campo por campo,
    el cambio más reciente; así lo que hiciste sin internet en uno no borra lo del otro.
    ========================================================= */
-const PF = ["title", "source", "surveyNotes", "step", "sort", "folderId"];
-const RF = ["q", "a", "note", "images", "srs", "order"];
+const PF = ["title", "source", "surveyNotes", "step", "sort", "folderId", "goal", "exam", "adj", "pday", "kind", "cs"];
+const RF = ["q", "a", "note", "images", "srs", "order", "plan", "rel"];
+const CF = ["strict", "week", "days"];      // ajustes del plan (los pomodoros se suman aparte)
 const FF = ["name"];
 const clone = o => JSON.parse(JSON.stringify(o));
 const js = v => JSON.stringify(v ?? null);
@@ -1725,9 +2590,10 @@ const pageMaxT = p => Math.max(maxT(p), 0, ...p.rows.map(maxT), ...Object.values
 
 const snap = (o, F) => { const s = {}; for (const f of F) s[f] = js(o[f]); return s; };
 const snapPage = p => ({ f: snap(p, PF), kids: new Map(p.rows.map(r => [r.id, snap(r, RF)])) });
+const snapMeta = () => ({ kids: new Map(state.folders.map(f => [f.id, snap(f, FF)])), ig: js(state.settings.ltIgnore) + js(state.cfg.pomos), cfg: snap(state.cfg, CF) });
 function takeShadow() {
   shadow = new Map(state.pages.map(p => [p.id, snapPage(p)]));
-  shadow.set("meta", { kids: new Map(state.folders.map(f => [f.id, snap(f, FF)])), ig: js(state.settings.ltIgnore) });
+  shadow.set("meta", snapMeta());
 }
 function mark(id) { sync.dirty[id] = (sync.dirty[id] || 0) + 1; }
 function stampObj(o, sh, F, now, revive) {
@@ -1766,10 +2632,8 @@ function stamp() {
   for (const id of [...shadow.keys()]) if (id !== "meta" && !ids.has(id)) { state._delP[id] = now; mark(id); shadow.delete(id); }
   const m = shadow.get("meta");
   const c = stampKids(state.folders, m && m.kids, state._delF, FF, now);
-  if (c || !m || m.ig !== js(state.settings.ltIgnore)) {
-    mark("meta");
-    shadow.set("meta", { kids: new Map(state.folders.map(f => [f.id, snap(f, FF)])), ig: js(state.settings.ltIgnore) });
-  }
+  const g = m ? stampObj(state.cfg, m.cfg, CF, now, false) : true;
+  if (c || g || m.ig !== js(state.settings.ltIgnore) + js(state.cfg.pomos)) { mark("meta"); shadow.set("meta", snapMeta()); }
 }
 // Mezcla b (otro dispositivo) dentro de a (este). ch: cambió algo aquí; ahead: aquí hay algo que falta allá
 function mergeObj(a, b, F, R) {
@@ -1800,6 +2664,20 @@ function mergeKids(a, b, aDel, bDel, F, R) {
   }
   for (const [id, t] of Object.entries(aDel)) if (!(bDel[id] >= t)) R.ahead = true;
 }
+const isObj = x => !!x && typeof x === "object" && !Array.isArray(x);
+function cleanPlan(x) {
+  if (!isObj(x) || !Number.isFinite(x.d0)) return null;
+  return { d0: x.d0, a: num(x.a, x.d0), st: num(x.st, 0), l: num(x.l, x.d0), re: x.re ? 1 : 0, o: x.o ? 1 : 0, h: (Array.isArray(x.h) ? x.h : []).filter(e => Array.isArray(e) && e.length === 4 && e.every(Number.isFinite)).slice(-41) };
+}
+function cleanCfg(c) {
+  const b = blankCfg(), old = today() - 90; c = isObj(c) ? c : {};
+  if (typeof c.strict === "boolean") b.strict = c.strict;
+  if (Array.isArray(c.week)) b.week = b.week.map((d, i) => ["normal", "guardia", "finde"].includes(c.week[i]) ? c.week[i] : d);
+  for (const [k, v] of Object.entries(isObj(c.days) ? c.days : {})) if (dayFrom(k) > old && DAYTYPES[v]) b.days[k] = v;
+  for (const [k, v] of Object.entries(isObj(c.pomos) ? c.pomos : {})) if (+k > dayTs(old) && POMO[v]) b.pomos[k] = v;
+  for (const f of CF) b._t[f] = num(isObj(c._t) ? c._t[f] : 1, 1);
+  return b;
+}
 const num = (v, d) => Number.isFinite(+v) && v !== null ? +v : d;
 function cleanPage(p) {     // lo que llega de fuera se limpia antes de usarse
   p.rows = (Array.isArray(p.rows) ? p.rows : []).filter(r => r && ID_OK.test(r.id));
@@ -1809,17 +2687,22 @@ function cleanPage(p) {     // lo que llega de fuera se limpia antes de usarse
   p.step = STEPS.some(s => s.k === p.step) ? p.step : "S";
   p.sort = SORTS.some(s => s[0] === p.sort) ? p.sort : "manual";
   p.folderId = ID_OK.test(p.folderId || "") ? p.folderId : null;
+  p.goal = ["life", "exam", "off"].includes(p.goal) ? p.goal : p.goal === undefined && p.rows.some(r => r.srs && r.srs.reviews > 0) ? "life" : "";   // los temas que ya repasabas siguen igual
+  p.exam = dayFrom(p.exam) != null ? p.exam : ""; p.pday = dayFrom(p.pday) != null ? p.pday : "";
+  p.adj = p.adj === "3" ? "3" : ""; p.kind = p.kind === "case" ? "case" : "";
+  if (p.kind) { const c = isObj(p.cs) ? p.cs : {}; p.cs = blankCase(); CASE_F.forEach(k => p.cs[k] = String(c[k] ?? "")); p.cs.done = num(c.done, null); } else p.cs = null;
   p.rows.forEach((r, i) => {
     r.q = sanitizeRich(r.q); r.a = sanitizeRich(r.a); r.note = String(r.note ?? "");
     r.images = (Array.isArray(r.images) ? r.images : []).filter(x => typeof x === "string" && (/^i[0-9a-f]{32}$/.test(x) || IMG_OK.test(x)));
     r.createdAt = num(r.createdAt, Date.now()); r.order = num(r.order, i); r._t = r._t || {};
+    r.plan = cleanPlan(r.plan); r.rel = r.rel === "y" ? "y" : "";
     const s = Object.assign(blankSrs(), r.srs || {});
     r.srs = { reps: num(s.reps, 0), ease: num(s.ease, 2.5), interval: num(s.interval, 0), due: num(s.due, null), lapses: num(s.lapses, 0), reviews: num(s.reviews, 0), last: num(s.last, null) };
   });
   return p;
 }
 function docOf(id) {
-  if (id === "meta") return { folders: state.folders.map(({ id, name, createdAt, _t }) => ({ id, name, createdAt, _t })), _del: state._delF, ig: state.settings.ltIgnore };
+  if (id === "meta") return { folders: state.folders.map(({ id, name, createdAt, _t }) => ({ id, name, createdAt, _t })), _del: state._delF, ig: state.settings.ltIgnore, cfg: state.cfg };
   const p = state.pages.find(p => p.id === id);
   if (p) return p;
   return state._delP[id] != null ? { id, del: state._delP[id] } : null;
@@ -1832,6 +2715,10 @@ function mergeDoc(id, d) {
     const ig = state.settings.ltIgnore, his = Array.isArray(d.ig) ? d.ig.map(String) : [];
     for (const w of his) if (!ig.includes(w)) { ig.push(w); R.ch = true; }
     if (ig.length > his.length) R.ahead = true;
+    const g = cleanCfg(d.cfg), P = state.cfg.pomos;
+    mergeObj(state.cfg, g, CF, R);
+    for (const k in g.pomos) if (!P[k]) { P[k] = g.pomos[k]; R.ch = true; }
+    if (Object.keys(P).length > Object.keys(g.pomos).length) R.ahead = true;
     return R;
   }
   const i = state.pages.findIndex(p => p.id === id), p = state.pages[i];
@@ -1860,19 +2747,19 @@ function mergeAll(docs) {
   if (!ch) return false;
   takeShadow();
   const c = cur();
-  const untouched = c && c.id === "ejemplo" && pageMaxT(c) <= 1;
+  const untouched = c && c.id === "ejemplo" && pageMaxT(c) <= 2;
   if (!c || untouched) {
     const best = state.pages.filter(p => p.id !== "ejemplo").sort((a, b) => b.updatedAt - a.updatedAt)[0] || state.pages[0];
     state.currentPageId = best ? best.id : null;
   }
-  if (state.currentPageId !== was) { resetSession(); const p = cur(); if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false); }
+  if (state.currentPageId !== was) { resetSession(); if (ui.view === "page" && !c) ui.view = "hoy"; }
   softRender();
   return true;
 }
 
 /* Redibujar sin interrumpir a quien está escribiendo */
 let pendingRender = false;
-const isTyping = () => { const a = document.activeElement; return !!a && $("#content").contains(a) && a.matches("textarea,input:not([type=checkbox]),.rt"); };
+const isTyping = () => { const a = document.activeElement; return !!a && $("#content").contains(a) && a.matches("textarea,input:not([type=checkbox]),select,.rt"); };
 function softRender() {
   renderSide();
   if (isTyping()) { pendingRender = true; return; }
@@ -1882,7 +2769,7 @@ function renderKeepingFocus() {
   const a = document.activeElement;
   pendingRender = false;
   if (!isTyping()) { renderMain(); return; }
-  const f = a.dataset.f, row = a.closest(".row"), rid = row && row.dataset.id;
+  const cf = a.dataset.cf, f = a.dataset.f, row = a.closest(".row"), rid = row && row.dataset.id;
   let pos = a.selectionStart;
   if (a.classList.contains("rt")) {
     const s = getSelection(), r = new Range();
@@ -1890,7 +2777,7 @@ function renderKeepingFocus() {
     pos = textMap(r.cloneContents()).text.length;
   }
   renderMain();
-  const n = $((rid ? `.row[data-id="${rid}"] ` : "#content ") + `[data-f="${f}"]`);
+  const n = $((rid ? `.row[data-id="${rid}"] ` : "#content ") + (cf ? `[data-cf="${cf}"]` : `[data-f="${f}"]`));
   if (!n) return;
   n.focus({ preventScroll: true });
   if (n.classList.contains("rt")) { const r = rangeAt(textMap(n), pos, 0); if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
@@ -1906,7 +2793,7 @@ if (chan) chan.onmessage = async e => {
   if (!s) return;
   const docs = s.pages.map(p => [p.id, p]);
   for (const [id, t] of Object.entries(s._delP || {})) docs.push([id, { id, del: t }]);
-  docs.push(["meta", { folders: s.folders, _del: s._delF, ig: s.settings.ltIgnore }]);
+  docs.push(["meta", { folders: s.folders, _del: s._delF, ig: s.settings.ltIgnore, cfg: s.cfg }]);
   const before = clone(sync.dirty);
   const changed = mergeAll(docs);
   sync.dirty = Object.assign(before, sync.dirty, y ? y.dirty : {});
@@ -2124,36 +3011,12 @@ addEventListener("online", () => cloud.sync());
 addEventListener("offline", () => { cloud.state = "offline"; setStatus(); });
 document.addEventListener("visibilitychange", async () => {
   if (document.hidden) { if (saveTimer) await flush(); if (Object.keys(sync.dirty).length) cloud.sync(); }
-  else if (state) cloud.sync();
+  else if (state) { pomoTick(); wakeLock(); cloud.sync(); }
 });
 setInterval(() => { if (!document.hidden && state && !cloud.running) cloud.sync(); }, 45e3);
 
-/* ---------- Celular: barra de recitar, menú lateral, teclado ---------- */
+/* ---------- Celular: menú lateral, teclado ---------- */
 const narrow = matchMedia("(max-width:760px)");
-const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
-function renderDock() {
-  const d = $("#dock"), p = cur();
-  let h = "";
-  if (p) {
-    const rows = displayRows(p), left = rows.filter(r => ui.covered.has(r.id)).length, id = ui.lastRevealed;
-    const r = id && ui.revealed.has(id) && !ui.rated.has(id) && rowById(p, id);
-    if (r) h = `<div class="q">¿Qué tal la recordaste?</div><div class="g">${GRADES.map(([g, n]) => `<button data-g="${g}" class="${g === 3 ? "p" : ""}">${n}<small>${fmtIv(schedule(r.srs, g))}</small></button>`).join("")}</div>`;
-    else if (left) h = `<button class="big" data-d="next">Ver respuesta${left > 1 ? ` · quedan ${left}` : ""}</button>`;
-    else if (ui.rated.size && (p.step === "R2" || p.step === "R3")) h = `<div class="q">✓ Terminaste: ${ui.rated.size} pregunta${ui.rated.size === 1 ? "" : "s"} calificada${ui.rated.size === 1 ? "" : "s"}</div><button class="big" data-d="again">Recitar otra vez</button>`;
-  }
-  d.innerHTML = h; d.classList.toggle("on", !!h);
-  document.body.classList.toggle("rciting", ui.covered.size > 0);
-}
-function toNext() {
-  const el = $(".cover.next"); if (el) el.closest(".row").scrollIntoView({ block: "center", behavior: calm() });
-}
-$("#dock").addEventListener("click", e => {
-  const b = e.target.closest("button"), p = cur();
-  if (!b || !p) return;
-  if (b.dataset.g) { rate(p, ui.lastRevealed, +b.dataset.g); toNext(); }
-  else if (b.dataset.d === "next") { const n = displayRows(p).find(r => ui.covered.has(r.id)); if (n) { reveal(p, n.id); $(`.row[data-id="${n.id}"]`).scrollIntoView({ block: "center", behavior: calm() }); } }
-  else { ui.rated.clear(); coverAll(p); renderMain(); toNext(); }
-});
 document.addEventListener("focusin", () => document.body.classList.toggle("typing", isTyping()));
 document.addEventListener("focusout", () => setTimeout(() => {
   document.body.classList.toggle("typing", isTyping());
@@ -2166,16 +3029,17 @@ main.addEventListener("beforeinput", e => {   // teclados de celular que no avis
   if (e.target.dataset.f === "q") { const a = $('.rt[data-f="a"]', e.target.closest(".row")); if (a) focusEnd(a); }
   else document.execCommand("insertLineBreak");
 });
-main.addEventListener("scroll", () => {
-  const t = $("textarea.title");
-  $("#topTitle").classList.toggle("on", !!t && t.getBoundingClientRect().bottom < 54);
-}, { passive: true });
+main.addEventListener("scroll", topTitle, { passive: true });
 
 /* ---------- Instalar como app (opcional) ---------- */
 let installEvt = null;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#installRow").hidden = false; });
 addEventListener("appinstalled", () => { $("#installRow").hidden = true; });
-if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(e => console.warn("Sin conexión no disponible:", e));
+if ("serviceWorker" in navigator && isSecureContext) {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) toast("Hay una versión nueva", "Actualizar", async () => { await flush(); location.reload(); }); });
+  navigator.serviceWorker.register("sw.js").catch(e => console.warn("Sin conexión no disponible:", e));
+}
 
 /* =========================================================
    Inicio
@@ -2190,7 +3054,7 @@ if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.reg
   } catch (e) {
     // Sin poder leer lo guardado no se sigue: así nunca se escribe encima
     console.error(e);
-    $("#content").innerHTML = `<div class="welcome"><h1>No se pudo abrir el guardado</h1><p>Tu navegador no deja guardar datos en este dispositivo (pasa en modo incógnito). Ábrelo en una ventana normal y vuelve a cargar la página.</p></div>`;
+    $("#content").innerHTML = `<div class="view"><h1>No se pudo abrir el guardado</h1><p>Tu navegador no deja guardar datos en este dispositivo (pasa en modo incógnito). Ábrelo en una ventana normal y vuelve a cargar la página.</p></div>`;
     return;
   }
   state = s ? normalize(s) : defaultState();
@@ -2204,12 +3068,12 @@ if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.reg
   // Cada minuto se actualizan los contadores (la hora del equipo manda)
   let lastDay = startOfDay(Date.now());
   setInterval(() => {
-    renderSide();
+    renderSide(); renderNav();
     const d = startOfDay(Date.now());
-    if (d !== lastDay) { lastDay = d; if (!document.activeElement || !document.activeElement.matches("textarea,input")) renderMain(); }
+    if (d !== lastDay) { lastDay = d; if (!isTyping() && ui.view !== "ses") renderMain(); }
   }, 60e3);
-  const p = cur();
-  if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false);
+  pomoLoad(); pomoTick();
+  try { history.replaceState({ v: "hoy" }, ""); } catch (_) {}
   render();
   setStatus();
   if (cloud.session) cloud.sync();
