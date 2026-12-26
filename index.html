@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>SQ3R Estudio</title>
+<meta name="description" content="Estudia con el método SQ3R: preguntas, respuestas, recitar y repaso espaciado. Funciona sin conexión.">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --fs:22px;
+  --blue:#2563eb;
+  --blue-soft:#eef3ff;
+  --text:#111;
+  --muted:#777;
+  --faint:#a3a3a3;
+  --line:#e5e5e5;
+  --side:#f7f7f5;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:var(--fs);line-height:1.55;color:var(--text);background:#fff;
+  display:flex;overflow:hidden;-webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- Barra lateral ---------- */
+#side{
+  width:300px;flex:none;height:100vh;background:var(--side);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;font-size:18px;transition:margin .2s;
+}
+body.noside #side{margin-left:-300px}
+.clock{padding:22px 20px 6px}
+.clock .time{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.clock .date{color:var(--muted);font-size:16px}
+.today{margin:10px 20px 4px;font-size:16px;color:#444}
+.today b{color:var(--blue)}
+.search{margin:12px 16px 6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;width:calc(100% - 32px);font-size:16px;outline:none}
+.search:focus{border-color:var(--blue)}
+#tree{flex:1;overflow:auto;padding:6px 8px 10px}
+.folder,.pitem{
+  display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;cursor:pointer;
+  white-space:nowrap;overflow:hidden;position:relative;user-select:none;
+}
+.folder{font-weight:600;color:#333;margin-top:6px}
+.folder .caret{width:16px;color:var(--faint);font-size:13px;flex:none;transition:transform .15s}
+.folder.open .caret{transform:rotate(90deg)}
+.pitem{color:#333}
+.pitem.child{padding-left:32px}
+.folder:hover,.pitem:hover{background:#ebebea}
+.pitem.on{background:#e4e4e2;font-weight:600}
+.pitem .name,.folder .name{flex:1;overflow:hidden;text-overflow:ellipsis}
+.pitem .name.empty{color:var(--faint);font-style:italic}
+.badge{font-size:13px;background:var(--blue);color:#fff;border-radius:20px;padding:0 8px;line-height:20px;flex:none}
+.more{border:0;background:none;color:#888;padding:0 4px;border-radius:4px;opacity:0;flex:none;font-size:18px;line-height:1}
+.folder:hover .more,.pitem:hover .more{opacity:1}
+.more:hover{background:#dcdcda}
+.treeempty{color:var(--faint);font-size:15px;padding:10px 12px}
+.sidebtns{padding:8px 12px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+.sidebtns button{border:0;background:none;text-align:left;padding:7px 10px;border-radius:6px;color:#444;font-size:17px}
+.sidebtns button:hover{background:#ebebea}
+.sidebtns button.main{color:var(--blue);font-weight:600}
+.sidefoot{padding:10px 20px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.sidefoot .r{display:flex;align-items:center;gap:6px;margin:4px 0;flex-wrap:wrap}
+.sidefoot button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:3px 10px;font-size:14px}
+.sidefoot button:hover{border-color:var(--blue);color:var(--blue)}
+#saveState{color:var(--faint)}
+
+/* ---------- Área principal ---------- */
+#main{flex:1;height:100vh;overflow:auto;position:relative}
+#content{max-width:900px;margin:0 auto;padding:12px 72px 200px}
+/* 900 - 2·72 = 756px ≈ 20 cm de ancho útil */
+
+.crumb{color:var(--faint);font-size:15px;margin-bottom:6px}
+textarea.title{
+  font-size:2em;font-weight:700;line-height:1.2;letter-spacing:-.02em;width:100%;
+  border:0;outline:0;resize:none;overflow:hidden;padding:0;background:none;
+}
+textarea.title::placeholder{color:#d0d0d0}
+.source{display:flex;align-items:baseline;gap:14px;margin-top:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.source label{color:var(--muted);font-size:.8em;flex:none}
+.source input{flex:1;border:0;outline:0;font-size:.9em;color:#333;background:none;padding:2px 0}
+.source input::placeholder{color:#c4c4c4}
+
+.steps{display:flex;gap:8px;margin:26px 0 12px}
+.step{
+  flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px 9px;
+  font-size:17px;color:#444;text-align:center;line-height:1.3;min-width:0;
+}
+.step b{display:block;font-size:12px;color:#aaa;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.step:hover{border-color:#bfcff7}
+.step.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
+.step.on b{color:var(--blue)}
+.step b i{font-style:normal}
+.tip{font-size:.8em;color:#444;border-left:3px solid var(--blue);background:#fafafa;padding:10px 16px;border-radius:0 8px 8px 0}
+
+details.survey{margin-top:16px}
+details.survey summary{cursor:pointer;color:var(--muted);font-size:.75em;list-style:none;user-select:none}
+details.survey summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.survey[open] summary::before{content:"▾ "}
+details.survey textarea{
+  width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:12px 14px;outline:0;
+  resize:none;overflow:hidden;font-size:.85em;background:#fff;min-height:3em;
+}
+details.survey textarea:focus{border-color:#bfcff7}
+
+.toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 10px;font-size:17px}
+.sp{flex:1}
+.btn{border:1px solid #d6d6d6;background:#fff;border-radius:8px;padding:7px 14px;font-size:17px;line-height:1.3}
+.btn:hover{border-color:var(--blue);color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#1d4fd8;color:#fff}
+.chk{display:flex;align-items:center;gap:6px;color:#444;cursor:pointer;user-select:none}
+.chk input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+.sort{color:#555;display:flex;align-items:center;gap:8px}
+.sort select{border:1px solid #d6d6d6;border-radius:8px;padding:6px 8px;font-size:16px;background:#fff;outline:0}
+.sort select:focus{border-color:var(--blue)}
+.stats{font-size:15px;color:var(--muted);margin-bottom:12px}
+.stats b{color:#222;font-weight:600}
+
+/* ---------- Tabla ---------- */
+.table{border-top:1px solid #222}
+.thead,.row{display:grid;grid-template-columns:1fr 1fr 44px}
+.thead{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--line)}
+.thead div{padding:8px 16px 8px 20px}
+.thead div:nth-child(2){padding-left:16px}
+.row{
+  position:relative;border-bottom:1px solid var(--line);
+  background:var(--tint,#fff);box-shadow:inset 6px 0 0 var(--bar,transparent);
+}
+.row.lv-new{--bar:#d4d4d4}
+.row.lv-l1{--tint:#fdeded;--bar:#e03131}
+.row.lv-l2{--tint:#fff2e2;--bar:#f08c00}
+.row.lv-l3{--tint:#fff9dc;--bar:#eec100}
+.row.lv-l4{--tint:#edf8ec;--bar:#74c06f}
+.row.lv-l5{--tint:#ddf2e1;--bar:#2b8a3e}
+.cell{padding:14px 16px;min-width:0}
+.cell.q{padding-left:22px;border-right:1px solid rgba(0,0,0,.07)}
+.cell textarea{
+  display:block;width:100%;border:0;outline:0;resize:none;overflow:hidden;background:transparent;
+  padding:0;margin:0;line-height:inherit;min-height:1.55em;
+}
+.cell textarea::placeholder{color:#c6c6c6}
+.rt{outline:0;min-height:1.55em;white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+.cell.q .rt{font-weight:500}
+.rt:empty::before{content:attr(data-ph);color:#c6c6c6;pointer-events:none}
+mark{color:inherit;border-radius:3px;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.hl-o{background:#ffc078}
+mark.hl-y{background:#ffe94d}
+mark.hl-b{background:#a5d0ff}
+mark.hl-g{background:#a6e9b0}
+::highlight(lt-spell){text-decoration:underline wavy #e03131;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+::highlight(lt-gram){text-decoration:underline wavy #2563eb;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.ins{
+  position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);z-index:4;
+  width:28px;height:28px;border-radius:50%;border:1px solid #c9d6f5;background:#fff;color:var(--blue);
+  font-size:21px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 2px;
+  opacity:0;box-shadow:0 1px 4px rgba(0,0,0,.1);transition:opacity .12s;
+}
+.row:hover .ins,.row:focus-within .ins{opacity:1}
+.ins:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.row:has(.ins:hover){box-shadow:inset 6px 0 0 var(--bar,transparent),inset 0 -2px 0 var(--blue)}
+.hlbar{position:fixed;z-index:55;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.15);padding:5px;display:none;gap:5px;align-items:center}
+.hlbar button{width:30px;height:30px;border-radius:7px;border:2px solid transparent;padding:0}
+.hlbar button:hover{border-color:#222}
+.hlbar button.x{background:#fff;font-size:14px;color:#555;border:1px solid var(--line)}
+.ltpop{position:fixed;z-index:56;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:12px 14px;max-width:380px;font-size:16px}
+.ltpop .msg{color:#444;margin-bottom:10px;line-height:1.4}
+.ltpop .sugs{display:flex;flex-wrap:wrap;gap:6px}
+.ltpop .sugs button{border:0;background:var(--blue);color:#fff;border-radius:7px;padding:4px 11px;font-size:16px}
+.ltpop .sugs button:hover{background:#1d4fd8}
+.ltpop .foot{display:flex;gap:14px;margin-top:10px;font-size:14px}
+.ltpop .foot button{border:0;background:none;color:var(--muted);padding:0}
+.ltpop .foot button:hover{color:var(--blue)}
+.cell.q textarea{font-weight:500}
+.meta{font-size:13px;color:var(--faint);margin-top:6px;line-height:1.3}
+.meta .duet{color:var(--blue);font-weight:600}
+.cover{
+  width:100%;min-height:2.4em;height:100%;border:1.5px dashed #c9c9c9;border-radius:8px;
+  background:repeating-linear-gradient(45deg,#f3f3f3 0 10px,#ededed 10px 20px);
+  color:#888;font-size:16px;display:flex;align-items:center;justify-content:center;padding:8px;
+}
+.cover:hover{border-color:var(--blue);color:var(--blue)}
+.cover.next{border-color:var(--blue);color:var(--blue)}
+.acts{display:flex;flex-direction:column;align-items:center;gap:2px;padding-top:12px}
+.ic{border:0;background:none;width:32px;height:30px;border-radius:6px;color:#555;opacity:.28;display:flex;align-items:center;justify-content:center;padding:0}
+.row:hover .ic{opacity:.75}
+.ic:hover{background:rgba(0,0,0,.06);opacity:1!important}
+.ic.has{opacity:.85;color:var(--blue)}
+.ic.del:hover{color:#c92a2a}
+.handle{
+  position:absolute;left:-32px;top:14px;width:24px;height:30px;color:#999;opacity:0;cursor:grab;
+  display:flex;align-items:center;justify-content:center;border-radius:4px;font-size:18px;user-select:none;
+}
+.row:hover .handle{opacity:.7}
+.handle:hover{background:#f0f0f0;opacity:1}
+.row.dragging{opacity:.4}
+.row.drop-before::before,.row.drop-after::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--blue);z-index:2}
+.row.drop-before::before{top:-2px}
+.row.drop-after::after{bottom:-2px}
+
+.rate{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 22px 16px}
+.rate span{font-size:15px;color:var(--muted);margin-right:4px}
+.rate .btn{text-align:center;min-width:96px;padding:6px 12px}
+.rate .btn small{display:block;font-size:12px;opacity:.7;line-height:1.2}
+.rate .btn kbd{font:inherit;font-size:11px;opacity:.55;margin-left:4px}
+.rated{grid-column:1/-1;font-size:14px;color:#555;padding:0 22px 12px}
+
+.extras{grid-column:1/-1;padding:0 22px 16px;font-size:.8em}
+.extras .box{border-top:1px dashed #d8d8d8;padding-top:12px}
+.extras .lbl{font-size:13px;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.extras textarea{
+  width:100%;border:1px solid var(--line);border-radius:8px;background:rgba(255,255,255,.8);padding:10px 12px;
+  outline:0;resize:none;overflow:hidden;min-height:2.6em;line-height:1.5;
+}
+.extras textarea:focus{border-color:#bfcff7}
+.imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:flex-end}
+.imgs .im{position:relative}
+.imgs .im:not(.pend) span{display:none}
+.imgs img{max-height:160px;max-width:260px;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;display:block;background:#fff}
+.imgs .im button{position:absolute;top:4px;right:4px;border:0;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:24px;height:24px;font-size:15px;line-height:1;display:none}
+.imgs .im:hover button{display:block}
+.addimg{border:1px dashed #c8c8c8;background:#fff;border-radius:6px;padding:6px 12px;font-size:15px;color:#666}
+.addimg:hover{border-color:var(--blue);color:var(--blue)}
+
+.emptyrows{padding:28px 22px;color:var(--faint);font-size:.85em;border-bottom:1px solid var(--line)}
+.addrow{border:0;background:none;color:var(--faint);padding:12px 22px;font-size:.85em;width:100%;text-align:left;border-radius:0 0 8px 8px}
+.addrow:hover{color:var(--blue);background:#fafcff}
+.hint{font-size:14px;color:var(--faint);margin-top:10px}
+.hint kbd{font:inherit;border:1px solid #ddd;border-bottom-width:2px;border-radius:4px;padding:0 5px;color:#777;background:#fafafa}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border-left:4px solid var(--bar);background:var(--tint,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+
+/* ---------- Bienvenida ---------- */
+.welcome h1{font-size:2em;margin:0 0 10px;letter-spacing:-.02em}
+.welcome p{color:#444}
+.welcome ol{padding-left:1.2em;color:#333}
+.welcome li{margin:6px 0}
+
+/* ---------- Menús, diálogos, avisos ---------- */
+.menu{position:fixed;z-index:50;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:6px;min-width:220px;font-size:16px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:6px}
+.menu button:hover{background:#f2f2f2}
+.menu button.danger{color:#c92a2a}
+.menu .sep{height:1px;background:var(--line);margin:4px 6px}
+.menu .ttl{font-size:12px;color:var(--faint);padding:6px 12px 2px;text-transform:uppercase;letter-spacing:.05em}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:60;display:flex;align-items:center;justify-content:center}
+.dialog{background:#fff;border-radius:14px;padding:24px;width:min(460px,90vw);box-shadow:0 20px 50px rgba(0,0,0,.2);font-size:18px}
+.dialog p{margin:0 0 14px}
+.dialog input{width:100%;border:1px solid #ccc;border-radius:8px;padding:10px 12px;outline:0;font-size:18px}
+.dialog input:focus{border-color:var(--blue)}
+.dialog .bt{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:70;display:flex;align-items:center;justify-content:center;cursor:zoom-out}
+.lightbox img{max-width:92vw;max-height:92vh;border-radius:6px;background:#fff}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#222;color:#fff;border-radius:10px;padding:10px 16px;font-size:16px;opacity:0;pointer-events:none;transition:.2s;z-index:80;display:flex;gap:14px;align-items:center}
+#toast.on{opacity:1;transform:translateX(-50%);pointer-events:auto}
+#toast button{border:0;background:none;color:#8fb0ff;font-weight:600;padding:0}
+
+/* ---------- Barra superior, cuenta y nube ---------- */
+#top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#fff}
+#topTitle{flex:1;min-width:0;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#333;visibility:hidden}
+.tb{border:0;background:none;border-radius:10px;min-width:44px;height:44px;font-size:20px;color:#666;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.tb:hover{background:#f3f3f3;color:#111}
+#cloudBtn{font-size:14px;color:var(--muted)}
+#cloudBtn.warn{color:#b35c00}
+#cloudBtn.off{color:var(--blue)}
+#backdrop{display:none}
+.acct label{display:block;font-size:15px;color:#555;margin:10px 0 4px}
+.acct h2{margin:0 0 6px;font-size:23px;line-height:1.25}
+.acct .sub{color:#555;font-size:16px;margin:0 0 8px;line-height:1.45}
+.acct .err{color:#c92a2a;font-size:15px;min-height:1.4em;margin:8px 0 4px}
+.acct .err.ok{color:#2b8a3e}
+.acct .wide{width:100%;padding:12px;margin-top:8px}
+.acct .lnk{border:0;background:none;color:var(--blue);font-size:15px;padding:11px 6px}
+.acct .links{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+#dock{display:none}
+.ic.menu3{display:none}
+.im.pend{width:160px;height:90px;border:1px dashed #ccc;border-radius:6px;font-size:13px;color:#888;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.im.pend img{display:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.rt:focus-visible,textarea:focus-visible,input:focus-visible{outline:0}
+
+/* ---------- Pantallas táctiles: nada depende de pasar el mouse ---------- */
+@media (hover:none){
+  .handle{display:none}
+  .more{opacity:1;min-width:44px;min-height:40px;font-size:22px}
+  .ic{opacity:.7;width:44px;height:44px}
+  .ins{opacity:1;width:32px;height:32px;bottom:-16px}
+  .ins::after{content:"";position:absolute;inset:-6px}
+  .imgs .im button{display:block;width:34px;height:34px;font-size:20px}
+  .hlbar button{width:44px;height:44px}
+  .hlbar{gap:8px;padding:8px}
+  .menu button{padding:12px 14px}
+  .ltpop .sugs button{padding:10px 14px}
+  .ltpop .foot button{padding:10px 4px}
+  .rciting .ins{display:none}
+}
+
+/* ---------- Celular ---------- */
+@media (max-width:760px){
+  #side{position:fixed;inset:0 auto 0 0;width:min(86vw,330px);height:100dvh;z-index:45;transform:translateX(-102%);transition:transform .2s;visibility:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  body.noside #side{margin-left:0}
+  body.drawer #side{transform:none;visibility:visible;box-shadow:0 0 40px rgba(0,0,0,.25)}
+  body.drawer #backdrop{display:block;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:44}
+  #main{height:100dvh;width:100%}
+  #top{padding:calc(4px + env(safe-area-inset-top)) 6px 4px;border-bottom:1px solid var(--line)}
+  #topTitle.on{visibility:visible}
+  #cloudBtn .t{display:none}
+  .folder,.pitem{min-height:46px}
+  .search{font-size:16px;padding:10px 12px}
+  .sidebtns button,.sidefoot button{min-height:42px}
+  #content{padding:16px 16px 240px}
+  textarea.title{font-size:1.5em}
+  .source{gap:10px}
+  .steps{gap:5px;margin:20px 0 10px}
+  .step{font-size:13px;padding:8px 0;border-radius:9px;letter-spacing:-.01em}
+  .step b{font-size:15px;letter-spacing:0}
+  .step b i{display:none}
+  .toolbar{gap:8px 16px;margin:20px 0 8px}
+  .toolbar .btn{width:100%;padding:12px}
+  .toolbar .sp{display:none}
+  .chk{min-height:40px}
+  .chk input{width:22px;height:22px}
+  .sort{width:100%;min-width:0}
+  .source input{min-width:0;width:100%}
+  .dialog input{min-width:0}
+  .sort select{flex:1;min-width:0;height:44px}
+  .thead{display:none}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .cell{padding:10px 14px 4px 20px}
+  .cell.q{border-right:0;padding:18px 14px 2px 20px}
+  .cell.q .rt{font-weight:600}
+  .cover{min-height:64px}
+  .acts{flex-direction:row;justify-content:flex-end;padding:0 8px 6px;gap:4px}
+  .ic{width:44px;height:44px;opacity:.6}
+  .ic.del{display:none}
+  .ic.menu3{display:flex;font-size:22px;line-height:1}
+  .rate,.rated,.extras{padding-left:20px;padding-right:14px}
+  .rate{display:none}
+  .addrow{padding:18px 20px;color:var(--blue)}
+  .legend{gap:10px 16px;margin-top:28px}
+  .dialog{padding:20px;width:calc(100vw - 32px);max-height:calc(100dvh - 32px);overflow:auto}
+  .dialog .btn{min-height:44px}
+  #toast{bottom:calc(110px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 32px)}
+  #dock.on{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  body.typing #dock{display:none}
+  #dock .big{width:100%;min-height:56px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-size:18px;font-weight:600}
+  #dock .q{font-size:14px;color:var(--muted);text-align:center;margin-bottom:8px}
+  #dock .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+  #dock .g button{min-height:58px;border:1px solid #d0d0d0;border-radius:12px;background:#fff;font-size:15px;font-weight:600;padding:4px 2px;line-height:1.25}
+  #dock .g button.p{background:var(--blue);border-color:var(--blue);color:#fff}
+  #dock .g small{display:block;font-size:13px;font-weight:400;opacity:.75}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<aside id="side">
+  <div class="clock"><div class="time" id="cTime">--:--</div><div class="date" id="cDate"></div></div>
+  <div class="today" id="todayCount"></div>
+  <input class="search" id="search" placeholder="Buscar tema…" autocomplete="off">
+  <nav id="tree"></nav>
+  <div class="sidebtns">
+    <button class="main" data-sact="newPage">+ Nuevo tema</button>
+    <button data-sact="newFolder">+ Nueva materia</button>
+  </div>
+  <div class="sidefoot">
+    <div class="r">Tamaño de letra <button data-sact="fontDown" title="Más pequeña">A−</button><button data-sact="fontUp" title="Más grande">A+</button></div>
+    <div class="r">Respaldo <button data-sact="export">Exportar</button><button data-sact="import">Importar</button></div>
+    <div class="r"><label class="chk" style="font-size:14px" title="Revisa ortografía, gramática y puntuación con LanguageTool. Necesita internet: el texto de tus preguntas y respuestas se envía a LanguageTool para revisarlo."><input type="checkbox" id="ltToggle"> Corrección avanzada</label></div>
+    <div class="r" id="ltState"></div>
+    <div class="r" id="backupInfo"></div>
+    <div class="r" id="installRow" hidden><button data-sact="install">Instalar como app</button></div>
+    <div class="r" id="saveState"></div>
+  </div>
+</aside>
+
+<div id="backdrop"></div>
+<main id="main">
+  <div id="top"><button id="toggleSide" class="tb" aria-label="Mostrar u ocultar la lista de temas">☰</button><div id="topTitle"></div><button id="cloudBtn" class="tb"></button></div>
+  <div id="content"></div>
+</main>
+
+<input type="file" id="fileImg" accept="image/*" multiple hidden>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<div id="dock"></div>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+
+<script>
+"use strict";
+/* =========================================================
+   SQ3R Estudio (web): guarda en el dispositivo, funciona sin conexión y sincroniza con la nube
+   ========================================================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const MIN = 60e3;
+
+/* ---------- Iconos ---------- */
+const svg = p => `<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  eye: svg('<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/>'),
+  eyeOff: svg('<path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M3 3l18 18"/>'),
+  note: svg('<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
+  trash: svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>')
+};
+
+/* ---------- Pasos SQ3R ---------- */
+const STEPS = [
+  { k: "S",  n: "Examinar",  en: "Survey",   tip: "Antes de leer, hojea todo el material: títulos, subtítulos, negritas, imágenes, tablas y el resumen final. Anota abajo la idea general y cómo está organizado el tema." },
+  { k: "Q",  n: "Preguntar", en: "Question", tip: "Convierte cada título y subtítulo en una pregunta y escríbela en la columna «Pregunta». Deja las respuestas vacías por ahora: la idea es leer con curiosidad." },
+  { k: "R1", n: "Leer",      en: "Read",     tip: "Lee sección por sección buscando activamente la respuesta a cada pregunta. Escríbela breve y con tus propias palabras. Si quieres, agrega un tip o imagen con el icono de nota." },
+  { k: "R2", n: "Recitar",   en: "Recite",   tip: "Las respuestas están tapadas. Lee la pregunta, respóndela EN VOZ ALTA sin mirar, luego destápala y califica qué tan bien la recordaste. Puedes tapar o destapar cualquier fila con el ojo." },
+  { k: "R3", n: "Repasar",   en: "Review",   tip: "Aquí solo aparecen las preguntas que tocan hoy según la repetición espaciada (y las nuevas). Recita, destapa y califícate. Las que domines volverán cada vez más espaciadas." }
+];
+
+const SORTS = [
+  ["manual", "Manual (arrastrar filas)"],
+  ["created", "Como las fui creando"],
+  ["created_desc", "Más nuevas primero"],
+  ["most", "Más repasadas primero"],
+  ["least", "Menos repasadas primero"],
+  ["due", "Las que tocan hoy primero"],
+  ["hard", "Más difíciles primero"],
+  ["strong", "Más dominadas primero"]
+];
+
+const LEVELS = [
+  ["new", "Nueva"], ["l1", "Aprendiendo"], ["l2", "Reciente"],
+  ["l3", "En progreso"], ["l4", "Consolidada"], ["l5", "Dominada"]
+];
+
+const GRADES = [[1, "Otra vez"], [2, "Difícil"], [3, "Bien"], [4, "Fácil"]];
+
+/* ---------- Estado ---------- */
+let state = null;
+const ui = {
+  covered: new Set(),   // filas con la respuesta tapada
+  revealed: new Set(),  // filas destapadas desde la tapa (se puede calificar)
+  rated: new Map(),     // filas calificadas en esta sesión → nota
+  session: new Set(),   // filas vistas en esta sesión (no desaparecen del filtro)
+  expanded: new Set(),  // filas con notas abiertas
+  dueOnly: false,
+  showNotes: false,
+  surveyOpen: null,
+  lastRevealed: null,
+  search: "",
+  imgTarget: null
+};
+
+const txt2html = s => esc(s).replace(/\n/g, "<br>");
+function blankSrs() { return { reps: 0, ease: 2.5, interval: 0, due: null, lapses: 0, reviews: 0, last: null }; }
+function newRow(p, q = "", a = "") {
+  const order = p.rows.reduce((m, r) => Math.max(m, r.order ?? 0), -1) + 1;
+  return { id: uid(), q, a, note: "", images: [], createdAt: Date.now() + order / 1000, order, srs: blankSrs() };
+}
+function newPage(folderId = null) {
+  const now = Date.now();
+  return { id: uid(), folderId, title: "", source: "", surveyNotes: "", step: "S", sort: "manual", createdAt: now, updatedAt: now, rows: [], _t: {}, _del: {} };
+}
+function defaultState() {
+  const s = { version: 2, folders: [], pages: [], _delP: {}, _delF: {}, currentPageId: null, settings: { fontSize: innerWidth <= 760 ? 20 : 22, lastBackup: null, lt: true, ltIgnore: [] } };
+  const p = newPage();
+  p.title = "Ejemplo: cómo usar el método SQ3R";
+  p.source = "Robinson, F. P. (1946). Effective Study — puedes borrar este tema cuando quieras";
+  p.surveyNotes = "Aquí van las notas del paso «Examinar»: idea general, estructura del capítulo, lo que ya sabía del tema…";
+  p.step = "R1";
+  const ex = [
+    ["¿Qué significa SQ3R?", "Survey, Question, Read, Recite, Review: examinar, preguntar, leer, recitar y repasar."],
+    ["¿Para qué sirve examinar antes de leer?", "Para tener un mapa general del tema y activar lo que ya sé antes de entrar al detalle."],
+    ["¿Por qué recitar en voz alta?", "Porque recordar sin mirar (recuperación activa) fija la información mucho mejor que releer."],
+    ["¿Qué indican los colores de las filas?", "Qué tan consolidada está cada pregunta: rojo = aprendiendo, naranja y amarillo = en progreso, verde = dominada. Sin color = nueva."]
+  ];
+  ex.forEach(([q, a]) => p.rows.push(newRow(p, txt2html(q), txt2html(a))));
+  p.rows[2].a = 'Porque <mark class="hl-y">recordar sin mirar</mark> (recuperación activa) fija la información <mark class="hl-g">mucho mejor que releer</mark>.';
+  p.rows[3].note = "Tip: en «Recitar» di la respuesta en voz alta antes de destaparla y luego califica qué tan bien la recordaste.";
+  // El ejemplo es idéntico en todos los dispositivos, para que no se duplique al sincronizar
+  p.id = "ejemplo"; p.createdAt = p.updatedAt = 1.798e12;
+  PF.forEach(f => p._t[f] = 1);
+  p.rows.forEach((r, i) => { r.id = "ejemplo" + i; r.createdAt = p.createdAt + i; r._t = {}; RF.forEach(f => r._t[f] = 1); });
+  s.pages.push(p);
+  s.currentPageId = p.id;
+  return s;
+}
+const cur = () => state.pages.find(p => p.id === state.currentPageId) || null;
+const rowById = (p, id) => p.rows.find(r => r.id === id);
+
+/* ---------- Guardado en el dispositivo (IndexedDB): funciona siempre, con o sin internet ---------- */
+const store = {
+  db: null,
+  async init() {
+    this.db = await new Promise((res, rej) => {
+      const r = indexedDB.open("sq3r-web", 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore("kv"); r.result.createObjectStore("img"); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+  },
+  get(k, st = "kv") {
+    return new Promise((res, rej) => {
+      const q = this.db.transaction(st).objectStore(st).get(k);
+      q.onsuccess = () => res(q.result ?? null);
+      q.onerror = () => rej(q.error);
+    });
+  },
+  put(obj, st = "kv") {   // todo en una sola transacción: o se guarda completo o no se guarda
+    return new Promise((res, rej) => {
+      const tx = this.db.transaction(st, "readwrite"), o = tx.objectStore(st);
+      for (const [k, v] of Object.entries(obj)) v === undefined ? o.delete(k) : o.put(v, k);
+      tx.oncomplete = () => res();
+      tx.onerror = tx.onabort = () => rej(tx.error);
+    });
+  },
+  clear() {
+    return new Promise((res, rej) => {
+      const tx = this.db.transaction(["kv", "img"], "readwrite");
+      tx.objectStore("kv").clear(); tx.objectStore("img").clear();
+      tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
+    });
+  }
+};
+
+/* Las imágenes se guardan aparte (cada fila solo lleva su identificador), para que sincronizar sea ligero */
+const IMG_OK = /^data:image\/[\w.+-]+;base64,[A-Za-z0-9+/=]+$/;
+async function saveImage(dataURL) {
+  if (!IMG_OK.test(dataURL)) return null;
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(dataURL));
+  const id = "i" + [...new Uint8Array(h)].slice(0, 16).map(b => b.toString(16).padStart(2, "0")).join("");
+  if (!await store.get(id, "img")) await store.put({ [id]: dataURL }, "img");
+  return id;
+}
+async function externalizeImages(pages) {
+  for (const p of pages) for (const r of p.rows)
+    if (r.images.some(x => x.startsWith("data:"))) {
+      const out = [];
+      for (const x of r.images) { const id = x.startsWith("data:") ? await saveImage(x) : x; if (id) out.push(id); }
+      r.images = out;
+    }
+}
+async function hydrateImages() {
+  for (const el of $$("#content img[data-img]")) {
+    const src = await store.get(el.dataset.img, "img");
+    if (src) { el.src = src; el.parentElement.classList.remove("pend"); }
+  }
+}
+
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(flush, 350);
+}
+async function persist() { await store.put({ state: clone(state), sync: clone(sync) }); if (chan) chan.postMessage("saved"); }
+async function flush() {
+  clearTimeout(saveTimer); saveTimer = null;
+  try {
+    stamp();
+    await persist();
+    saveError = false;
+  } catch (e) { saveError = true; console.error(e); }
+  setStatus();
+  cloud.soon();
+}
+
+/* ---------- Fechas (hora local del equipo) ---------- */
+function startOfDay(t, addDays = 0) { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + addDays).getTime(); }
+const fTime = new Intl.DateTimeFormat("es", { hour: "2-digit", minute: "2-digit" });
+const fDateLong = new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const fDateShort = new Intl.DateTimeFormat("es", { weekday: "short", day: "numeric", month: "short" });
+const fDateMed = new Intl.DateTimeFormat("es", { day: "numeric", month: "short", year: "numeric" });
+function fmtDue(t) {
+  const now = Date.now();
+  if (t <= now) return "ahora";
+  const d = Math.round((startOfDay(t) - startOfDay(now)) / 864e5);
+  if (d === 0) return "hoy a las " + fTime.format(t);
+  if (d === 1) return "mañana";
+  return fDateShort.format(t);
+}
+function fmtIv(s) {
+  if (!s.interval) return "10 min";
+  const d = s.interval;
+  if (d === 1) return "1 día";
+  if (d < 14) return d + " días";
+  if (d < 60) return Math.round(d / 7) + " sem";
+  if (d < 365) { const m = Math.round(d / 30); return m + (m === 1 ? " mes" : " meses"); }
+  const y = (d / 365).toFixed(1).replace(".0", ""); return y + (y === "1" ? " año" : " años");
+}
+function fmtAgo(t) {
+  const d = Math.floor((startOfDay(Date.now()) - startOfDay(t)) / 864e5);
+  return d <= 0 ? "hoy" : d === 1 ? "ayer" : "hace " + d + " días";
+}
+
+/* ---------- Repetición espaciada (tipo Anki, SM-2 simplificado) ---------- */
+function schedule(s0, g, now = Date.now()) {
+  const s = { ...s0 };
+  s.reviews = (s.reviews || 0) + 1;
+  s.last = now;
+  if (g === 1) {                       // Otra vez: vuelve en 10 minutos
+    s.lapses = (s.lapses || 0) + 1;
+    s.reps = 0;
+    s.ease = Math.max(1.3, s.ease - 0.2);
+    s.interval = 0;
+    s.due = now + 10 * MIN;
+    return s;
+  }
+  let iv;
+  if (s.reps === 0) {
+    iv = g === 2 ? 1 : g === 3 ? 2 : 4;
+  } else {
+    const prev = Math.max(1, s.interval);
+    if (g === 2) iv = Math.max(prev + 1, Math.round(prev * 1.2));
+    else if (g === 3) iv = Math.max(prev + 1, Math.round(prev * s.ease));
+    else iv = Math.max(prev + 2, Math.round(prev * s.ease * 1.3));
+  }
+  if (g === 2) s.ease = Math.max(1.3, s.ease - 0.15);
+  if (g === 4) s.ease = s.ease + 0.15;
+  s.reps += 1;
+  s.interval = iv;
+  s.due = startOfDay(now, iv);          // a partir de la medianoche de ese día
+  return s;
+}
+const isNew = r => !r.srs.reviews;
+const isDue = (r, now = Date.now()) => r.srs.reviews > 0 && r.srs.due != null && r.srs.due <= now;
+function level(r) {
+  const s = r.srs;
+  if (!s.reviews) return "new";
+  if (s.reps === 0 || s.interval < 1) return "l1";
+  if (s.interval < 3) return "l2";
+  if (s.interval < 10) return "l3";
+  if (s.interval < 30) return "l4";
+  return "l5";
+}
+const levelName = k => (LEVELS.find(l => l[0] === k) || [, ""])[1];
+
+/* ---------- Orden y filtro ---------- */
+function sortRows(p, rows) {
+  const a = [...rows];
+  const byC = (x, y) => x.createdAt - y.createdAt;
+  const now = Date.now();
+  switch (p.sort) {
+    case "created": return a.sort(byC);
+    case "created_desc": return a.sort((x, y) => byC(y, x));
+    case "most": return a.sort((x, y) => y.srs.reviews - x.srs.reviews || byC(x, y));
+    case "least": return a.sort((x, y) => x.srs.reviews - y.srs.reviews || byC(x, y));
+    case "due": {
+      const k = r => isDue(r, now) ? [0, r.srs.due] : isNew(r) ? [1, r.createdAt] : [2, r.srs.due];
+      return a.sort((x, y) => { const kx = k(x), ky = k(y); return kx[0] - ky[0] || kx[1] - ky[1]; });
+    }
+    case "hard":
+      return a.sort((x, y) => (isNew(x) - isNew(y)) || (x.srs.ease - y.srs.ease) || (y.srs.lapses - x.srs.lapses) || (x.srs.interval - y.srs.interval) || byC(x, y));
+    case "strong":
+      return a.sort((x, y) => (isNew(x) - isNew(y)) || (y.srs.interval - x.srs.interval) || (y.srs.ease - x.srs.ease) || byC(x, y));
+    default: return a.sort((x, y) => (x.order ?? 0) - (y.order ?? 0) || byC(x, y));
+  }
+}
+function displayRows(p) {
+  let rows = sortRows(p, p.rows);
+  if (ui.dueOnly) rows = rows.filter(r => isDue(r) || isNew(r) || ui.session.has(r.id));
+  return rows;
+}
+
+/* =========================================================
+   Barra lateral
+   ========================================================= */
+function tickClock() {
+  const now = new Date();
+  $("#cTime").textContent = fTime.format(now);
+  const ds = fDateLong.format(now); $("#cDate").textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
+}
+function pageDue(p) { const now = Date.now(); return p.rows.filter(r => isDue(r, now)).length; }
+
+function renderSide() {
+  const total = state.pages.reduce((n, p) => n + pageDue(p), 0);
+  $("#todayCount").innerHTML = total ? `Para repasar hoy: <b>${total}</b> pregunta${total === 1 ? "" : "s"}` : "Nada pendiente por repasar hoy";
+
+  const q = ui.search.trim().toLowerCase();
+  const match = p => !q || (p.title || "").toLowerCase().includes(q) || (p.source || "").toLowerCase().includes(q);
+  const pages = [...state.pages].sort((a, b) => a.createdAt - b.createdAt);
+  const pageItem = (p, child) => {
+    const d = pageDue(p);
+    return `<div class="pitem${child ? " child" : ""}${p.id === state.currentPageId ? " on" : ""}" data-sact="open" data-pid="${p.id}">
+      <span class="name${p.title ? "" : " empty"}">${esc(p.title || "Sin título")}</span>
+      ${d ? `<span class="badge" title="Preguntas para repasar hoy">${d}</span>` : ""}
+      <button class="more" data-sact="pageMenu" data-pid="${p.id}" title="Opciones">⋯</button></div>`;
+  };
+  let h = "";
+  for (const f of [...state.folders].sort((a, b) => a.createdAt - b.createdAt)) {
+    const fp = pages.filter(p => p.folderId === f.id && match(p));
+    if (q && !fp.length && !f.name.toLowerCase().includes(q)) continue;
+    const open = !f.collapsed || q;
+    const d = fp.reduce((n, p) => n + pageDue(p), 0);
+    h += `<div class="folder${open ? " open" : ""}" data-sact="toggleFolder" data-fid="${f.id}">
+      <span class="caret">▶</span><span class="name">${esc(f.name)}</span>
+      ${d && !open ? `<span class="badge">${d}</span>` : ""}
+      <button class="more" data-sact="folderMenu" data-fid="${f.id}" title="Opciones">⋯</button></div>`;
+    if (open) h += fp.map(p => pageItem(p, true)).join("") || `<div class="treeempty" style="padding-left:34px">Sin temas</div>`;
+  }
+  const loose = pages.filter(p => !state.folders.some(f => f.id === p.folderId) && match(p));
+  if (loose.length && state.folders.length) h += `<div style="height:10px"></div>`;
+  h += loose.map(p => pageItem(p, false)).join("");
+  if (!h) h = `<div class="treeempty">${q ? "Sin resultados" : "Aún no hay temas"}</div>`;
+  $("#tree").innerHTML = h;
+
+  const lb = state.settings.lastBackup;
+  $("#backupInfo").textContent = lb ? "Último respaldo: " + fmtAgo(lb) : "Aún no has exportado un respaldo";
+}
+
+/* =========================================================
+   Página del tema
+   ========================================================= */
+function rowHTML(r, p, nextCoverId) {
+  const lv = level(r);
+  const covered = ui.covered.has(r.id);
+  const revealed = ui.revealed.has(r.id);
+  const rated = ui.rated.get(r.id);
+  const hasExtra = !!(r.note || (r.images && r.images.length));
+  const open = ui.expanded.has(r.id) || (ui.showNotes && hasExtra);
+  const due = isDue(r);
+  const s = r.srs;
+
+  let meta = "";
+  if (isNew(r)) meta = "Nueva · sin repasar";
+  else meta = `${levelName(lv)} · repasada ${s.reviews} ${s.reviews === 1 ? "vez" : "veces"} · ` +
+    (due ? `<span class="duet">toca repasar</span>` : "próximo: " + fmtDue(s.due));
+
+  return `<div class="row lv-${lv}" data-id="${r.id}">
+    <div class="handle" draggable="true" title="Arrastra para cambiar el orden">⠿</div>
+    <button class="ins" data-act="insAfter" tabindex="-1" title="Agregar una pregunta aquí debajo (Ctrl+Enter)">+</button>
+    <div class="cell q">
+      <div class="rt" contenteditable="true" spellcheck="true" lang="es" enterkeyhint="next" autocapitalize="sentences" data-f="q" data-ph="Escribe una pregunta…">${r.q}</div>
+      <div class="meta">${meta}</div>
+    </div>
+    <div class="cell a">${covered
+      ? `<button class="cover${r.id === nextCoverId ? " next" : ""}" data-act="reveal" tabindex="-1">Di la respuesta en voz alta · luego toca para ver</button>`
+      : `<div class="rt" contenteditable="true" spellcheck="true" lang="es" autocapitalize="sentences" data-f="a" data-ph="Respuesta…">${r.a}</div>`}
+    </div>
+    <div class="acts">
+      <button class="ic" data-act="toggleCover" tabindex="-1" title="${covered ? "Destapar respuesta" : "Tapar respuesta"}">${covered ? IC.eye : IC.eyeOff}</button>
+      <button class="ic${hasExtra ? " has" : ""}" data-act="toggleExtra" tabindex="-1" title="Nota, tip o imagen">${IC.note}</button>
+      <button class="ic del" data-act="delRow" tabindex="-1" title="Eliminar fila">${IC.trash}</button>
+      <button class="ic menu3" data-act="rowMenu" aria-label="Más opciones de esta pregunta">⋯</button>
+    </div>
+    ${revealed && !rated ? `<div class="rate"><span>¿Qué tal la recordaste?</span>${GRADES.map(([g, n]) =>
+      `<button class="btn${g === 3 ? " primary" : ""}" data-act="rate" data-g="${g}">${n}<kbd>${g}</kbd><small>${fmtIv(schedule(s, g))}</small></button>`).join("")}</div>` : ""}
+    ${rated ? `<div class="rated">✓ Calificada «${GRADES[rated - 1][1]}» · próximo repaso: ${fmtDue(s.due)}</div>` : ""}
+    ${open ? `<div class="extras"><div class="box">
+      <div class="lbl">Nota · tip · ayuda</div>
+      <textarea data-f="note" rows="1" placeholder="Una pista, mnemotecnia, ejemplo… ">${esc(r.note)}</textarea>
+      <div class="imgs">${(r.images || []).map((src, j) =>
+        `<div class="im pend"><span>Imagen por descargar</span><img data-img="${esc(src)}" data-act="zoom" alt=""><button data-act="delImg" data-j="${j}" title="Quitar imagen">×</button></div>`).join("")}
+        <button class="addimg" data-act="addImg">+ Imagen</button></div>
+    </div></div>` : ""}
+  </div>`;
+}
+
+function welcomeHTML() {
+  return `<div class="welcome">
+    <h1>Estudia con el método SQ3R</h1>
+    <p>Cada tema es una hoja con su título, la fuente y una tabla de preguntas y respuestas. Sigue los 5 pasos:</p>
+    <ol>
+      <li><b>Examinar</b>: hojea el material para ver el panorama.</li>
+      <li><b>Preguntar</b>: convierte los títulos en preguntas.</li>
+      <li><b>Leer</b>: busca y escribe las respuestas.</li>
+      <li><b>Recitar</b>: tapa las respuestas, dilas en voz alta y destápalas una por una.</li>
+      <li><b>Repasar</b>: la repetición espaciada te dice qué repasar cada día.</li>
+    </ol>
+    <p><button class="btn primary" data-act="newPage">+ Crear mi primer tema</button></p>
+  </div>`;
+}
+
+function renderMain() {
+  const el = $("#content");
+  const p = cur();
+  if (!p) { el.innerHTML = welcomeHTML(); renderDock(); $("#topTitle").textContent = ""; return; }
+
+  const rows = displayRows(p);
+  const now = Date.now();
+  const nDue = p.rows.filter(r => isDue(r, now)).length;
+  const nNew = p.rows.filter(isNew).length;
+  const nDom = p.rows.filter(r => level(r) === "l5").length;
+  const folder = state.folders.find(f => f.id === p.folderId);
+  const step = STEPS.find(s => s.k === p.step) || STEPS[0];
+  const anyVisible = rows.some(r => !ui.covered.has(r.id));
+  const anyCovered = rows.some(r => ui.covered.has(r.id));
+  const nextCover = rows.find(r => ui.covered.has(r.id));
+  const surveyOpen = ui.surveyOpen ?? (step.k === "S");
+
+  let empty = "";
+  if (!rows.length) {
+    if (ui.dueOnly && p.rows.length) {
+      const next = p.rows.filter(r => r.srs.due).sort((a, b) => a.srs.due - b.srs.due)[0];
+      empty = `<div class="emptyrows">🎉 No hay nada pendiente en este tema por hoy.${next ? " Próximo repaso: " + fmtDue(next.srs.due) + "." : ""}</div>`;
+    } else {
+      empty = `<div class="emptyrows">Aún no hay preguntas. Agrega la primera abajo.</div>`;
+    }
+  }
+
+  el.innerHTML = `
+    <div class="crumb">${folder ? esc(folder.name) + " &nbsp;/&nbsp; " : ""}Creado el ${fDateMed.format(p.createdAt)}</div>
+    <textarea class="title" data-f="title" rows="1" placeholder="Tema">${esc(p.title)}</textarea>
+    <div class="source"><label>Fuente</label><input data-f="source" value="${esc(p.source)}" placeholder="Libro, capítulo, páginas, video, enlace…"></div>
+
+    <div class="steps">${STEPS.map((s, i) => `<button class="step${s.k === step.k ? " on" : ""}" data-act="step" data-k="${s.k}"><b>${i + 1}<i> · ${s.en}</i></b>${s.n}</button>`).join("")}</div>
+    <div class="tip">${step.tip}</div>
+
+    <details class="survey"${surveyOpen ? " open" : ""}><summary>Notas de exploración</summary>
+      <textarea data-f="survey" rows="2" placeholder="Idea general, estructura, títulos importantes, lo que ya sé del tema…">${esc(p.surveyNotes)}</textarea>
+    </details>
+
+    <div class="toolbar">
+      <button class="btn${anyVisible ? " primary" : ""}" data-act="coverAll">${anyVisible ? "Tapar respuestas" : "Destapar todas"}</button>
+      <label class="chk" title="Mostrar solo las preguntas que tocan hoy y las nuevas"><input type="checkbox" data-act="dueOnly"${ui.dueOnly ? " checked" : ""}> Solo las de hoy</label>
+      <label class="chk" title="Mostrar las notas, tips e imágenes de todas las filas que tengan"><input type="checkbox" data-act="showNotes"${ui.showNotes ? " checked" : ""}> Notas</label>
+      <span class="sp"></span>
+      <label class="sort">Ordenar <select data-act="sort">${SORTS.map(([k, n]) => `<option value="${k}"${p.sort === k ? " selected" : ""}>${k === "manual" && matchMedia("(hover:none)").matches ? "Manual" : n}</option>`).join("")}</select></label>
+    </div>
+    <div class="stats"><b>${p.rows.length}</b> pregunta${p.rows.length === 1 ? "" : "s"} · <b>${nDue}</b> para repasar hoy · <b>${nNew}</b> nueva${nNew === 1 ? "" : "s"} · <b>${nDom}</b> dominada${nDom === 1 ? "" : "s"}</div>
+
+    <div class="table">
+      <div class="thead"><div>Pregunta</div><div>Respuesta</div><div></div></div>
+      ${rows.map(r => rowHTML(r, p, nextCover && nextCover.id)).join("")}${empty}
+      <button class="addrow" data-act="addRow">+ Nueva pregunta</button>
+    </div>
+    <div class="hint">${matchMedia("(hover:none)").matches ? (anyCovered ? "" : "Mantén presionado un texto para subrayarlo · <b>+</b> agrega una pregunta en ese lugar") : anyCovered
+      ? `<kbd>Espacio</kbd> destapar la siguiente · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> calificar`
+      : `<kbd>Enter</kbd> en la pregunta pasa a la respuesta · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> o <b>+</b> nueva pregunta debajo · selecciona texto para subrayarlo · arrastra <b>⠿</b> para reordenar`}</div>
+
+    <div class="legend">${LEVELS.map(([k, n]) => `<span class="lv-${k}" style="${legendVars(k)}"><i></i>${n}</span>`).join("")}</div>
+  `;
+  $$("#content textarea").forEach(autosize);
+  autosizeAll();
+  hydrateImages(); renderDock();
+  $("#topTitle").textContent = p.title;
+  closeLtPop(); hideHL();
+  ltApplyAll();
+  ltSchedule(900);
+}
+function legendVars(k) {
+  const m = { new: ["#fff", "#d4d4d4"], l1: ["#fdeded", "#e03131"], l2: ["#fff2e2", "#f08c00"], l3: ["#fff9dc", "#eec100"], l4: ["#edf8ec", "#74c06f"], l5: ["#ddf2e1", "#2b8a3e"] }[k];
+  return `--tint:${m[0]};--bar:${m[1]}`;
+}
+
+function render() { renderSide(); renderMain(); }
+
+function autosize(t) { t.style.height = "auto"; t.style.height = t.scrollHeight + "px"; }
+function autosizeAll() { requestAnimationFrame(() => $$("#content textarea").forEach(autosize)); }
+
+/* =========================================================
+   Acciones
+   ========================================================= */
+function resetSession() {
+  ui.covered.clear(); ui.revealed.clear(); ui.rated.clear(); ui.session.clear(); ui.expanded.clear();
+  ui.dueOnly = false; ui.surveyOpen = null; ui.lastRevealed = null;
+}
+function openPage(id) {
+  document.body.classList.remove("drawer");
+  if (state.currentPageId === id) return;
+  state.currentPageId = id; resetSession();
+  const p = cur();
+  if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false);
+  save(); render();
+  $("#main").scrollTop = 0;
+}
+function createPage(folderId = null) {
+  document.body.classList.remove("drawer");
+  const p = newPage(folderId);
+  state.pages.push(p);
+  if (folderId) { const f = state.folders.find(f => f.id === folderId); if (f) f.collapsed = false; }
+  state.currentPageId = p.id; resetSession();
+  save(); render();
+  $("#main").scrollTop = 0;
+  const tt = $("textarea.title"); if (tt) tt.focus();
+}
+function coverAll(p) {
+  for (const r of displayRows(p)) { ui.covered.add(r.id); ui.revealed.delete(r.id); ui.rated.delete(r.id); }
+}
+function uncoverAll() { ui.covered.clear(); ui.revealed.clear(); }
+function applyStep(p, k, persist = true) {
+  p.step = k; ui.surveyOpen = null;
+  if (k === "R2") { ui.dueOnly = false; coverAll(p); }
+  else if (k === "R3") { ui.dueOnly = true; ui.session.clear(); coverAll(p); }
+  else { ui.dueOnly = false; uncoverAll(); }
+  if (persist) save();
+}
+function addRow(p, focus = true, afterId = null) {
+  const r = newRow(p);
+  const ids = afterId ? sortRows(p, p.rows).map(x => x.id) : null;
+  p.rows.push(r);
+  if (ids && ids.includes(afterId)) {
+    // Inserta la nueva pregunta justo debajo de la fila indicada
+    if (p.sort !== "manual") { p.sort = "manual"; toast("Orden cambiado a «Manual» para insertar la pregunta ahí"); }
+    ids.splice(ids.indexOf(afterId) + 1, 0, r.id);
+    ids.forEach((x, k) => { rowById(p, x).order = k; });
+  }
+  ui.session.add(r.id);
+  p.updatedAt = Date.now();
+  save(); renderMain(); renderSide();
+  if (focus) {
+    const t = $(`.row[data-id="${r.id}"] [data-f="q"]`);
+    if (t) { focusEnd(t); t.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
+  return r;
+}
+function focusEnd(el) {
+  el.focus();
+  const rg = document.createRange(); rg.selectNodeContents(el); rg.collapse(false);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(rg);
+}
+function deleteRow(p, id) {
+  const i = p.rows.findIndex(r => r.id === id);
+  if (i < 0) return;
+  const [r] = p.rows.splice(i, 1);
+  save(); render();
+  toast("Fila eliminada", "Deshacer", () => { p.rows.splice(i, 0, r); save(); render(); });
+}
+function reveal(p, id) {
+  ui.covered.delete(id); ui.revealed.add(id); ui.rated.delete(id); ui.session.add(id); ui.lastRevealed = id;
+  renderMain();
+  const el = $(`.row[data-id="${id}"]`);
+  if (el) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function rate(p, id, g) {
+  const r = rowById(p, id);
+  if (!r) return;
+  r.srs = schedule(r.srs, g);
+  ui.rated.set(id, g); ui.session.add(id);
+  p.updatedAt = Date.now();
+  save(); render();
+}
+function moveRow(p, id, targetId, after) {
+  const ids = sortRows(p, p.rows).map(r => r.id).filter(x => x !== id);
+  let i = ids.indexOf(targetId);
+  if (i < 0) return;
+  if (after) i++;
+  ids.splice(i, 0, id);
+  ids.forEach((x, k) => { rowById(p, x).order = k; });
+  if (p.sort !== "manual") { p.sort = "manual"; toast("Orden cambiado a «Manual»"); }
+  save(); renderMain();
+}
+
+/* ---------- Imágenes ---------- */
+const readURL = f => new Promise(res => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.readAsDataURL(f); });
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+async function processImage(file) {
+  const url = await readURL(file);
+  if (file.size < 350e3) return url;
+  const img = await loadImg(url);
+  const k = Math.min(1, 1400 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+async function addImages(p, rowId, files) {
+  const r = rowById(p, rowId);
+  if (!r) return;
+  r.images = r.images || [];
+  for (const f of files) {
+    if (!f.type.startsWith("image/")) continue;
+    try { const id = await saveImage(await processImage(f)); if (!id) throw 0; r.images.push(id); }
+    catch (_) { toast("No se pudo agregar esa imagen"); }
+  }
+  ui.expanded.add(rowId);
+  save(); renderMain();
+}
+
+/* ---------- Menús, diálogos, avisos ---------- */
+function closeMenu() { const m = $(".menu"); if (m) m.remove(); }
+function showMenu(anchor, items) {
+  closeMenu();
+  const m = document.createElement("div");
+  m.className = "menu";
+  m.innerHTML = items.map((it, i) => it === "-" ? `<div class="sep"></div>` : it.title ? `<div class="ttl">${esc(it.title)}</div>`
+    : `<button data-i="${i}" class="${it.danger ? "danger" : ""}">${esc(it.label)}</button>`).join("");
+  document.body.appendChild(m);
+  const r = anchor.getBoundingClientRect();
+  const mh = m.offsetHeight, mw = m.offsetWidth;
+  m.style.left = Math.min(r.left, innerWidth - mw - 8) + "px";
+  m.style.top = (r.bottom + 4 + mh > innerHeight ? Math.max(8, r.top - mh - 4) : r.bottom + 4) + "px";
+  m.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (!b) return;
+    closeMenu(); items[+b.dataset.i].fn();
+  });
+}
+function dialog({ text, value = null, ok = "Aceptar", danger = false }) {
+  return new Promise(res => {
+    const o = document.createElement("div");
+    o.className = "overlay";
+    o.innerHTML = `<div class="dialog"><p>${esc(text)}</p>${value !== null ? `<input value="${esc(value)}">` : ""}
+      <div class="bt"><button class="btn" data-r="0">Cancelar</button><button class="btn primary" data-r="1" style="${danger ? "background:#c92a2a;border-color:#c92a2a" : ""}">${esc(ok)}</button></div></div>`;
+    document.body.appendChild(o);
+    const inp = $("input", o);
+    const done = v => { o.remove(); res(v); };
+    const accept = () => done(value !== null ? inp.value.trim() : true);
+    o.addEventListener("click", e => {
+      if (e.target === o || e.target.dataset.r === "0") done(value !== null ? null : false);
+      else if (e.target.dataset.r === "1") accept();
+    });
+    o.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); accept(); }
+      if (e.key === "Escape") done(value !== null ? null : false);
+    });
+    if (inp) { inp.focus(); inp.select(); } else $(".btn.primary", o).focus();
+  });
+}
+let toastTimer;
+function toast(msg, actLabel, actFn) {
+  const t = $("#toast");
+  t.innerHTML = esc(msg) + (actLabel ? ` <button>${esc(actLabel)}</button>` : "");
+  t.classList.add("on");
+  if (actLabel) $("button", t).onclick = () => { t.classList.remove("on"); actFn(); };
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("on"), actLabel ? 6000 : 2500);
+}
+
+/* ---------- Respaldo ---------- */
+async function exportBackup() {
+  state.settings.lastBackup = Date.now();
+  const full = clone(state);   // el respaldo lleva las imágenes dentro
+  for (const p of full.pages) for (const r of p.rows) {
+    const out = [];
+    for (const x of r.images) { const d = await store.get(x, "img"); if (d) out.push(d); }
+    r.images = out;
+  }
+  const blob = new Blob([JSON.stringify(full, null, 1)], { type: "application/json" });
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = URL.createObjectURL(blob);
+  a.download = `sq3r-respaldo-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  save(); renderSide();
+  toast("Respaldo exportado");
+}
+async function importBackup(file) {
+  try {
+    const data = JSON.parse(await file.text());
+    if (!data || !Array.isArray(data.pages)) throw new Error("formato");
+    const inc = normalize(data);
+    const ok = await dialog({ text: `Este respaldo tiene ${inc.pages.length} tema(s). Se agregarán a los que ya tienes, sin borrar nada. Si un tema ya existe, se queda la versión más reciente.`, ok: "Agregar" });
+    if (!ok) return;
+    await externalizeImages(inc.pages);
+    const bare = o => { delete o._t; return o; };
+    const fmap = {};
+    for (const f of inc.folders) {
+      const same = state.folders.find(x => x.id === f.id) || state.folders.find(x => x.name.trim().toLowerCase() === String(f.name).trim().toLowerCase());
+      if (!same) state.folders.push(bare(f));
+      fmap[f.id] = same ? same.id : f.id;
+    }
+    let n = 0;
+    for (const p of inc.pages) {
+      if (p.title.startsWith("Ejemplo: cómo usar el método SQ3R")) continue;
+      p.folderId = fmap[p.folderId] || null; bare(p).rows.forEach(bare); p._del = {}; p._t = {};
+      const mine = state.pages.find(x => x.id === p.id);
+      if (!mine) { state.pages.push(p); n++; continue; }
+      if (p.updatedAt <= mine.updatedAt) continue;
+      PF.forEach(f => mine[f] = p[f]); mine.updatedAt = p.updatedAt; n++;
+      for (const r of p.rows) { const m = rowById(mine, r.id); m ? RF.forEach(f => m[f] = r[f]) : mine.rows.push(r); }
+    }
+    for (const w of inc.settings.ltIgnore) if (!state.settings.ltIgnore.includes(w)) state.settings.ltIgnore.push(w);
+    const c = cur(); if (!c || c.id === "ejemplo") { const l = inc.pages.find(p => state.pages.includes(p)); if (l) state.currentPageId = l.id; }
+    resetSession(); document.body.classList.remove("drawer"); await flush(); render();
+    toast(n ? `${n} tema(s) agregados o actualizados` : "Ya tenías todo lo de este respaldo");
+  } catch (e) {
+    dialog({ text: "No se pudo leer el archivo. Asegúrate de elegir un respaldo .json exportado desde esta aplicación." });
+  }
+}
+function normalize(s) {
+  const ver = s.version || 1;
+  s.version = 2;
+  s.folders = (s.folders || []).filter(f => f && ID_OK.test(f.id)); s._delP = s._delP || {}; s._delF = s._delF || {};
+  s.pages = s.pages.filter(p => p && ID_OK.test(p.id));
+  s.settings = Object.assign({ fontSize: 22, lastBackup: null, lt: true, ltIgnore: [] }, s.settings || {});
+  if (!Array.isArray(s.settings.ltIgnore)) s.settings.ltIgnore = [];
+  s.pages.forEach(p => {
+    p.rows = p.rows || [];
+    p.sort = p.sort || "manual"; p.step = p.step || "S";
+    p.title = p.title || ""; p.source = p.source || ""; p.surveyNotes = p.surveyNotes || "";
+    p.rows.forEach((r, i) => {
+      r.srs = Object.assign(blankSrs(), r.srs || {});
+      r.images = r.images || []; r.note = r.note || "";
+      if (ver < 2) { r.q = txt2html(r.q || ""); r.a = txt2html(r.a || ""); }
+      else { r.q = sanitizeRich(r.q || ""); r.a = sanitizeRich(r.a || ""); }
+      if (r.order == null) r.order = i;
+    });
+    cleanPage(p);
+  });
+  if (!s.pages.some(p => p.id === s.currentPageId)) s.currentPageId = s.pages[0] ? s.pages[0].id : null;
+  return s;
+}
+
+function applyFont() {
+  document.documentElement.style.setProperty("--fs", state.settings.fontSize + "px");
+  autosizeAll();
+}
+
+/* =========================================================
+   Eventos
+   ========================================================= */
+const main = $("#main");
+
+main.addEventListener("click", async e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act;
+  const p = cur();
+  const rowEl = b.closest(".row");
+  const rid = rowEl && rowEl.dataset.id;
+
+  switch (act) {
+    case "newPage": createPage(); break;
+    case "step": applyStep(p, b.dataset.k); renderMain(); if (narrow.matches) toNext(); break;
+    case "coverAll": {
+      const anyVisible = displayRows(p).some(r => !ui.covered.has(r.id));
+      anyVisible ? coverAll(p) : uncoverAll();
+      renderMain(); break;
+    }
+    case "addRow": addRow(p); break;
+    case "insAfter": addRow(p, true, rid); break;
+    case "reveal": reveal(p, rid); break;
+    case "toggleCover":
+      if (ui.covered.has(rid)) { ui.covered.delete(rid); }
+      else { ui.covered.add(rid); ui.revealed.delete(rid); ui.rated.delete(rid); }
+      renderMain(); break;
+    case "toggleExtra":
+      if (ui.showNotes) { ui.showNotes = false; ui.expanded = new Set(p.rows.map(r => r.id).filter(x => x !== rid)); }
+      else ui.expanded.has(rid) ? ui.expanded.delete(rid) : ui.expanded.add(rid);
+      renderMain();
+      if (ui.expanded.has(rid)) setTimeout(() => { const t = $(`.row[data-id="${rid}"] textarea[data-f="note"]`); t && t.focus(); }, 20);
+      break;
+    case "delRow": deleteRow(p, rid); break;
+    case "rowMenu": {
+      e.stopPropagation();
+      const ids = displayRows(p).map(r => r.id), k = ids.indexOf(rid), it = [{ label: "+ Pregunta debajo", fn: () => addRow(p, true, rid) }];
+      if (k > 0) it.push({ label: "↑ Subir", fn: () => moveRow(p, rid, ids[k - 1], false) });
+      if (k < ids.length - 1) it.push({ label: "↓ Bajar", fn: () => moveRow(p, rid, ids[k + 1], true) });
+      showMenu(b, [...it, "-", { label: "Eliminar pregunta", danger: true, fn: () => deleteRow(p, rid) }]); break;
+    }
+    case "rate": rate(p, rid, +b.dataset.g); break;
+    case "addImg": ui.imgTarget = rid; $("#fileImg").value = ""; $("#fileImg").click(); break;
+    case "delImg": rowById(p, rid).images.splice(+b.dataset.j, 1); save(); renderMain(); break;
+    case "zoom": {
+      const o = document.createElement("div");
+      o.className = "lightbox"; o.innerHTML = `<img src="${b.src}" alt="">`;
+      o.onclick = () => o.remove();
+      document.body.appendChild(o); break;
+    }
+  }
+});
+
+main.addEventListener("change", e => {
+  const t = e.target, p = cur();
+  if (!p) return;
+  if (t.dataset.act === "dueOnly") { ui.dueOnly = t.checked; ui.session.clear(); renderMain(); }
+  if (t.dataset.act === "showNotes") { ui.showNotes = t.checked; if (!t.checked) ui.expanded.clear(); renderMain(); }
+  if (t.dataset.act === "sort") { p.sort = t.value; save(); renderMain(); }
+});
+
+main.addEventListener("input", e => {
+  const t = e.target, f = t.dataset.f, p = cur();
+  if (!f || !p) return;
+  if (t.tagName === "TEXTAREA") autosize(t);
+  closeLtPop();
+  if (t.classList.contains("rt")) {
+    if (t.innerHTML === "<br>") t.innerHTML = "";
+    const r = rowById(p, t.closest(".row").dataset.id);
+    if (r) r[f] = sanitizeRich(t.innerHTML);
+    ltSchedule(1500);
+  }
+  else if (f === "title") { p.title = t.value; renderSide(); }
+  else if (f === "source") p.source = t.value;
+  else if (f === "survey") p.surveyNotes = t.value;
+  else { const r = rowById(p, t.closest(".row").dataset.id); if (r) r[f] = t.value; }
+  p.updatedAt = Date.now();
+  save();
+});
+
+main.addEventListener("toggle", e => {
+  if (e.target.matches && e.target.matches("details.survey")) {
+    ui.surveyOpen = e.target.open;
+    if (e.target.open) autosizeAll();
+  }
+}, true);
+
+main.addEventListener("keydown", e => {
+  const t = e.target, f = t.dataset && t.dataset.f, p = cur();
+  if (!f || !p) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (e.key === "Enter" && f === "title") { e.preventDefault(); $('input[data-f="source"]').focus(); return; }
+  if (e.key === "Enter" && f === "source") {
+    e.preventDefault();
+    const first = $('.row [data-f="q"]');
+    first ? focusEnd(first) : addRow(p);
+    return;
+  }
+  if (e.key === "Enter" && mod && (f === "q" || f === "a" || f === "note")) { e.preventDefault(); addRow(p, true, t.closest(".row").dataset.id); return; }
+  if (e.key === "Enter" && !e.shiftKey && f === "q") {
+    e.preventDefault();
+    const row = t.closest(".row");
+    const a = $('.rt[data-f="a"]', row);
+    if (a) focusEnd(a);
+    else { const nx = row.nextElementSibling; const q = nx && $('.rt[data-f="q"]', nx); q && focusEnd(q); }
+    return;
+  }
+  if (e.key === "Enter" && t.classList.contains("rt")) { e.preventDefault(); document.execCommand("insertLineBreak"); return; }
+  if (e.altKey && !mod && t.classList.contains("rt") && /^Digit[0-4]$/.test(e.code)) {
+    e.preventDefault();
+    applyHL(["none", "o", "y", "b", "g"][+e.code.slice(5)]);
+  }
+});
+
+main.addEventListener("paste", async e => {
+  const t = e.target, p = cur();
+  const rich = p && t.closest && t.closest(".rt");
+  if (rich) {
+    // Al pegar se quita el formato de otras páginas; las imágenes van a la nota de la fila
+    e.preventDefault();
+    const imgs = [...(e.clipboardData && e.clipboardData.files || [])].filter(f => f.type.startsWith("image/"));
+    if (imgs.length) { await addImages(p, rich.closest(".row").dataset.id, imgs); return; }
+    const text = (e.clipboardData && e.clipboardData.getData("text/plain")) || "";
+    if (text) document.execCommand("insertText", false, text.replace(/\r\n?/g, "\n"));
+    return;
+  }
+  if (!p || !t.dataset || t.dataset.f !== "note") return;
+  const files = [...(e.clipboardData && e.clipboardData.files || [])].filter(f => f.type.startsWith("image/"));
+  if (!files.length) return;
+  e.preventDefault();
+  await addImages(p, t.closest(".row").dataset.id, files);
+});
+
+/* Arrastrar filas */
+let dragId = null;
+const clearDrop = () => $$(".drop-before,.drop-after").forEach(x => x.classList.remove("drop-before", "drop-after"));
+function dragEnd() { dragId = null; clearDrop(); $$(".row.dragging").forEach(x => x.classList.remove("dragging")); }
+main.addEventListener("dragstart", e => {
+  const h = e.target.closest && e.target.closest(".handle");
+  if (!h) return;
+  const row = h.closest(".row");
+  dragId = row.dataset.id;
+  e.dataTransfer.effectAllowed = "move";
+  e.dataTransfer.setData("text/plain", "");
+  try { e.dataTransfer.setDragImage(row, 30, 20); } catch (_) {}
+  row.classList.add("dragging");
+});
+main.addEventListener("dragover", e => {
+  if (!dragId) return;
+  e.preventDefault();
+  const row = e.target.closest(".row");
+  clearDrop();
+  if (!row || row.dataset.id === dragId) return;
+  const r = row.getBoundingClientRect();
+  row.classList.add(e.clientY < r.top + r.height / 2 ? "drop-before" : "drop-after");
+});
+main.addEventListener("drop", e => {
+  if (!dragId) return;
+  e.preventDefault();
+  const row = e.target.closest(".row");
+  if (row && row.dataset.id !== dragId && (row.classList.contains("drop-before") || row.classList.contains("drop-after")))
+    moveRow(cur(), dragId, row.dataset.id, row.classList.contains("drop-after"));
+  dragEnd();
+});
+main.addEventListener("dragend", dragEnd);
+
+/* Atajos de teclado para recitar */
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("textarea,input,select,.overlay,[contenteditable]")) return;
+  if ($(".overlay")) return;
+  const p = cur();
+  if (!p) return;
+  if (e.key === " " || e.key === "Spacebar") {
+    const next = displayRows(p).find(r => ui.covered.has(r.id));
+    if (next) { e.preventDefault(); reveal(p, next.id); }
+  } else if (/^[1-4]$/.test(e.key)) {
+    const id = ui.lastRevealed;
+    if (id && ui.revealed.has(id) && !ui.rated.has(id)) { e.preventDefault(); rate(p, id, +e.key); }
+  } else if (e.key === "Escape") { closeMenu(); }
+});
+
+/* =========================================================
+   Texto con subrayado de colores
+   ========================================================= */
+const HL_COLORS = { o: "#ffc078", y: "#ffe94d", b: "#a5d0ff", g: "#a6e9b0" };
+const HL_NAMES = { o: "naranja", y: "amarillo", b: "azul", g: "verde" };
+const _cv = document.createElement("canvas").getContext("2d");
+function colorKey(css) {
+  const c = (css || "").trim().toLowerCase();
+  if (!c) return undefined;
+  if (["transparent", "initial", "inherit", "unset", "none"].includes(c)) return null;
+  _cv.fillStyle = "#010203"; _cv.fillStyle = c;
+  const v = _cv.fillStyle;
+  let r, g, b;
+  if (v[0] === "#") { r = parseInt(v.slice(1, 3), 16); g = parseInt(v.slice(3, 5), 16); b = parseInt(v.slice(5, 7), 16); }
+  else { const m = v.match(/[\d.]+/g); if (!m) return undefined; [r, g, b] = m.map(Number); if (m[3] !== undefined && +m[3] === 0) return null; }
+  if (v === "#010203") return undefined;
+  if (r > 245 && g > 245 && b > 245) return null;
+  let best = null, bd = Infinity;
+  for (const [k, h] of Object.entries(HL_COLORS)) {
+    const d = (r - parseInt(h.slice(1, 3), 16)) ** 2 + (g - parseInt(h.slice(3, 5), 16)) ** 2 + (b - parseInt(h.slice(5, 7), 16)) ** 2;
+    if (d < bd) { bd = d; best = k; }
+  }
+  return best;
+}
+// Deja solo texto, saltos de línea y <mark class="hl-x">; todo lo demás se limpia
+function sanitizeRich(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html || "";
+  const segs = [];
+  const walk = (node, color) => {
+    for (const n of node.childNodes) {
+      if (n.nodeType === 3) { if (n.nodeValue) segs.push({ t: n.nodeValue, c: color }); continue; }
+      if (n.nodeType !== 1) continue;
+      const tag = n.tagName;
+      if (tag === "BR") { segs.push({ br: 1 }); continue; }
+      if (tag === "SCRIPT" || tag === "STYLE") continue;
+      let c = color;
+      if (tag === "MARK") { const m = /hl-([oybg])/.exec(n.className); c = m ? m[1] : color; }
+      const bg = n.style && n.style.backgroundColor;
+      if (bg) { const k = colorKey(bg); if (k !== undefined) c = k; }
+      const block = /^(DIV|P|LI|H[1-6])$/.test(tag);
+      if (block && segs.length && !segs[segs.length - 1].br) segs.push({ br: 1 });
+      walk(n, c);
+    }
+  };
+  walk(t.content, null);
+  while (segs.length && segs[segs.length - 1].br) segs.pop();
+  let out = "", open = null;
+  for (const sg of segs) {
+    if (sg.br) { if (open) { out += "</mark>"; open = null; } out += "<br>"; continue; }
+    const c = sg.c || null;
+    if (c !== open) { if (open) out += "</mark>"; if (c) out += `<mark class="hl-${c}">`; open = c; }
+    out += esc(sg.t);
+  }
+  if (open) out += "</mark>";
+  return out;
+}
+// Texto plano de una celda + posición de cada nodo de texto (para la corrección)
+function textMap(root) {
+  let text = ""; const map = [];
+  const walk = n => {
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) { map.push({ node: c, start: text.length }); text += c.nodeValue; }
+      else if (c.nodeType === 1) {
+        if (c.tagName === "BR") { text += "\n"; continue; }
+        if (/^(DIV|P|LI)$/.test(c.tagName) && text && !text.endsWith("\n")) text += "\n";
+        walk(c);
+      }
+    }
+  };
+  walk(root);
+  return { text, map };
+}
+function rangeAt(tm, off, len) {
+  const pos = o => {
+    for (let i = tm.map.length - 1; i >= 0; i--) {
+      const m = tm.map[i];
+      if (o >= m.start && o <= m.start + m.node.nodeValue.length) return [m.node, o - m.start];
+    }
+    return null;
+  };
+  const a = pos(off), b = pos(off + len);
+  if (!a || !b) return null;
+  try { const r = new Range(); r.setStart(a[0], a[1]); r.setEnd(b[0], b[1]); return r; } catch (_) { return null; }
+}
+
+let hlbar = null;
+function selRich() {
+  const s = getSelection();
+  if (!s.rangeCount || s.isCollapsed) return null;
+  const r = s.getRangeAt(0);
+  const n = r.commonAncestorContainer;
+  const el = (n.nodeType === 1 ? n : n.parentElement);
+  const rt = el && el.closest(".rt");
+  return rt && $("#content").contains(rt) ? { s, r, el: rt } : null;
+}
+function showHL(rect) {
+  if (!hlbar) {
+    hlbar = document.createElement("div");
+    hlbar.className = "hlbar";
+    hlbar.innerHTML = ["o", "y", "b", "g"].map((k, i) => `<button data-hl="${k}" title="Subrayar en ${HL_NAMES[k]} (Alt+${i + 1})" style="background:${HL_COLORS[k]}"></button>`).join("")
+      + `<button class="x" data-hl="none" title="Quitar subrayado (Alt+0)">✕</button>`;
+    hlbar.addEventListener("mousedown", e => {
+      e.preventDefault();
+      const b = e.target.closest("[data-hl]");
+      if (b) applyHL(b.dataset.hl);
+    });
+    hlbar.addEventListener("touchstart", e => {
+      e.preventDefault();
+      const b = e.target.closest("[data-hl]");
+      if (b) applyHL(b.dataset.hl);
+    }, { passive: false });
+    document.body.appendChild(hlbar);
+  }
+  hlbar.style.display = "flex";
+  const w = hlbar.offsetWidth, h = hlbar.offsetHeight;
+  let top = rect.top - h - 8;
+  if (top < 8) top = rect.bottom + 8;
+  if (matchMedia("(hover:none)").matches) {   // abajo, para no chocar con el menú de copiar del celular
+    const v = window.visualViewport; top = (v ? v.offsetTop + v.height : innerHeight) - h - 12;
+  }
+  hlbar.style.top = top + "px";
+  hlbar.style.left = Math.max(8, Math.min(innerWidth - w - 8, rect.left + rect.width / 2 - w / 2)) + "px";
+}
+function hideHL() { if (hlbar) hlbar.style.display = "none"; }
+function applyHL(k) {
+  if (!selRich()) return;
+  document.execCommand("styleWithCSS", false, true);
+  document.execCommand("hiliteColor", false, k === "none" ? "transparent" : HL_COLORS[k]);
+  getSelection().collapseToEnd();
+  hideHL();
+}
+document.addEventListener("selectionchange", () => {
+  const x = selRich();
+  if (!x) { hideHL(); return; }
+  const rect = x.r.getBoundingClientRect();
+  if (rect.width || rect.height) showHL(rect);
+});
+
+/* =========================================================
+   Corrección avanzada (LanguageTool): ortografía, gramática y puntuación
+   ========================================================= */
+const LT = { cache: new Map(), ranges: new Map(), busy: false, lastReq: 0, timer: null };
+const LT_OK = typeof CSS !== "undefined" && CSS.highlights && typeof Highlight !== "undefined";
+const hlSpell = LT_OK ? new Highlight() : null, hlGram = LT_OK ? new Highlight() : null;
+if (LT_OK) { CSS.highlights.set("lt-spell", hlSpell); CSS.highlights.set("lt-gram", hlGram); }
+const ltKey = (rowId, f) => rowId + ":" + f;
+const _ltDiv = document.createElement("div");
+function htmlText(html) { _ltDiv.innerHTML = html || ""; return textMap(_ltDiv).text.replace(/\s+$/, ""); }
+function setLtState(msg) { $("#ltState").textContent = msg; }
+function ltIgnored(m, word) {
+  const ig = state.settings.ltIgnore || [];
+  return ig.includes(word.toLowerCase()) || ig.includes(m.rule.id + "|" + word);
+}
+function ltRebuild() {
+  if (!LT_OK) return;
+  hlSpell.clear(); hlGram.clear();
+  for (const list of LT.ranges.values()) for (const x of list) (x.spell ? hlSpell : hlGram).add(x.range);
+}
+function ltApplyCell(el) {
+  const row = el.closest(".row");
+  if (!row) return;
+  const key = ltKey(row.dataset.id, el.dataset.f);
+  LT.ranges.delete(key);
+  const c = LT.cache.get(key);
+  if (!c || !state.settings.lt) return;
+  const tm = textMap(el);
+  if (tm.text.replace(/\s+$/, "") !== c.text) return;
+  const list = [];
+  for (const m of c.matches) {
+    const word = c.text.substr(m.offset, m.length);
+    if (ltIgnored(m, word)) continue;
+    const range = rangeAt(tm, m.offset, m.length);
+    if (range) list.push({ range, m, word, spell: m.rule.issueType === "misspelling" });
+  }
+  LT.ranges.set(key, list);
+}
+function ltApplyAll() {
+  LT.ranges.clear();
+  if (state.settings.lt) $$("#content .rt").forEach(ltApplyCell);
+  ltRebuild();
+}
+function ltSchedule(delay = 1200) {
+  if (!state.settings.lt || !LT_OK) return;
+  clearTimeout(LT.timer);
+  LT.timer = setTimeout(ltScan, delay);
+}
+async function ltRequest(text) {
+  const params = { text, language: "es" };
+  const r = await fetch("https://api.languagetool.org/v2/check", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" },
+    body: new URLSearchParams(params)
+  });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+async function ltScan() {
+  const p = cur();
+  if (!p || !state.settings.lt || !navigator.onLine) return;
+  if (LT.busy) { ltSchedule(1500); return; }
+  const wait = LT.lastReq + 3200 - Date.now();   // máx. ~18 revisiones por minuto (límite del servicio gratuito)
+  if (wait > 0) { ltSchedule(wait); return; }
+  const items = []; let size = 0;
+  outer: for (const r of sortRows(p, p.rows)) for (const f of ["q", "a"]) {
+    const key = ltKey(r.id, f), text = htmlText(r[f]);
+    const c = LT.cache.get(key);
+    if (c && c.text === text) continue;
+    if (!text.trim()) { LT.cache.set(key, { text, matches: [] }); continue; }
+    if (items.length && size + text.length + 2 > 12000) break outer;
+    items.push({ key, text }); size += text.length + 2;
+  }
+  if (!items.length) { ltApplyAll(); return; }
+  let combined = ""; const offs = [];
+  items.forEach((it, i) => { if (i) combined += "\n\n"; offs.push(combined.length); combined += it.text; });
+  LT.busy = true; LT.lastReq = Date.now();
+  setLtState("Revisando ortografía…");
+  try {
+    const res = await ltRequest(combined);
+    const per = items.map(() => []);
+    for (const m of (res && res.matches) || []) {
+      let i = offs.length - 1;
+      while (i > 0 && offs[i] > m.offset) i--;
+      const local = m.offset - offs[i];
+      if (local < 0 || local + m.length > items[i].text.length) continue;
+      per[i].push({
+        offset: local, length: m.length, message: m.message || m.shortMessage || "Posible error",
+        replacements: (m.replacements || []).slice(0, 6).map(x => x.value),
+        rule: { id: (m.rule && m.rule.id) || "", issueType: (m.rule && m.rule.issueType) || "" }
+      });
+    }
+    items.forEach((it, i) => {
+      if (it.key.endsWith(":q")) {
+        const own = questionCheck(it.text);
+        if (own.length) per[i] = own.concat(per[i].filter(m => !own.some(o => m.offset < o.offset + o.length && o.offset < m.offset + m.length)));
+      }
+      LT.cache.set(it.key, { text: it.text, matches: per[i] });
+    });
+    setLtState("");
+  } catch (e) {
+    LT.busy = false;
+    setLtState("Sin conexión con el corrector avanzado; se reintentará.");
+    ltSchedule(30000);
+    return;
+  }
+  LT.busy = false;
+  ltApplyAll();
+  ltSchedule(300);   // por si quedaron celdas pendientes
+}
+
+// Revisión propia para preguntas: signos de apertura «¿» y cierre «?»
+const Q_WORDS = /^(qu[ée]|c[óo]mo|cu[áa]l(es)?|cu[áa]nd[oa]|d[óo]nde|ad[óo]nde|qui[ée]n(es)?|cu[áa]nt[oa]s?|por qu[ée]|para qu[ée]|en qu[ée]|de qu[ée]|con qu[ée]|a qu[ée]|explica|menciona|describe|define)\b/i;
+function questionCheck(text) {
+  const out = [];
+  const lead = text.match(/^\s*/)[0].length;
+  const body = text.slice(lead);
+  if (!body || body.startsWith("¿") || body.includes("¿")) return out;
+  const fw = body.match(/^(?:(?:por|para|en|de|con|a)\s+qu[ée](?=[\s,?]|$)|[^\s,.;:?!]+)/i);
+  if (!fw) return out;
+  const word = fw[0];
+  const ACC = { que: "qué", como: "cómo", cual: "cuál", cuales: "cuáles", cuando: "cuándo", donde: "dónde", adonde: "adónde", quien: "quién", quienes: "quiénes", cuanto: "cuánto", cuanta: "cuánta", cuantos: "cuántos", cuantas: "cuántas" };
+  const fixed = word.split(/(\s+)/).map(w => ACC[w.toLowerCase()] || w).join("");
+  const cap = fixed.charAt(0).toUpperCase() + fixed.slice(1);
+  const hasClose = body.includes("?");
+  const looksQ = Q_WORDS.test(body);
+  if (!hasClose && !looksQ) return out;
+  if (/^(explica|menciona|describe|define)$/i.test(word) && !hasClose) return out;
+  out.push({ offset: lead, length: word.length, message: "En español las preguntas abren con «¿».", replacements: ["¿" + cap], rule: { id: "SQ3R_Q_OPEN", issueType: "typographical" } });
+  if (!hasClose) {
+    const end = text.replace(/\s+$/, "").length;
+    const lw = text.slice(0, end).match(/[^\s]+$/);
+    if (lw && lw.index > lead) out.push({ offset: lw.index, length: lw[0].length, message: "Falta el signo de cierre «?».", replacements: [lw[0].replace(/[.,;:]$/, "") + "?"], rule: { id: "SQ3R_Q_CLOSE", issueType: "typographical" } });
+  }
+  return out;
+}
+
+let ltPopEl = null;
+function closeLtPop() { if (ltPopEl) { ltPopEl.remove(); ltPopEl = null; } }
+function ltMaybePopover(el) {
+  const s = getSelection();
+  if (!s.rangeCount || !s.isCollapsed) { closeLtPop(); return; }
+  const row = el.closest(".row");
+  if (!row) return;
+  const key = ltKey(row.dataset.id, el.dataset.f);
+  const list = LT.ranges.get(key) || [];
+  const hit = list.find(x => {
+    try { return !x.range.collapsed && x.range.toString() === x.word && x.range.comparePoint(s.anchorNode, s.anchorOffset) === 0; }
+    catch (_) { return false; }
+  });
+  if (!hit) { closeLtPop(); return; }
+  showLtPop(hit, key);
+}
+function showLtPop(hit, key) {
+  closeLtPop();
+  const m = hit.m, sugs = m.replacements.slice(0, 5);
+  const d = document.createElement("div");
+  d.className = "ltpop";
+  d.innerHTML = `<div class="msg">${esc(m.message)}</div>`
+    + (sugs.length ? `<div class="sugs">${sugs.map((x, i) => `<button data-i="${i}">${x.trim() ? esc(x) : "(quitar)"}</button>`).join("")}</div>` : "")
+    + `<div class="foot"><button data-x="ign">Ignorar</button>${hit.spell ? `<button data-x="dict">Añadir al diccionario</button>` : ""}</div>`;
+  document.body.appendChild(d);
+  const rc = hit.range.getBoundingClientRect();
+  const h = d.offsetHeight, w = d.offsetWidth;
+  d.style.top = (rc.bottom + 8 + h > innerHeight ? Math.max(8, rc.top - h - 8) : rc.bottom + 8) + "px";
+  d.style.left = Math.max(8, Math.min(innerWidth - w - 8, rc.left)) + "px";
+  d.addEventListener("mousedown", e => e.preventDefault());
+  d.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.i != null) {
+      const s = getSelection(); s.removeAllRanges(); s.addRange(hit.range.cloneRange());
+      const v = sugs[+b.dataset.i];
+      document.execCommand(v ? "insertText" : "delete", false, v);
+    } else if (b.dataset.x === "ign") {
+      state.settings.ltIgnore.push(m.rule.id + "|" + hit.word); save();
+    } else if (b.dataset.x === "dict") {
+      state.settings.ltIgnore.push(hit.word.toLowerCase()); save();
+    }
+    LT.ranges.set(key, (LT.ranges.get(key) || []).filter(x => x !== hit));
+    if (b.dataset.x) ltApplyAll(); else ltRebuild();
+    closeLtPop();
+  });
+  ltPopEl = d;
+}
+main.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest(".rt");
+  if (el) ltMaybePopover(el);
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest || (!e.target.closest(".ltpop") && !e.target.closest(".rt"))) closeLtPop();
+});
+main.addEventListener("scroll", () => { closeLtPop(); const x = selRich(); if (x) showHL(x.r.getBoundingClientRect()); }, { passive: true });
+$("#ltToggle").addEventListener("change", e => {
+  state.settings.lt = e.target.checked; save();
+  if (state.settings.lt) ltSchedule(100);
+  else { clearTimeout(LT.timer); LT.ranges.clear(); ltRebuild(); setLtState(""); }
+});
+
+/* Barra lateral */
+$("#side").addEventListener("click", async e => {
+  const b = e.target.closest("[data-sact]");
+  if (!b) return;
+  const act = b.dataset.sact;
+  if (act !== "pageMenu" && act !== "folderMenu") closeMenu();
+  switch (act) {
+    case "open": openPage(b.dataset.pid); break;
+    case "newPage": createPage(cur() ? cur().folderId : null); break;
+    case "newFolder": {
+      const name = await dialog({ text: "Nombre de la materia", value: "" });
+      if (name) { state.folders.push({ id: uid(), name, collapsed: false, createdAt: Date.now() }); save(); renderSide(); }
+      break;
+    }
+    case "toggleFolder": {
+      const f = state.folders.find(f => f.id === b.dataset.fid);
+      f.collapsed = !f.collapsed; save(); renderSide(); break;
+    }
+    case "pageMenu": {
+      e.stopPropagation();
+      const p = state.pages.find(p => p.id === b.dataset.pid);
+      const items = [];
+      if (state.folders.length) {
+        items.push({ title: "Mover a materia" });
+        state.folders.forEach(f => items.push({ label: (p.folderId === f.id ? "✓ " : "   ") + f.name, fn: () => { p.folderId = f.id; f.collapsed = false; save(); render(); } }));
+        items.push({ label: (p.folderId ? "   " : "✓ ") + "Sin materia", fn: () => { p.folderId = null; save(); render(); } });
+        items.push("-");
+      }
+      items.push({ label: "Reiniciar repetición espaciada", fn: async () => {
+        if (await dialog({ text: `¿Reiniciar el progreso de repaso de «${p.title || "Sin título"}»? Todas las filas volverán a ser nuevas.`, ok: "Reiniciar", danger: true })) {
+          p.rows.forEach(r => r.srs = blankSrs()); resetSession(); save(); render();
+        }
+      } });
+      items.push({ label: "Eliminar tema", danger: true, fn: async () => {
+        if (await dialog({ text: `¿Eliminar el tema «${p.title || "Sin título"}» con sus ${p.rows.length} preguntas? No se puede deshacer.`, ok: "Eliminar", danger: true })) {
+          state.pages = state.pages.filter(x => x.id !== p.id);
+          if (state.currentPageId === p.id) { state.currentPageId = state.pages[0] ? state.pages[0].id : null; resetSession(); }
+          save(); render();
+        }
+      } });
+      showMenu(b, items);
+      break;
+    }
+    case "folderMenu": {
+      e.stopPropagation();
+      const f = state.folders.find(f => f.id === b.dataset.fid);
+      showMenu(b, [
+        { label: "+ Nuevo tema aquí", fn: () => createPage(f.id) },
+        { label: "Renombrar", fn: async () => { const n = await dialog({ text: "Nuevo nombre de la materia", value: f.name }); if (n) { f.name = n; save(); render(); } } },
+        "-",
+        { label: "Eliminar materia", danger: true, fn: async () => {
+          if (await dialog({ text: `¿Eliminar la materia «${f.name}»? Sus temas NO se borran: pasan a «Sin materia».`, ok: "Eliminar", danger: true })) {
+            state.pages.forEach(p => { if (p.folderId === f.id) p.folderId = null; });
+            state.folders = state.folders.filter(x => x.id !== f.id);
+            save(); render();
+          }
+        } }
+      ]);
+      break;
+    }
+    case "fontUp": state.settings.fontSize = Math.min(32, state.settings.fontSize + 2); applyFont(); save(); break;
+    case "fontDown": state.settings.fontSize = Math.max(16, state.settings.fontSize - 2); applyFont(); save(); break;
+    case "install": if (installEvt) { installEvt.prompt(); installEvt = null; $("#installRow").hidden = true; } break;
+    case "export": exportBackup(); break;
+    case "import": $("#fileImport").value = ""; $("#fileImport").click(); break;
+  }
+});
+$("#search").addEventListener("input", e => { ui.search = e.target.value; renderSide(); });
+$("#toggleSide").addEventListener("click", () => { document.body.classList.toggle(narrow.matches ? "drawer" : "noside"); setTimeout(autosizeAll, 220); });
+document.addEventListener("click", e => { if (!e.target.closest(".menu,.more,.menu3")) closeMenu(); });
+$("#fileImg").addEventListener("change", e => { const p = cur(); if (p && ui.imgTarget) addImages(p, ui.imgTarget, [...e.target.files]); });
+$("#fileImport").addEventListener("change", e => { if (e.target.files[0]) importBackup(e.target.files[0]); });
+window.addEventListener("resize", () => { clearTimeout(window.__rz); window.__rz = setTimeout(autosizeAll, 120); });
+window.addEventListener("beforeunload", () => { if (saveTimer) flush(); });
+
+/* =========================================================
+   Sincronización
+   Cada campo lleva la hora en que se cambió. Al juntar dos dispositivos gana, campo por campo,
+   el cambio más reciente; así lo que hiciste sin internet en uno no borra lo del otro.
+   ========================================================= */
+const PF = ["title", "source", "surveyNotes", "step", "sort", "folderId"];
+const RF = ["q", "a", "note", "images", "srs", "order"];
+const FF = ["name"];
+const clone = o => JSON.parse(JSON.stringify(o));
+const js = v => JSON.stringify(v ?? null);
+const blankSync = () => ({ uid: null, lastM: 0, seen: {}, dirty: {}, up: {} });
+let sync = blankSync();
+let shadow = new Map();       // cómo estaba cada cosa la última vez que se guardó
+let saveError = false, lastStamp = 0;
+const ID_OK = /^[\w-]{1,64}$/;
+const maxT = o => Math.max(0, ...Object.values(o._t || {}));
+const pageMaxT = p => Math.max(maxT(p), 0, ...p.rows.map(maxT), ...Object.values(p._del || {}));
+
+const snap = (o, F) => { const s = {}; for (const f of F) s[f] = js(o[f]); return s; };
+const snapPage = p => ({ f: snap(p, PF), kids: new Map(p.rows.map(r => [r.id, snap(r, RF)])) });
+function takeShadow() {
+  shadow = new Map(state.pages.map(p => [p.id, snapPage(p)]));
+  shadow.set("meta", { kids: new Map(state.folders.map(f => [f.id, snap(f, FF)])), ig: js(state.settings.ltIgnore) });
+}
+function mark(id) { sync.dirty[id] = (sync.dirty[id] || 0) + 1; }
+function stampObj(o, sh, F, now, revive) {
+  o._t = o._t || {};
+  let ch = !sh;
+  for (const f of F)
+    if (sh ? sh[f] !== js(o[f]) : (revive || o._t[f] == null)) { o._t[f] = Math.max(now, (o._t[f] || 0) + 1); ch = true; }
+  return ch;
+}
+function stampKids(list, shKids, del, F, now) {
+  let ch = false;
+  const here = new Set();
+  for (const o of list) {
+    here.add(o.id);
+    const sh = shKids && shKids.get(o.id);
+    const revive = !sh && del[o.id] != null;
+    if (stampObj(o, sh, F, revive ? Math.max(now, del[o.id] + 1) : now, revive)) ch = true;
+    if (revive) delete del[o.id];
+  }
+  if (shKids) for (const id of shKids.keys()) if (!here.has(id)) { del[id] = now; ch = true; }
+  return ch;
+}
+// Detecta qué cambió desde el último guardado y le pone hora
+function stamp() {
+  const now = lastStamp = Math.max(Date.now(), lastStamp + 1);
+  const ids = new Set();
+  for (const p of state.pages) {
+    ids.add(p.id);
+    const sh = shadow.get(p.id), revive = !sh && state._delP[p.id] != null;
+    const t = revive ? Math.max(now, state._delP[p.id] + 1) : now;
+    const a = stampObj(p, sh && sh.f, PF, t, revive);
+    const b = stampKids(p.rows, sh && sh.kids, p._del, RF, t);
+    if (revive) delete state._delP[p.id];
+    if (a || b) { mark(p.id); shadow.set(p.id, snapPage(p)); }
+  }
+  for (const id of [...shadow.keys()]) if (id !== "meta" && !ids.has(id)) { state._delP[id] = now; mark(id); shadow.delete(id); }
+  const m = shadow.get("meta");
+  const c = stampKids(state.folders, m && m.kids, state._delF, FF, now);
+  if (c || !m || m.ig !== js(state.settings.ltIgnore)) {
+    mark("meta");
+    shadow.set("meta", { kids: new Map(state.folders.map(f => [f.id, snap(f, FF)])), ig: js(state.settings.ltIgnore) });
+  }
+}
+// Mezcla b (otro dispositivo) dentro de a (este). ch: cambió algo aquí; ahead: aquí hay algo que falta allá
+function mergeObj(a, b, F, R) {
+  a._t = a._t || {}; const bt = b._t || {};
+  for (const f of F) {
+    const ta = a._t[f] || 0, tb = bt[f] || 0;
+    if (tb > ta || (tb === ta && js(b[f]) > js(a[f]))) { a[f] = b[f] ?? null; a._t[f] = tb; R.ch = true; }
+    else if (ta > tb || js(a[f]) !== js(b[f])) R.ahead = true;
+  }
+}
+function mergeKids(a, b, aDel, bDel, F, R) {
+  for (const [id, t] of Object.entries(bDel)) if (!(aDel[id] >= t)) aDel[id] = t;
+  const mine = new Map(a.map(o => [o.id, o])), theirs = new Set();
+  for (const o of b) {
+    theirs.add(o.id);
+    const m = mine.get(o.id);
+    if (m) mergeObj(m, o, F, R);
+    else if (aDel[o.id] >= maxT(o)) R.ahead = true;
+    else { a.push(o); R.ch = true; }
+  }
+  for (let i = a.length - 1; i >= 0; i--) {
+    const o = a[i];
+    if (aDel[o.id] != null) {
+      if (aDel[o.id] >= maxT(o)) { a.splice(i, 1); R.ch = true; continue; }
+      delete aDel[o.id];
+    }
+    if (!theirs.has(o.id)) R.ahead = true;
+  }
+  for (const [id, t] of Object.entries(aDel)) if (!(bDel[id] >= t)) R.ahead = true;
+}
+const num = (v, d) => Number.isFinite(+v) && v !== null ? +v : d;
+function cleanPage(p) {     // lo que llega de fuera se limpia antes de usarse
+  p.rows = (Array.isArray(p.rows) ? p.rows : []).filter(r => r && ID_OK.test(r.id));
+  p.createdAt = num(p.createdAt, Date.now()); p.updatedAt = num(p.updatedAt, p.createdAt);
+  p._t = p._t || {}; p._del = p._del || {};
+  for (const f of ["title", "source", "surveyNotes"]) p[f] = String(p[f] ?? "");
+  p.step = STEPS.some(s => s.k === p.step) ? p.step : "S";
+  p.sort = SORTS.some(s => s[0] === p.sort) ? p.sort : "manual";
+  p.folderId = ID_OK.test(p.folderId || "") ? p.folderId : null;
+  p.rows.forEach((r, i) => {
+    r.q = sanitizeRich(r.q); r.a = sanitizeRich(r.a); r.note = String(r.note ?? "");
+    r.images = (Array.isArray(r.images) ? r.images : []).filter(x => typeof x === "string" && (/^i[0-9a-f]{32}$/.test(x) || IMG_OK.test(x)));
+    r.createdAt = num(r.createdAt, Date.now()); r.order = num(r.order, i); r._t = r._t || {};
+    const s = Object.assign(blankSrs(), r.srs || {});
+    r.srs = { reps: num(s.reps, 0), ease: num(s.ease, 2.5), interval: num(s.interval, 0), due: num(s.due, null), lapses: num(s.lapses, 0), reviews: num(s.reviews, 0), last: num(s.last, null) };
+  });
+  return p;
+}
+function docOf(id) {
+  if (id === "meta") return { folders: state.folders.map(({ id, name, createdAt, _t }) => ({ id, name, createdAt, _t })), _del: state._delF, ig: state.settings.ltIgnore };
+  const p = state.pages.find(p => p.id === id);
+  if (p) return p;
+  return state._delP[id] != null ? { id, del: state._delP[id] } : null;
+}
+function mergeDoc(id, d) {
+  const R = { ch: false, ahead: false };
+  if (id === "meta") {
+    const F = (d.folders || []).filter(f => f && ID_OK.test(f.id)).map(f => ({ id: f.id, name: String(f.name ?? ""), createdAt: num(f.createdAt, Date.now()), _t: f._t || {}, collapsed: false }));
+    mergeKids(state.folders, F, state._delF, d._del || {}, FF, R);
+    const ig = state.settings.ltIgnore, his = Array.isArray(d.ig) ? d.ig.map(String) : [];
+    for (const w of his) if (!ig.includes(w)) { ig.push(w); R.ch = true; }
+    if (ig.length > his.length) R.ahead = true;
+    return R;
+  }
+  const i = state.pages.findIndex(p => p.id === id), p = state.pages[i];
+  if (d.del != null) {
+    if (p) { if (pageMaxT(p) <= d.del) { state.pages.splice(i, 1); R.ch = true; } else { R.ahead = true; return R; } }
+    if (!(state._delP[id] > d.del)) state._delP[id] = d.del; else R.ahead = true;
+    return R;
+  }
+  d.id = id; cleanPage(d);
+  if (p) { mergeObj(p, d, PF, R); mergeKids(p.rows, d.rows, p._del, d._del, RF, R); p.updatedAt = Math.max(p.updatedAt, d.updatedAt); }
+  else if (state._delP[id] >= pageMaxT(d)) R.ahead = true;
+  else { delete state._delP[id]; state.pages.push(d); R.ch = true; }
+  return R;
+}
+// Mezcla varios documentos de una vez, sin perder lo que se está escribiendo
+function mergeAll(docs) {
+  stamp();
+  let ch = false, ahead = false;
+  const was = state.currentPageId;
+  for (const [id, d] of docs) {
+    const R = mergeDoc(id, d);
+    ch = ch || R.ch;
+    if (R.ahead) { mark(id); ahead = true; } else delete sync.dirty[id];
+  }
+  mergeAll.ahead = ahead;
+  if (!ch) return false;
+  takeShadow();
+  const c = cur();
+  const untouched = c && c.id === "ejemplo" && pageMaxT(c) <= 1;
+  if (!c || untouched) {
+    const best = state.pages.filter(p => p.id !== "ejemplo").sort((a, b) => b.updatedAt - a.updatedAt)[0] || state.pages[0];
+    state.currentPageId = best ? best.id : null;
+  }
+  if (state.currentPageId !== was) { resetSession(); const p = cur(); if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false); }
+  softRender();
+  return true;
+}
+
+/* Redibujar sin interrumpir a quien está escribiendo */
+let pendingRender = false;
+const isTyping = () => { const a = document.activeElement; return !!a && $("#content").contains(a) && a.matches("textarea,input:not([type=checkbox]),.rt"); };
+function softRender() {
+  renderSide();
+  if (isTyping()) { pendingRender = true; return; }
+  pendingRender = false; renderMain();
+}
+function renderKeepingFocus() {
+  const a = document.activeElement;
+  pendingRender = false;
+  if (!isTyping()) { renderMain(); return; }
+  const f = a.dataset.f, row = a.closest(".row"), rid = row && row.dataset.id;
+  let pos = a.selectionStart;
+  if (a.classList.contains("rt")) {
+    const s = getSelection(), r = new Range();
+    r.setStart(a, 0); try { r.setEnd(s.anchorNode, s.anchorOffset); } catch (_) {}
+    pos = textMap(r.cloneContents()).text.length;
+  }
+  renderMain();
+  const n = $((rid ? `.row[data-id="${rid}"] ` : "#content ") + `[data-f="${f}"]`);
+  if (!n) return;
+  n.focus({ preventScroll: true });
+  if (n.classList.contains("rt")) { const r = rangeAt(textMap(n), pos, 0); if (r) { const s = getSelection(); s.removeAllRanges(); s.addRange(r); } }
+  else try { n.setSelectionRange(pos, pos); } catch (_) {}
+}
+
+/* Dos pestañas abiertas en el mismo dispositivo */
+const chan = "BroadcastChannel" in window ? new BroadcastChannel("sq3r-web") : null;
+if (chan) chan.onmessage = async e => {
+  if (e.data === "reset") { clearTimeout(saveTimer); saveTimer = null; location.reload(); return; }
+  if (!state) return;
+  const [s, y] = [await store.get("state"), await store.get("sync")];
+  if (!s) return;
+  const docs = s.pages.map(p => [p.id, p]);
+  for (const [id, t] of Object.entries(s._delP || {})) docs.push([id, { id, del: t }]);
+  docs.push(["meta", { folders: s.folders, _del: s._delF, ig: s.settings.ltIgnore }]);
+  const before = clone(sync.dirty);
+  const changed = mergeAll(docs);
+  sync.dirty = Object.assign(before, sync.dirty, y ? y.dirty : {});
+  cloud.session = await store.get("auth");
+  if (mergeAll.ahead) save();   // esta pestaña tenía algo que la otra no: se vuelve a guardar todo junto
+  if (changed) setStatus();
+};
+
+/* ---------- Nube (Firebase por REST, sin librerías) ---------- */
+const CFG = Object.assign({ authURL: "https://identitytoolkit.googleapis.com/v1", tokenURL: "https://securetoken.googleapis.com/v1", ns: "" }, window.SQ3R_NUBE || {});
+const AUTH_MSG = {
+  EMAIL_EXISTS: "Ese correo ya tiene cuenta. Toca «Entrar».",
+  EMAIL_NOT_FOUND: "No hay una cuenta con ese correo. Toca «Crear cuenta».",
+  INVALID_PASSWORD: "La contraseña no es correcta.",
+  INVALID_LOGIN_CREDENTIALS: "El correo o la contraseña no coinciden. Si es la primera vez, toca «Crear cuenta».",
+  WEAK_PASSWORD: "La contraseña debe tener al menos 6 caracteres.",
+  MISSING_PASSWORD: "Escribe tu contraseña.",
+  INVALID_EMAIL: "Revisa el correo: parece incompleto.", MISSING_EMAIL: "Escribe tu correo.",
+  TOO_MANY_ATTEMPTS_TRY_LATER: "Demasiados intentos. Espera unos minutos.",
+  OPERATION_NOT_ALLOWED: "Falta activar «Correo electrónico/contraseña» en Firebase.",
+  CONFIGURATION_NOT_FOUND: "Falta activar «Authentication» en Firebase.",
+  ADMIN_ONLY_OPERATION: "En esta nube no se admiten cuentas nuevas.",
+  USER_DISABLED: "Esta cuenta está desactivada."
+};
+const cloud = {
+  ready: !!(CFG.apiKey && CFG.databaseURL),
+  session: null, tok: null, tokUntil: 0, state: "idle", err: "", last: 0, running: false, again: false, timer: null,
+  async req(url, opt = {}) { return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(25000), ...opt }); },
+  async auth(action, body) {
+    let r;
+    try { r = await this.req(`${CFG.authURL}/accounts:${action}?key=${CFG.apiKey}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); }
+    catch (_) { throw new Error("No hay conexión. Para entrar la primera vez necesitas internet."); }
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const c = ((d.error && d.error.message) || "").split(" ")[0]; throw new Error(AUTH_MSG[c] || "No se pudo completar (" + (c || r.status) + ")."); }
+    return d;
+  },
+  async enter(action, email, password) {
+    const d = await this.auth(action, { email, password, returnSecureToken: true });
+    this.session = { uid: d.localId, email: d.email || email, refresh: d.refreshToken };
+    this.tok = d.idToken; this.tokUntil = Date.now() + (+d.expiresIn - 120) * 1000;
+    clearTimeout(saveTimer); saveTimer = null;
+    stamp();
+    if (sync.uid !== d.localId) {
+      sync = { ...blankSync(), uid: d.localId };
+      ["meta", ...state.pages.map(p => p.id), ...Object.keys(state._delP)].forEach(mark);
+    }
+    await store.put({ auth: this.session });
+    await persist();
+    await this.sync();
+  },
+  async token() {
+    if (this.tok && Date.now() < this.tokUntil) return this.tok;
+    const r = await this.req(`${CFG.tokenURL}/token?key=${CFG.apiKey}`, { method: "POST", body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: this.session.refresh }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error("sesión"); e.kind = r.status === 400 ? "login" : "server"; throw e; }
+    this.tok = d.id_token; this.tokUntil = Date.now() + (+d.expires_in - 120) * 1000;
+    if (d.refresh_token && d.refresh_token !== this.session.refresh) { this.session.refresh = d.refresh_token; await store.put({ auth: this.session }); }
+    return this.tok;
+  },
+  async db(path, opt = {}, query = "") {
+    for (let n = 0; ; n++) {
+      const t = await this.token();
+      const r = await this.req(`${CFG.databaseURL.replace(/\/+$/, "")}/u/${this.session.uid}/${path}.json?auth=${t}${CFG.ns ? "&ns=" + CFG.ns : ""}${query}`, opt);
+      if (r.ok) return r.json();
+      if (r.status === 401 && !n) { this.tok = null; continue; }
+      const e = new Error("HTTP " + r.status); e.kind = r.status === 401 || r.status === 400 ? "rules" : "server"; throw e;
+    }
+  },
+  soon(ms = 2500) { if (!this.ready || !this.session) return; clearTimeout(this.timer); this.timer = setTimeout(() => this.sync(), ms); },
+  async sync() {
+    if (!this.ready || !this.session) return setStatus();
+    if (this.running) { this.again = true; return; }
+    if (!navigator.onLine) { this.state = "offline"; return setStatus(); }
+    clearTimeout(this.timer);
+    this.running = true; this.state = "busy"; setStatus();
+    const who = this.session.uid, mine = () => this.session && this.session.uid === who;
+    try {
+      // 1) Traer solo lo que cambió desde la última vez
+      const got = await this.db("d", {}, `&orderBy="m"&startAt=${sync.lastM}`) || {};
+      if (!mine()) return;
+      const docs = []; let top = sync.lastM; const seen = {};
+      for (const [id, v] of Object.entries(got)) {
+        if (!v || !ID_OK.test(id)) continue;
+        top = Math.max(top, v.m);
+        if (sync.seen[id] === v.m) continue;
+        try { docs.push([id, JSON.parse(v.d)]); seen[id] = v.m; } catch (_) {}
+      }
+      if (docs.length) mergeAll(docs); else stamp();
+      sync.lastM = top; Object.assign(sync.seen, seen);
+      await persist();
+      // 2) Subir lo que cambió aquí (primero las imágenes, luego los temas)
+      for (const id of Object.keys(sync.dirty)) {
+        const n = sync.dirty[id], doc = docOf(id);
+        if (!doc) { delete sync.dirty[id]; continue; }
+        const body = JSON.stringify(doc);
+        for (const x of new Set((doc.rows || []).flatMap(r => r.images))) {
+          if (sync.up[x]) continue;
+          const data = await store.get(x, "img");
+          if (!data) continue;
+          await this.db("img/" + x, { method: "PUT", body: JSON.stringify(data) }, "&print=silent").catch(e => { if (!(e instanceof SyntaxError)) throw e; });
+          sync.up[x] = 1;
+        }
+        const w = await this.db("d/" + id, { method: "PUT", body: JSON.stringify({ m: { ".sv": "timestamp" }, d: body }) });
+        if (!mine()) return;
+        if (w && typeof w.m === "number") sync.seen[id] = w.m;
+        if (sync.dirty[id] === n) delete sync.dirty[id];
+      }
+      await persist();
+      // 3) Bajar las imágenes que falten para tenerlas sin conexión
+      let news = false;
+      for (const x of new Set(state.pages.flatMap(p => p.rows.flatMap(r => r.images)))) {
+        if (await store.get(x, "img")) continue;
+        const data = await this.db("img/" + x);
+        if (!mine()) return;
+        if (typeof data === "string" && IMG_OK.test(data)) { await store.put({ [x]: data }, "img"); sync.up[x] = 1; news = true; }
+      }
+      if (news) hydrateImages();
+      this.state = "ok"; this.last = Date.now(); this.err = "";
+    } catch (e) {
+      console.warn("Sincronización:", e);
+      this.state = e.kind === "login" ? "login" : e.kind === "rules" ? "rules" : e.kind === "server" ? "error" : "offline";
+      this.err = e.message;
+    } finally {
+      this.running = false; setStatus();
+      if (this.again) { this.again = false; this.soon(300); }
+    }
+  },
+  async leave() {
+    this.session = null; this.tok = null; clearTimeout(this.timer); clearTimeout(saveTimer);
+    await store.clear();
+    if (chan) chan.postMessage("reset");
+    location.reload();
+  }
+};
+const pendingUp = () => Object.keys(sync.dirty).length > 0 || !!saveTimer;
+
+const CL = '<path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.8 3.8 0 0 1 17.5 18.5z"/>';
+function statusNow() {
+  if (saveError) return ["warn", "No se pudo guardar. Exporta un respaldo.", CL + '<path d="M12 11v3M12 16.2v.1"/>'];
+  if (!cloud.ready) return ["", "Guardado en este dispositivo", CL + '<path d="M4 4l16 16"/>'];
+  if (!cloud.session) return ["off", "Entrar para sincronizar", CL + '<path d="M12 16v-4M10.3 13.4 12 11.7l1.7 1.7"/>'];
+  switch (cloud.state) {
+    case "login": return ["warn", "Vuelve a entrar para sincronizar", CL + '<path d="M12 11v3M12 16.2v.1"/>'];
+    case "rules": return ["warn", "La nube rechazó el acceso", CL + '<path d="M12 11v3M12 16.2v.1"/>'];
+    case "error": return ["warn", "La nube no responde; se reintentará", CL + '<path d="M12 11v3M12 16.2v.1"/>'];
+    case "offline": return ["", pendingUp() ? "Sin conexión · se subirá solo" : "Sin conexión", CL + '<path d="M4 4l16 16"/>'];
+    case "busy": return ["", "Sincronizando…", CL];
+    default: return pendingUp() ? ["", "Guardado · subiendo…", CL] : ["", "Guardado en la nube", CL + '<path d="M9.8 14l1.6 1.6 3-3.2"/>'];
+  }
+}
+function setStatus() {
+  const [c, t, p] = statusNow(), b = $("#cloudBtn");
+  b.className = "tb " + c; b.setAttribute("aria-label", t); b.title = t;
+  b.innerHTML = svg(p).replace(/19/g, "24") + `<span class="t">${esc(t)}</span>`;
+  $("#saveState").textContent = t;
+}
+
+/* ---------- Cuenta ---------- */
+function accountDialog(first) {
+  if ($(".overlay")) return;
+  document.body.classList.remove("drawer");
+  const o = document.createElement("div");
+  o.className = "overlay";
+  const close = () => o.remove();
+  const logged = cloud.session && cloud.state !== "login";
+  if (!cloud.ready) {
+    o.innerHTML = `<div class="dialog acct"><h2>Guardado en este dispositivo</h2><p class="sub">Todo funciona sin internet. La nube todavía no está conectada, así que tus temas aún no pasan a otros dispositivos.</p><button class="btn primary wide" data-x="close">Entendido</button></div>`;
+  } else if (logged) {
+    o.innerHTML = `<div class="dialog acct"><h2>Tu nube</h2><p class="sub">${esc(cloud.session.email)}</p><p class="sub">${esc(statusNow()[1])}${cloud.last ? " · última vez a las " + fTime.format(cloud.last) : ""}</p>
+      ${cloud.state === "rules" ? `<p class="err">Revisa que las reglas de la base de datos de Firebase sean las del archivo database.rules.json.</p>` : ""}
+      <button class="btn primary wide" data-x="sync">Sincronizar ahora</button><button class="btn wide" data-x="close">Cerrar</button>
+      <div class="links"><button class="lnk" data-x="out">Cerrar sesión en este dispositivo</button></div></div>`;
+  } else {
+    o.innerHTML = `<div class="dialog acct"><h2>${first ? "Tus temas en todos tus dispositivos" : "Entrar a tu nube"}</h2>
+      <p class="sub">Entra una vez con internet. Después puedes estudiar sin conexión y todo se sincroniza solo.</p>
+      <form><label for="acMail">Correo</label><input id="acMail" type="email" name="email" autocomplete="username" autocapitalize="none" required value="${esc(cloud.session ? cloud.session.email : "")}">
+      <label for="acPass">Contraseña</label><input id="acPass" type="password" name="password" autocomplete="current-password" minlength="6" required>
+      <div class="err" role="status"></div>
+      <button class="btn primary wide" data-x="in">Entrar</button><button class="btn wide" type="button" data-x="up">Crear cuenta</button></form>
+      <div class="links"><button class="lnk" data-x="reset">Olvidé mi contraseña</button><button class="lnk" data-x="close">${first ? "Usar sin cuenta" : "Ahora no"}</button></div></div>`;
+  }
+  document.body.appendChild(o);
+  const er = $(".err", o), say = (t, ok) => { er.textContent = t; er.classList.toggle("ok", !!ok); };
+  const go = async action => {
+    const m = $("#acMail", o).value.trim(), p = $("#acPass", o).value;
+    if (!m) return say("Escribe tu correo.");
+    if (p.length < 6) return say("La contraseña debe tener al menos 6 caracteres.");
+    $$("button", o).forEach(b => b.disabled = true); say("Un momento…", true);
+    try { await cloud.enter(action, m, p); close(); toast(cloud.state === "ok" ? "Listo: ya se guarda en la nube" : "Entraste. Se sincronizará en cuanto se pueda"); }
+    catch (e) { say(e.message); }
+    $$("button", o).forEach(b => b.disabled = false);
+  };
+  if ($("form", o)) $("form", o).addEventListener("submit", e => { e.preventDefault(); go("signInWithPassword"); });
+  o.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  o.addEventListener("click", async e => {
+    const x = e.target.dataset.x;
+    if (x === "close") { close(); if (first) store.put({ noAccount: true }); }
+    if (x === "up") go("signUp");
+    if (x === "sync") { close(); await cloud.sync(); toast(statusNow()[1]); }
+    if (x === "reset") {
+      const m = $("#acMail", o).value.trim();
+      if (!m) return say("Escribe tu correo arriba y vuelve a tocar aquí.");
+      try { await cloud.auth("sendOobCode", { requestType: "PASSWORD_RESET", email: m }); say("Si ese correo tiene cuenta, te llegará un mensaje para cambiar la contraseña.", true); } catch (er) { say(er.message); }
+    }
+    if (x === "out") {
+      close(); await flush(); await cloud.sync();
+      const left = Object.keys(sync.dirty).length;
+      if (await dialog({ text: left ? "Hay cambios que todavía NO se han subido a la nube. Si cierras sesión ahora se perderán." : "Tus temas quedan guardados en la nube y se quitan de este dispositivo.", ok: "Cerrar sesión", danger: !!left })) cloud.leave();
+    }
+  });
+  const f = $(".btn.primary", o); if (logged || !cloud.ready) f.focus(); else if (!matchMedia("(hover:none)").matches) $("#acMail", o).focus();
+}
+$("#cloudBtn").addEventListener("click", () => accountDialog(false));
+addEventListener("online", () => cloud.sync());
+addEventListener("offline", () => { cloud.state = "offline"; setStatus(); });
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden) { if (saveTimer) await flush(); if (Object.keys(sync.dirty).length) cloud.sync(); }
+  else if (state) cloud.sync();
+});
+setInterval(() => { if (!document.hidden && state && !cloud.running) cloud.sync(); }, 45e3);
+
+/* ---------- Celular: barra de recitar, menú lateral, teclado ---------- */
+const narrow = matchMedia("(max-width:760px)");
+const calm = () => matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth";
+function renderDock() {
+  const d = $("#dock"), p = cur();
+  let h = "";
+  if (p) {
+    const rows = displayRows(p), left = rows.filter(r => ui.covered.has(r.id)).length, id = ui.lastRevealed;
+    const r = id && ui.revealed.has(id) && !ui.rated.has(id) && rowById(p, id);
+    if (r) h = `<div class="q">¿Qué tal la recordaste?</div><div class="g">${GRADES.map(([g, n]) => `<button data-g="${g}" class="${g === 3 ? "p" : ""}">${n}<small>${fmtIv(schedule(r.srs, g))}</small></button>`).join("")}</div>`;
+    else if (left) h = `<button class="big" data-d="next">Ver respuesta${left > 1 ? ` · quedan ${left}` : ""}</button>`;
+    else if (ui.rated.size && (p.step === "R2" || p.step === "R3")) h = `<div class="q">✓ Terminaste: ${ui.rated.size} pregunta${ui.rated.size === 1 ? "" : "s"} calificada${ui.rated.size === 1 ? "" : "s"}</div><button class="big" data-d="again">Recitar otra vez</button>`;
+  }
+  d.innerHTML = h; d.classList.toggle("on", !!h);
+  document.body.classList.toggle("rciting", ui.covered.size > 0);
+}
+function toNext() {
+  const el = $(".cover.next"); if (el) el.closest(".row").scrollIntoView({ block: "center", behavior: calm() });
+}
+$("#dock").addEventListener("click", e => {
+  const b = e.target.closest("button"), p = cur();
+  if (!b || !p) return;
+  if (b.dataset.g) { rate(p, ui.lastRevealed, +b.dataset.g); toNext(); }
+  else if (b.dataset.d === "next") { const n = displayRows(p).find(r => ui.covered.has(r.id)); if (n) { reveal(p, n.id); $(`.row[data-id="${n.id}"]`).scrollIntoView({ block: "center", behavior: calm() }); } }
+  else { ui.rated.clear(); coverAll(p); renderMain(); toNext(); }
+});
+document.addEventListener("focusin", () => document.body.classList.toggle("typing", isTyping()));
+document.addEventListener("focusout", () => setTimeout(() => {
+  document.body.classList.toggle("typing", isTyping());
+  if (pendingRender) renderKeepingFocus();
+}, 60));
+$("#backdrop").addEventListener("click", () => document.body.classList.remove("drawer"));
+main.addEventListener("beforeinput", e => {   // teclados de celular que no avisan la tecla Enter
+  if (e.inputType !== "insertParagraph" || !e.target.classList.contains("rt")) return;
+  e.preventDefault();
+  if (e.target.dataset.f === "q") { const a = $('.rt[data-f="a"]', e.target.closest(".row")); if (a) focusEnd(a); }
+  else document.execCommand("insertLineBreak");
+});
+main.addEventListener("scroll", () => {
+  const t = $("textarea.title");
+  $("#topTitle").classList.toggle("on", !!t && t.getBoundingClientRect().bottom < 54);
+}, { passive: true });
+
+/* ---------- Instalar como app (opcional) ---------- */
+let installEvt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#installRow").hidden = false; });
+addEventListener("appinstalled", () => { $("#installRow").hidden = true; });
+if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(e => console.warn("Sin conexión no disponible:", e));
+
+/* =========================================================
+   Inicio
+   ========================================================= */
+(async function init() {
+  let s = null;
+  try {
+    await store.init();
+    s = await store.get("state");
+    sync = Object.assign(blankSync(), await store.get("sync"));
+    cloud.session = cloud.ready ? await store.get("auth") : null;
+  } catch (e) {
+    // Sin poder leer lo guardado no se sigue: así nunca se escribe encima
+    console.error(e);
+    $("#content").innerHTML = `<div class="welcome"><h1>No se pudo abrir el guardado</h1><p>Tu navegador no deja guardar datos en este dispositivo (pasa en modo incógnito). Ábrelo en una ventana normal y vuelve a cargar la página.</p></div>`;
+    return;
+  }
+  state = s ? normalize(s) : defaultState();
+  if (s) takeShadow();
+  await flush();
+  applyFont();
+  $("#ltToggle").checked = !!state.settings.lt;
+  if (!LT_OK) { $("#ltToggle").disabled = true; setLtState("Tu navegador no admite la corrección avanzada."); }
+  tickClock();
+  setInterval(tickClock, 10e3);
+  // Cada minuto se actualizan los contadores (la hora del equipo manda)
+  let lastDay = startOfDay(Date.now());
+  setInterval(() => {
+    renderSide();
+    const d = startOfDay(Date.now());
+    if (d !== lastDay) { lastDay = d; if (!document.activeElement || !document.activeElement.matches("textarea,input")) renderMain(); }
+  }, 60e3);
+  const p = cur();
+  if (p && (p.step === "R2" || p.step === "R3")) applyStep(p, p.step, false);
+  render();
+  setStatus();
+  if (cloud.session) cloud.sync();
+  else if (cloud.ready && !await store.get("noAccount")) accountDialog(true);
+})();
+</script>
+</body>
+</html>
